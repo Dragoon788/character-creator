@@ -18,3 +18,7 @@ Sourced the models and textures from these rips on the internet (Nintendo please
 [Nose](https://models.spriters-resource.com/wii/miichannel/asset/354345/)
 [BodyParts](https://www.spriters-resource.com/wii/miichannel/asset/64626/)
 **Also maybe think about fixing the texture errors by just creating a new directory**
+
+
+# Later update for 9/4/25:
+Tried to add the hair model in as easily as I did the body model but I believe I'm facing an issue with the faces of the hair model. Will Fix Later

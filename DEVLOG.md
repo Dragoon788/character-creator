@@ -12,9 +12,9 @@ nodes (Node0-Node8) each representing a different model type. And the male and f
 
 Sourced the models and textures from these rips on the internet (Nintendo please don't sue me)
 [Body](https://models.spriters-resource.com/wii/miichannel/asset/348210/)
-[Heads] (https://models.spriters-resource.com/wii/miichannel/asset/354342/)
-[Hair] (https://models.spriters-resource.com/wii/miichannel/asset/354343/)
-[Beard] (https://models.spriters-resource.com/wii/miichannel/asset/354344/)
-[Nose] (https://models.spriters-resource.com/wii/miichannel/asset/354345/)
+[Heads](https://models.spriters-resource.com/wii/miichannel/asset/354342/)
+[Hair](https://models.spriters-resource.com/wii/miichannel/asset/354343/)
+[Beard](https://models.spriters-resource.com/wii/miichannel/asset/354344/)
+[Nose](https://models.spriters-resource.com/wii/miichannel/asset/354345/)
 [BodyParts](https://www.spriters-resource.com/wii/miichannel/asset/64626/)
 **Also maybe think about fixing the texture errors by just creating a new directory**

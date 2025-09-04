@@ -1,0 +1,36 @@
+import { useGLTF, useTexture } from "@react-three/drei";
+import { useEffect } from "react";
+import * as THREE from "three";
+
+
+export default function Character(){
+    const { nodes : bodyNodes, materials : bodyMaterials, scene : bodyScene} = useGLTF("/models/femaleBody.glb/");
+    const { nodes: headNodes, materials: headMaterials, scene : headScene} = useGLTF("/models/Heads.glb");
+
+    // const shadowMap = useTexture("/textures/shadow.png");
+    // const envMap = useTexture("/textures/env0.png");
+
+    // (nodes.polygon0 as THREE.Mesh).material = new THREE.MeshStandardMaterial({ color: "peachpuff"});
+    // Body Polygons
+    (bodyNodes.polygon1 as THREE.SkinnedMesh).material = new THREE.MeshStandardMaterial({ color: "hotpink"});
+    (bodyNodes.polygon2 as THREE.SkinnedMesh).material = new THREE.MeshStandardMaterial({ color: "skyblue"});
+
+    // Head Polygons (each node represents a different head that can be used)
+    (headNodes.Node4 as THREE.Mesh).material = new THREE.MeshStandardMaterial({ color : "peachpuff"})
+
+    // useEffect(() => {
+    //     console.log("nodes:", headNodes);
+    //     console.log("materials:", headMaterials);
+    //     console.log("scene:", headScene);
+    // }, [headNodes, headMaterials, headScene]);
+    return (
+        <group>
+            {/* <primitive object={nodes.polygon0} /> */}
+            <primitive object={bodyNodes.polygon1} />
+            <primitive object={bodyNodes.polygon2} />
+            <group scale={0.01} position={[0, 1.45, 0]}>
+                <primitive object={headNodes.Node4} />
+            </group>
+        </group>
+    );
+}

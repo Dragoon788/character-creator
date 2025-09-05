@@ -22,9 +22,13 @@ export default function Character(){
     (bodyNodes.polygon2 as THREE.SkinnedMesh).material = new THREE.MeshStandardMaterial({ color: "skyblue"});
 
     // Head Polygons (each node represents a different head that can be used)
-    (headNodes.Node4 as THREE.Mesh).material = new THREE.MeshStandardMaterial({ color : "peachpuff"});
+    (headNodes.Node1 as THREE.Mesh).material = new THREE.MeshStandardMaterial({ color : "peachpuff"});
 
     // Hair Polygons ()
+    (hairNodes.Mesh_0005rip042_Mesh_0005rip_mesh0000052 as THREE.Mesh).material = new THREE.MeshStandardMaterial({
+        color: "yellow",
+        side: THREE.DoubleSide,
+    });
     // (hairNodes.Mesh_0005rip019_Mesh_0005rip_mesh0000028 as THREE.Mesh).material = new THREE.MeshStandardMaterial({ color : "yellow"});
 
     useEffect(() => {
@@ -35,13 +39,13 @@ export default function Character(){
     return (
         <group>
             {/* <primitive object={nodes.polygon0} /> */}
-            {/* <primitive object={bodyNodes.polygon1} />
+            <primitive object={bodyNodes.polygon1} />
             <primitive object={bodyNodes.polygon2} />
-            <group scale={0.01} position={[0, 1.45, 0]}>
-                <primitive object={headNodes.Node4} />
-            </group> */}
-            <group position={[0, 1.2, 0]} rotation={[0,1.5708,0]}>
-                <primitive object={hairNodes.Mesh_0005rip019_Mesh_0005rip_mesh0000028} />
+            <group scale={0.009} position={[0, 1.4, 0]}>
+                <primitive object={headNodes.Node1} />
+            </group>
+            <group position={[0, 1.1, -0.01]} rotation={[0,1.5708,0]}>
+                <primitive object={hairNodes.Mesh_0005rip042_Mesh_0005rip_mesh0000052} />
             </group>
         </group>
     );

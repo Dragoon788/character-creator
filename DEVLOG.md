@@ -21,4 +21,8 @@ Sourced the models and textures from these rips on the internet (Nintendo please
 
 
 # Later update for 9/4/25:
-Tried to add the hair model in as easily as I did the body model but I believe I'm facing an issue with the faces of the hair model. Will Fix Later
+Tried to add the hair model in as easily as I did the body model but I believe I'm facing an issue with the faces of the nodes in hair model. The model is invisible from the front.
+
+# 9/5/25
+## Fixing the culling issue with the hair nodes
+I think I'll have to install blender to try and modify the node structure and enable double sided? Also I'm not sure whether the model being a mesh vs a skinned mesh is making any difference. The ACTUAL solution to the problem was that the 'normals were flipped'. For now, I just made the model double sided, but will have to install blender to fix as well as design my own custom models in the future.

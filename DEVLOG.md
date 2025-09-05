@@ -17,6 +17,8 @@ Sourced the models and textures from these rips on the internet (Nintendo please
 [Beard](https://models.spriters-resource.com/wii/miichannel/asset/354344/)
 [Nose](https://models.spriters-resource.com/wii/miichannel/asset/354345/)
 [BodyParts](https://www.spriters-resource.com/wii/miichannel/asset/64626/)
+[Eyes](https://www.spriters-resource.com/wii_u/systembios/asset/149203/)
+[Mouth](https://www.spriters-resource.com/wii_u/systembios/asset/149208/)
 **Also maybe think about fixing the texture errors by just creating a new directory**
 
 
@@ -26,3 +28,13 @@ Tried to add the hair model in as easily as I did the body model but I believe I
 # 9/5/25
 ## Fixing the culling issue with the hair nodes
 I think I'll have to install blender to try and modify the node structure and enable double sided? Also I'm not sure whether the model being a mesh vs a skinned mesh is making any difference. The ACTUAL solution to the problem was that the 'normals were flipped'. For now, I just made the model double sided, but will have to install blender to fix as well as design my own custom models in the future.
+
+## Lastly the facial features:
+I'll be continuing to work on the eyes and facial features before moving onto the overall design. I added the flat facial features like the mouth and Eyes as textures that I applied as a map to a transparent geometric plane. These facial featuers have some issues where the plane is sometimes visibile and covers over other facial features but from the front it is okay for now. Lastly, I added the nose 3d model as a separate group which doesn't look the best (I think nintendo created a gradient over the nose coloring to make it look nicer), but that's ok.
+
+## Design Plan Moving forward:
+### Frontend:
+I'll be using Next.js on the frontend to manage components for selecting a model category, a specific model type (specific set of hair, eyes, etc.), displaying the list of models, displaying list of model categories, and designing a confirm button that sends our model data to the backend. The other components will be mutations and queries for GraphQL to handle and retrieve information from the backend.
+
+### Backend:
+I'll be using Django and GraphQL to design the backend and connect to the frontend. The backend will be handle, store, and retrievemodel data (all the swappable heads, hair, etc.), model types (categories), and current model info. 

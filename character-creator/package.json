@@ -12,9 +12,11 @@
     "@react-three/drei": "^10.4.2",
     "@react-three/fiber": "^9.2.0",
     "@types/three": "^0.178.0",
+    "firebase": "^12.2.1",
     "next": "15.3.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "react-firebase-hooks": "^5.1.1",
     "three": "^0.178.0"
   },
   "devDependencies": {

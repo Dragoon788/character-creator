@@ -4,10 +4,10 @@ import * as THREE from "three";
 
 
 export default function Character(){
-    const { nodes : bodyNodes, materials : bodyMaterials, scene : bodyScene} = useGLTF("/models/femaleBody.glb/");
-    const { nodes: headNodes, materials: headMaterials, scene : headScene} = useGLTF("/models/Heads.glb");
-    const { nodes: hairNodes, materials: hairMaterials, scene : hairScene} = useGLTF("/models/Hair.glb");
-    const { nodes: noseNodes, materials: noseMaterials, scene : noseScene } = useGLTF("/models/Standart.glb");
+    const { nodes : bodyNodes, materials : bodyMaterials, scene : bodyScene} = useGLTF("/models/weeFemaleBody.glb");
+    const { nodes: headNodes, materials: headMaterials, scene : headScene} = useGLTF("/models/weeHeads.glb");
+    const { nodes: hairNodes, materials: hairMaterials, scene : hairScene} = useGLTF("/models/weeHair.glb");
+    const { nodes: noseNodes, materials: noseMaterials, scene : noseScene } = useGLTF("/models/weeNose6.glb");
 
     // const shadowMap = useTexture("/textures/shadow.png");
     // const envMap = useTexture("/textures/env0.png");
@@ -23,46 +23,50 @@ export default function Character(){
     mouthTexture.repeat.set(1/3, 1/12);
     mouthTexture.offset.set(1/3, 9/12);
 
-    const noseTexture = useTexture ("/textures/nose9.png");
+    const noseTexture = useTexture ("/textures/nose1.png");
 
     // Eye Textures:
 
     // (nodes.polygon0 as THREE.Mesh).material = new THREE.MeshStandardMaterial({ color: "peachpuff"});
     // Body Polygons
-    (bodyNodes.polygon1 as THREE.SkinnedMesh).material = new THREE.MeshStandardMaterial({ color: "hotpink"});
-    (bodyNodes.polygon2 as THREE.SkinnedMesh).material = new THREE.MeshStandardMaterial({ color: "skyblue"});
+    (bodyNodes.femLower as THREE.SkinnedMesh).material = new THREE.MeshStandardMaterial({ color: "hotpink"});
+    (bodyNodes.femUpper as THREE.SkinnedMesh).material = new THREE.MeshStandardMaterial({ color: "skyblue"});
 
     // Head Polygons (each node represents a different head that can be used)
-    (headNodes.Node1 as THREE.Mesh).material = new THREE.MeshStandardMaterial({ color : "peachpuff"});
+    (headNodes.Head3 as THREE.Mesh).material = new THREE.MeshStandardMaterial({ color : "peachpuff"});
 
     // Hair Polygons ()
-    (hairNodes.Mesh_0005rip042_Mesh_0005rip_mesh0000052 as THREE.Mesh).material = new THREE.MeshStandardMaterial({
+    (hairNodes.Hair1 as THREE.Mesh).material = new THREE.MeshStandardMaterial({
         color: "yellow",
-        side: THREE.DoubleSide,
+        // side: THREE.DoubleSide,
     });
 
     // Nose Polygons ()
-    (noseNodes.Mesh_0004rip011_Mesh_0004rip_mesh0000012_1 as THREE.Mesh).material = new THREE.MeshStandardMaterial({ color: "peachpuff"});
+    // (noseNodes.Nose2_Mesh as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: "peachpuff"});
     // (hairNodes.Mesh_0005rip019_Mesh_0005rip_mesh0000028 as THREE.Mesh).material = new THREE.MeshStandardMaterial({ color : "yellow"});
 
-    useEffect(() => {
-        console.log("nodes:", noseNodes);
-        console.log("materials:", noseMaterials);
-        console.log("scene:", noseScene);
-    }, [noseNodes, noseMaterials, noseScene]);
+    // useEffect(() => {
+    //     console.log("nodes:", noseNodes);
+    //     console.log("materials:", noseMaterials);
+    //     console.log("scene:", noseScene);
+    // }, [noseNodes, noseMaterials, noseScene]);
+
+    useEffect(() =>{
+        console.log("Nodes: ", noseNodes);
+    });
     return (
         <group>
             {/* <primitive object={nodes.polygon0} /> */}
-            <primitive object={bodyNodes.polygon1} />
-            <primitive object={bodyNodes.polygon2} />
-            <group scale={0.009} position={[0, 1.4, 0]}>
-                <primitive object={headNodes.Node1} />
+            <primitive object={bodyNodes.femLower} />
+            <primitive object={bodyNodes.femUpper} />
+            <group>
+                <primitive object={headNodes.Head3} />
             </group>
-            <group position={[0, 1.1, -0.01]} rotation={[0,1.5708,0]}>
-                <primitive object={hairNodes.Mesh_0005rip042_Mesh_0005rip_mesh0000052} />
+            <group>
+                <primitive object={hairNodes.Hair1} />
             </group>
-            <group position={[0, 1.43, 0.255]}>
-                <mesh scale={[-1, 1, 1]} position={[-0.12, 0, 0 ]}>
+            <group position={[0, 1.5, 0.257]}>
+                <mesh scale={[-1, 1, 1]} position={[-0.12, 0, 0]}>
                     <planeGeometry args={[0.2, 0.2]} />
                     <meshBasicMaterial map={eyeTexture} transparent />
                 </mesh>
@@ -70,25 +74,29 @@ export default function Character(){
                     <planeGeometry args={[0.2, 0.2]} />
                     <meshBasicMaterial map={eyeTexture} transparent />
                 </mesh>
-                <mesh position={[0, -0.2, 0]}>
+                <mesh position={[0, -0.15, 0]}>
                     <planeGeometry args={[0.2, 0.2]} />
                     <meshBasicMaterial map={mouthTexture} transparent />
                 </mesh>
-                <mesh position={[-0.05, -0.13, 0.015]}>
+                {/* <mesh position={[-0.05, -0.13, 0.015]}>
                     <planeGeometry args={[0.1, 0.1]} />
                     <meshBasicMaterial map={noseTexture} transparent color="black"/>
                 </mesh>
                 <mesh scale={[-1, 1, 1]} position={[0.05, -0.13, 0.015]}>
                     <planeGeometry args={[0.1, 0.1]} />
                     <meshBasicMaterial map={noseTexture} transparent color="black"/>
-                </mesh>
+                </mesh> */}
             </group>
-            <group position={[0, 1.1, 0]}>
-                <primitive object={noseNodes.Mesh_0004rip011_Mesh_0004rip_mesh0000012_1} rotation={[0,1.5708,0]} />
-                {/* <mesh position={[-0.05, 0.23, 0.3]}>
-                    <planeGeometry args={[0.1, 0.2]} />
+            <group>
+                {/* <mesh geometry={(noseNodes.Nose1_Mesh_1 as THREE.Mesh).geometry}>
                     <meshBasicMaterial map={noseTexture} transparent />
                 </mesh> */}
+
+                <mesh geometry={(noseNodes.Nose6_Mesh_1 as THREE.Mesh).geometry} scale={[1, -1, 1]} position={[0, 2.85, 0.015]}>
+                    <meshBasicMaterial map={noseTexture} transparent />
+                </mesh>
+                <primitive object={noseNodes.Nose6_Mesh}/>
+
             </group>
         </group>
     );

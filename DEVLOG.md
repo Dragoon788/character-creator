@@ -38,3 +38,10 @@ I'll be using Next.js on the frontend to manage components for selecting a model
 
 ### Backend:
 I'll be using Django and GraphQL to design the backend and connect to the frontend. The backend will be handle, store, and retrievemodel data (all the swappable heads, hair, etc.), model types (categories), and current model info. 
+
+# 9/10/25
+## Finally fixed 3D models and ready to start the backend
+After a long break, I finally went through the ripped files and cleaned up some of the data in blender. This allows me to better be able to have the model ready and have replaceable parts for the avatar customization part. I've also decided to host the backend as well as the project using Firebase because it offers a free solution and offers lots of tools. I'll be using Firestore to control info on my customization assets and Firebase Cloud storage for actually storing the 3D model assets as well as the user generated 3D models.
+
+## 3D Models:
+This process ended up taking long than I expected because I had to modify the models positions, scale, and rotation as well as learn how to use Blender for the first time. Navigating Blender meant learning all of the oddities during export and also while messing with the model configuration, but eventually I got the 3D model in a good state to put onto my project. There are still some minor fixes but that can be implemented later. 

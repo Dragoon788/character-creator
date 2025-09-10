@@ -7,7 +7,7 @@ export default function Character(){
     const { nodes : bodyNodes, materials : bodyMaterials, scene : bodyScene} = useGLTF("/models/weeFemaleBody.glb");
     const { nodes: headNodes, materials: headMaterials, scene : headScene} = useGLTF("/models/weeHeads.glb");
     const { nodes: hairNodes, materials: hairMaterials, scene : hairScene} = useGLTF("/models/weeHair.glb");
-    const { nodes: noseNodes, materials: noseMaterials, scene : noseScene } = useGLTF("/models/weeNose6.glb");
+    const { nodes: noseNodes, materials: noseMaterials, scene : noseScene } = useGLTF("/models/weeNoses.glb");
 
     // const shadowMap = useTexture("/textures/shadow.png");
     // const envMap = useTexture("/textures/env0.png");
@@ -92,10 +92,11 @@ export default function Character(){
                     <meshBasicMaterial map={noseTexture} transparent />
                 </mesh> */}
 
-                <mesh geometry={(noseNodes.Nose6_Mesh_1 as THREE.Mesh).geometry} scale={[1, -1, 1]} position={[0, 2.85, 0.015]}>
-                    <meshBasicMaterial map={noseTexture} transparent />
-                </mesh>
-                <primitive object={noseNodes.Nose6_Mesh}/>
+                <primitive object={noseNodes.Nose1_Mesh}>
+                    <mesh geometry={(noseNodes.Nose1_Mesh_1 as THREE.Mesh).geometry}>
+                        <meshBasicMaterial map={noseTexture} transparent color="black" />
+                    </mesh>
+                </primitive>
 
             </group>
         </group>

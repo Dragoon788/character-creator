@@ -21,7 +21,7 @@ export const useCategoryContext = () => useContext(CategoryContext);
 export default function CategoryContextProvider({
     children,
 }: CategoryContextProviderProps){
-    const [category, setCategory] = useState("Hair")
+    const [category, setCategory] = useState("Head")
 
     return(
         <CategoryContext.Provider value ={{ category, setCategory }}>

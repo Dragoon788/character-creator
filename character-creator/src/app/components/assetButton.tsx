@@ -1,25 +1,24 @@
 'use client';
-// import { useGLTF, useTexture } from "@react-three/drei";
-// import { storage } from "../../../firebase/clientApp";
-// import { getDownloadURL, ref } from "firebase/storage";
 import { useModelContext } from '@/app/contexts/modelContext';
 
 interface assetButtonProps{
     assetName:string;
-    assetNode: string;
+    assetNode?: string | null;
     assetCategory: string;
     assetImage: string;
+    assetOffset?: string | null;
 }
 
 export default function AssetButton({
     assetName,
     assetNode,
     assetCategory,
-    assetImage
+    assetImage,
+    assetOffset,
 }: assetButtonProps){
     const { setHeadNode, setHairNode, setNoseNode, setEyeOffset, setMouthOffset} = useModelContext();
 
-    const setters: Record<string, (val:string) => void> = {
+    const setters: Record<string, (val?:string | null) => void> = {
         Head: setHeadNode,
         Hair: setHairNode,
         Nose: setNoseNode,

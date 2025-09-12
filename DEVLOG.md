@@ -73,3 +73,8 @@ assetButton right now is just a simple button that I've style using Tailwind. Wh
 
 ## faceMods and assetCarousel
 faceMods handles all the fetching from the db and we prop handle all the asset information through assetCarousel and eventually assetButton. So we are simply passing down the list of assets for currently selected category to assetCarousel. faceMods will handle the spacing and style of all the different components. assetCarousel simply maps the list of assets to an assetButton.
+
+## assetButton bug
+I'm currently running into a bug where my 
+
+# 9/12/25

@@ -2,11 +2,10 @@
 import { getDocs } from 'firebase/firestore';
 import AssetButton from './assetButton'
 
-
 interface Asset{
     displayName: string;
     group: string;
-    nodeName: string;
+    nodeName?: string | null;
     offset?: [number, number] | null;
 }
 
@@ -21,9 +20,9 @@ export default function AssetCarousel( { assetList } : assetCarouselProps){
             {assetList.map((asset) => 
                 <AssetButton
                     key={asset.nodeName}
-                    assetName={"Short Head!"}
+                    assetName={asset.displayName}
                     assetNode={asset.nodeName}
-                    assetCategory={"Head"}
+                    assetCategory={asset.group}
                     assetImage={"Hair1.png"}
                 />
                 )};

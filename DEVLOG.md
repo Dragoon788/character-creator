@@ -48,3 +48,28 @@ I've decided to host the backend as well as the project using Firebase because i
 
 ## 3D Models:
 This process of cleaning the models ended up taking long than I expected (about 2 full days of work) because I had to modify the models positions, scale, and rotation as well as learn how to use Blender for the first time. Navigating Blender meant learning all of the oddities during export and also while messing with the model configuration, but eventually I got the 3D model in a good state to put onto my project. There are still some minor fixes but those are small enough they can be implemented in a future version. 
+
+## Connecting Firebase and Hiccups:
+So actually I've just decided to store the assets and file information in Firestore while I will use the hosting storage to store the models. So after doing some planning, I decided to start actually connecting Firebase to my project. I did this by watching a couple tutorials on YouTube. My config file looked exactly as all the tutorials online yet I was getting an error for a channel listener from Firebase. I spent the next couple hours trying to figure out why my config file was wrong, but ended my work day early. I still ended up getting information from my database, but I received a ton of error warnings from the console.
+
+## Shutting Down:
+After spending a while on this error, which I couldn't seem to solve. I lost a lot of motivation right at the point where I was getting to the interesting part of the app. Maybe it was being tired, or maybe it was a lack of motivation, but I ended up not solving this error and taking a long break. I definitely had an existential crisis after losing this motivation, and had to take time to write my thoughts down haha. Definitely lots of room for improvement on my motivational, self-side of things, but still glad to be working on this project and I will pick up steam tomorrow. 
+
+# 9/11/25
+
+## Solving yesterdays bug.
+The bug ended up being really silly and I solved the error using ChatGPT in 10 minutes. So the root cause of the bug was that I had changed my database name, so whenever I tried to call the database, I would get warnings. I believe I still eventually got database info, because everything else in my config was correct. So I fixed the bug and moved on with my day.
+
+## Frontend Components and Contexts:
+I identified the frontend components that I will need to work on for the time being as I connect it with the Firestore information periodically. The components I will have are an assetButton (which changes the modelCharacter to properly display the asset on the button), an assetList (which displays a list of assetButtons), categoryButton (properly updates the current category and refreshes the displayed assets), categoryList (shows a list of categoryButtons that also defines the style), faceMods (which divides our page into sections as well as stores categoryList, categoryButton, and colorSelector), and lastly the threeScene which handles all the functionality for R3F and displaying the 3D model. The contexts I've currently identified are a current categoryContext (stores the current category selected), colorContext (stores the color of different asset parts), and modelContext (stores the currently selected asset parts).
+
+For these components, I'm basing the design of the code a lot on my previous coursework in CS 396 Web-Dev and CS 396 Full-Stack. 
+
+## ModelContext
+My model context is really interesting because it's the first time that I've stored multiple states in one context. On the discretion of chatGPT, it seems like a viable way to keep all the states organized while not forcing a refresh everytime I just want to change one of those features. This context will introduce problems that I'll introduce later, but at the moment it seems like a good idea vs. having lots of different contexts that are essentially the same code.
+
+## assetButton, characterModel.tsx assetCarousel
+assetButton right now is just a simple button that I've style using Tailwind. Where things get tricky in assetButton is controlling the different body parts based on what category is currently selected. So like I mentioned earlier the problems with ModelContext finally come together in other components. The problem is needing a different setter function for each different category, and properly updating that category. So instead of having a large if else tree, I created a Record in typescrip which properly aligns the category type with the proper setter function from the model context. 
+
+## faceMods and assetCarousel
+faceMods handles all the fetching from the db and we prop handle all the asset information through assetCarousel and eventually assetButton. So we are simply passing down the list of assets for currently selected category to assetCarousel. faceMods will handle the spacing and style of all the different components. assetCarousel simply maps the list of assets to an assetButton.

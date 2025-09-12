@@ -1,5 +1,7 @@
-import firebase from "firebase/app";
-import "firebase/firestore";
+// import firebase from "firebase/app";
+import { initializeApp } from "firebase/app"
+import { getFirestore } from "firebase/firestore";
+import { getStorage } from "firebase/storage";
 
 const clientCredentials ={
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -10,7 +12,8 @@ const clientCredentials ={
     appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID
 }
 
+const app = initializeApp(clientCredentials);
 
-firebase.initializeApp(clientCredentials);
-
-export default firebase;
+// export default firebase;
+export const db = getFirestore(app, "web-portfolio");
+export const storage = getStorage(app);

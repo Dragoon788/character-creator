@@ -16,7 +16,11 @@ export default function CategoryButton({
         setCategory(categoryName);
     }
     return(
-        <div className="w-25 h-25 rounded overflow-hidden shadow-lg m-3 mt-0 border-2 border-black">
+        <div className={
+            categoryName === category
+            ? "w-25 h-25 rounded overflow-hidden shadow-lg m-3 border-3 border-blue-500"
+            : "w-25 h-25 rounded overflow-hidden shadow-lg m-3"
+        }>
             <button 
                 type="button" 
                 onClick={() => onSelectCategory()}

@@ -8,12 +8,13 @@ interface colorButtonProps{
 }
 
 export default function ColorButton({ colorName, imagePath}: colorButtonProps){
-    const { color, setColor } = useColorContext();
+    const { color, setColor, currColor, setCurrColor } = useColorContext();
     const { category } = useCategoryContext();
 
     const setters: Record <string, string> ={
         "Head": "headColor",
         "Hair": "hairColor",
+        "Body": "shirtColor"
     }
 
     const onSelectAsset = () =>{
@@ -23,11 +24,16 @@ export default function ColorButton({ colorName, imagePath}: colorButtonProps){
             return;
         }
         setColor((prev: Color) => ({ ...prev, [key]: colorName }));
+        setCurrColor(colorName);
         // console.log(colorName)
     }
 
     return(
-        <div className="w-25 h-25 rounded overflow-hidden shadow-lg m-3 mt-0 border-2 border-black">
+        <div className={
+            colorName === currColor
+            ? "w-25 h-25 rounded overflow-hidden shadow-lg m-3 border-3 border-blue-500"
+            : "w-25 h-25 rounded overflow-hidden shadow-lg m-3"
+        }>
             <button 
                 type="button" 
                 onClick={() => onSelectAsset()}

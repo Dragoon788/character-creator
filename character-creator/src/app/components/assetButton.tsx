@@ -16,11 +16,12 @@ export default function AssetButton({
     assetImage,
     assetOffset,
 }: assetButtonProps){
-    const { setHeadNode, setHairNode, setNoseNode, setEyeOffset, setMouthOffset} = useModelContext();
+    const { setHeadNode, setHairNode, setNoseNode, setEyeOffset, setMouthOffset, currAsset, setCurrAsset, setBodyNode} = useModelContext();
 
     const setters: Record<string, (val?:string | [number, number] | null) => void> = {
         Head: setHeadNode,
         Hair: setHairNode,
+        Body: setBodyNode,
         Nose: setNoseNode,
         Eyes: setEyeOffset,
         Mouth: setMouthOffset,
@@ -29,17 +30,24 @@ export default function AssetButton({
         const setter = setters[assetCategory];
         if (assetCategory == "Eyes" || assetCategory == "Mouth"){
             setter(assetOffset);
+            setCurrAsset(assetName)
             return;
         }
+        console.log(assetNode);
         setter(assetNode);
+        setCurrAsset(assetName);
     }
     return(
-        <div className="w-25 h-25 rounded overflow-hidden shadow-lg m-3 border-2 border-black">
+        <div className={
+            assetName === currAsset
+            ? "w-25 h-25 rounded overflow-hidden shadow-lg m-3 border-3 border-blue-500"
+            : "w-25 h-25 rounded overflow-hidden shadow-lg m-3"
+        }>
             <button 
                 type="button" 
                 onClick={() => onSelectAsset()}
             >
-                <img className="w-full h-full items-center" src={assetImage} alt={assetImage}/>
+                <img className="w-full h-full items-center" src={assetImage} alt={assetName}/>
             </button>
         </div>
     );

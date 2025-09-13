@@ -16,7 +16,7 @@ interface CategoryContextType {
 const CategoryContext = createContext<CategoryContextType>({
     category: "Hair",
     setCategory: () => {},
-    categoryBounds: [2,4],
+    categoryBounds: [1,3],
     setCategoryBounds: () => {},
 });
 
@@ -26,7 +26,7 @@ export default function CategoryContextProvider({
     children,
 }: CategoryContextProviderProps){
     const [category, setCategory] = useState("Head")
-    const [categoryBounds, setCategoryBounds] = useState<[number, number]>([2,4])
+    const [categoryBounds, setCategoryBounds] = useState<[number, number]>([1,3])
 
     return(
         <CategoryContext.Provider value ={{ category, setCategory, categoryBounds, setCategoryBounds}}>

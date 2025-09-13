@@ -1,8 +1,6 @@
 'use client';
 
-import { context } from '@react-three/fiber';
 import { createContext, ReactNode, useContext, useState, Dispatch } from 'react';
-import { string } from 'three/tsl';
 
 interface ModelContextProviderProps{
     children: ReactNode;
@@ -20,8 +18,6 @@ interface Model {
     noseNode: string;
     eyeOffset: [number, number];
     mouthOffset: [number, number];
-    eyePosition: EyePosition;
-    mouthPosition: number;
 }
 
 
@@ -35,8 +31,8 @@ interface ModelContextType {
     hairNode: string;
     setHairNode: Dispatch<any>;
 
-    // bodyNode: string;
-    // setBodyNode: Dispatch<any>;
+    bodyNode: string;
+    setBodyNode: Dispatch<any>;
 
     noseNode: string;
     setNoseNode: Dispatch<any>;
@@ -52,6 +48,9 @@ interface ModelContextType {
 
     mouthPosition: number;
     setMouthPosition: Dispatch<any>;
+
+    currAsset: string;
+    setCurrAsset: Dispatch<any>;
 }
 
 const defaultEyePosition: EyePosition = {
@@ -60,14 +59,12 @@ const defaultEyePosition: EyePosition = {
 }
 
 const defaultModel: Model = {
-  headNode: 'Head5',
+  headNode: 'Head1',
   hairNode: 'Hair1',
-  bodyNode: '',
+  bodyNode: 'male',
   noseNode: 'Nose1',
   eyeOffset: [1,1], //X can't be > 2, and Y can't be > 19
   mouthOffset: [1,1], // X can't be > 2, Y can't be > 11
-  eyePosition: defaultEyePosition,
-  mouthPosition: -0.15, // number just representing the y position of the mouth variable
 };
 
 // const defaultColor: Color = {
@@ -86,6 +83,9 @@ const ModelContext = createContext<ModelContextType>({
 
     hairNode: defaultModel.hairNode,
     setHairNode: () => {},
+
+    bodyNode: defaultModel.bodyNode,
+    setBodyNode: () => {},
     
     noseNode: defaultModel.noseNode,
     setNoseNode: () => {},
@@ -96,11 +96,14 @@ const ModelContext = createContext<ModelContextType>({
     mouthOffset: defaultModel.mouthOffset,
     setMouthOffset: () => {},
 
-    eyePosition: defaultModel.eyePosition,
+    eyePosition: defaultEyePosition,
     setEyePosition: () => {},
 
-    mouthPosition: defaultModel.mouthPosition,
+    mouthPosition: -0.15,
     setMouthPosition: () => {},
+
+    currAsset: 'Head1',
+    setCurrAsset: () => {},
 
 });
 
@@ -112,22 +115,25 @@ export default function ModelContextProvider({
     const [model, setModel] = useState(defaultModel);
     const [hairNode, setHairNode] = useState('Hair1');
     const [headNode, setHeadNode] = useState('Head1')
-    // const [bodyNode, setBodyNode] = useState();
+    const [bodyNode, setBodyNode] = useState('male');
     const [noseNode, setNoseNode] = useState('Nose1');
     const [eyeOffset, setEyeOffset] = useState<[number, number]>([1,1]);
     const [mouthOffset, setMouthOffset] = useState<[number, number]>([1,1]);
     const [eyePosition, setEyePosition] = useState(defaultEyePosition);
     const [mouthPosition, setMouthPosition] = useState(-0.15);
+    const [currAsset, setCurrAsset] = useState('Head1');
 
     const contextValue = {
         model, setModel,
         hairNode, setHairNode,
         headNode, setHeadNode,
+        bodyNode, setBodyNode,
         noseNode, setNoseNode,
         eyeOffset, setEyeOffset,
         mouthOffset, setMouthOffset,
         eyePosition, setEyePosition,
         mouthPosition, setMouthPosition,
+        currAsset, setCurrAsset,
     }
 
     return(

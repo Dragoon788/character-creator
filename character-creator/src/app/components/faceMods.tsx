@@ -36,6 +36,7 @@ export default function FaceMods(){
     const [assetList, setAssetList] = useState<Asset[]>([]);
     const [categoryList, setCategoryList] = useState<Category[]>([]);
     const [colorList, setColorList] = useState<Color[]>([]);
+    
     // const [assetPage, setAssetPage] = useState(0);
     
     const assetsRef = collection(db, "CustomizationAssets");
@@ -74,7 +75,7 @@ export default function FaceMods(){
             <CategoryCarousel categoryList={categoryList}/>
             <AssetCarousel assetList= {assetList}/>
         {/* Only show ColorSelector for specific categories */}
-        {["Head", "Hair", "Shirt", "Pants"].includes(category) && (
+        {["Head", "Hair", "Body"].includes(category) && (
             <ColorSelector colorList={colorList} />
         )}
 

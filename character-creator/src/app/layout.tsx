@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ModelContextProvider from './contexts/modelContext'
 import CategoryContextProvider from "./contexts/categoryContext";
+import ColorContextProvider from "./contexts/colorContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +30,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ModelContextProvider><CategoryContextProvider>{children}</CategoryContextProvider></ModelContextProvider>
+        <ModelContextProvider><CategoryContextProvider><ColorContextProvider>{children}</ColorContextProvider></CategoryContextProvider></ModelContextProvider>
       </body>
     </html>
   );

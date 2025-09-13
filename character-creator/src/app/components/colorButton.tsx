@@ -1,0 +1,40 @@
+'use client';
+import { useColorContext, Color } from '@/app/contexts/colorContext';
+import { useCategoryContext } from '../contexts/categoryContext';
+
+interface colorButtonProps{
+    colorName: string;
+    imagePath: string;
+}
+
+export default function ColorButton({ colorName, imagePath}: colorButtonProps){
+    const { color, setColor } = useColorContext();
+    const { category } = useCategoryContext();
+
+    const setters: Record <string, string> ={
+        "Head": "headColor",
+        "Hair": "hairColor",
+    }
+
+    const onSelectAsset = () =>{
+        const key = setters[category];
+        if (!key) {
+            console.warn(`No setter found for category: ${category}`);
+            return;
+        }
+        setColor((prev: Color) => ({ ...prev, [key]: colorName }));
+        // console.log(colorName)
+    }
+
+    return(
+        <div className="w-25 h-25 rounded overflow-hidden shadow-lg m-3 mt-0 border-2 border-black">
+            <button 
+                type="button" 
+                onClick={() => onSelectAsset()}
+            >
+                {colorName}
+                {/* <img className="w-full h-full items-center" src={imagePath} alt={imagePath}/> */}
+            </button>
+        </div>
+    );
+}

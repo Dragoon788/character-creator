@@ -9,11 +9,15 @@ interface CategoryContextProviderProps{
 interface CategoryContextType {
     category: string;
     setCategory: Dispatch<any>;
+    categoryBounds: [number,number];
+    setCategoryBounds: Dispatch<any>;
 }
 
 const CategoryContext = createContext<CategoryContextType>({
     category: "Hair",
     setCategory: () => {},
+    categoryBounds: [2,4],
+    setCategoryBounds: () => {},
 });
 
 export const useCategoryContext = () => useContext(CategoryContext);
@@ -22,9 +26,10 @@ export default function CategoryContextProvider({
     children,
 }: CategoryContextProviderProps){
     const [category, setCategory] = useState("Head")
+    const [categoryBounds, setCategoryBounds] = useState<[number, number]>([2,4])
 
     return(
-        <CategoryContext.Provider value ={{ category, setCategory }}>
+        <CategoryContext.Provider value ={{ category, setCategory, categoryBounds, setCategoryBounds}}>
             {children}
         </CategoryContext.Provider>
     );

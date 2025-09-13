@@ -6,7 +6,7 @@ interface ColorContextProviderProps{
     children: ReactNode;
 }
 
-interface Color {
+export interface Color {
     headColor: string;
     hairColor: string;
     shirtColor: string;

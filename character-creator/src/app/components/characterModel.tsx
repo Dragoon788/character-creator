@@ -11,7 +11,7 @@ export default function Character(){
     const { nodes: hairNodes, materials: hairMaterials, scene : hairScene} = useGLTF("/models/weeHair.glb");
     const { nodes: noseNodes, materials: noseMaterials, scene : noseScene } = useGLTF("/models/weeNoses.glb");
 
-    const { headNode, hairNode, noseNode, eyeOffset, mouthOffset } = useModelContext();
+    const { headNode, hairNode, noseNode, eyeOffset, mouthOffset, eyePosition, mouthPosition } = useModelContext();
     const { color } = useColorContext();
 
     // const shadowMap = useTexture("/textures/shadow.png");
@@ -57,8 +57,7 @@ export default function Character(){
     });
 
     // Nose Polygons ()
-    // (noseNodes.Nose2_Mesh as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: "peachpuff"});
-    // (hairNodes.Mesh_0005rip019_Mesh_0005rip_mesh0000028 as THREE.Mesh).material = new THREE.MeshStandardMaterial({ color : "yellow"});
+    (noseNodes[noseName] as THREE.Mesh).material = new THREE.MeshStandardMaterial({ color: color.headColor});
 
     // useEffect(() => {
     //     console.log("nodes:", noseNodes);
@@ -77,15 +76,15 @@ export default function Character(){
             <primitive object={headNodes[headNode]} />
             <primitive object={hairNodes[hairNode]} />
             <group position={[0, 1.5, 0.28]}>
-                <mesh scale={[-1, 1, 1]} position={[-0.12, 0, 0]}>
+                <mesh scale={[-1, 1, 1]} position={[-eyePosition.x, eyePosition.y, 0]}>
                     <planeGeometry args={[0.2, 0.2]} />
                     <meshBasicMaterial map={eyeTexture} transparent alphaTest={0.5} depthWrite={false} />
                 </mesh>
-                <mesh position={[0.12, 0, 0]}>
+                <mesh position={[eyePosition.x, eyePosition.y, 0]}>
                     <planeGeometry args={[0.2, 0.2]} />
                     <meshBasicMaterial map={eyeTexture} transparent alphaTest={0.5} depthWrite={false}/>
                 </mesh>
-                <mesh position={[0, -0.15, 0]}>
+                <mesh position={[0, mouthPosition, 0]}>
                     <planeGeometry args={[0.2, 0.2]} />
                     <meshBasicMaterial map={mouthTexture} transparent alphaTest={0.5} depthWrite={false}/>
                 </mesh>

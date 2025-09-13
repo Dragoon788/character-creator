@@ -6,7 +6,7 @@ interface assetButtonProps{
     assetNode?: string | null;
     assetCategory: string;
     assetImage: string;
-    assetOffset?: string | null;
+    assetOffset?: [number, number] | null;
 }
 
 export default function AssetButton({
@@ -18,7 +18,7 @@ export default function AssetButton({
 }: assetButtonProps){
     const { setHeadNode, setHairNode, setNoseNode, setEyeOffset, setMouthOffset} = useModelContext();
 
-    const setters: Record<string, (val?:string | null) => void> = {
+    const setters: Record<string, (val?:string | [number, number] | null) => void> = {
         Head: setHeadNode,
         Hair: setHairNode,
         Nose: setNoseNode,
@@ -27,10 +27,14 @@ export default function AssetButton({
     }
     const onSelectAsset = () =>{
         const setter = setters[assetCategory];
+        if (assetCategory == "Eyes" || assetCategory == "Mouth"){
+            setter(assetOffset);
+            return;
+        }
         setter(assetNode);
     }
     return(
-        <div className="w-25 h-25 rounded overflow-hidden shadow-lg m-3 mt-0 border-2 border-black">
+        <div className="w-25 h-25 rounded overflow-hidden shadow-lg m-3 border-2 border-black">
             <button 
                 type="button" 
                 onClick={() => onSelectAsset()}

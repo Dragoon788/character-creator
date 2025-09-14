@@ -5,9 +5,11 @@ import { db } from '../../../firebase/clientApp';
 
 import AssetCarousel from './assetCarousel';
 import CategoryCarousel from './categoryCarousel';
+import DialogueBox from './dialogueBox';
 import ColorSelector from './colorSelector';
 import Controls from './controls';
 import { useCategoryContext } from '@/app/contexts/categoryContext';
+import { useColorContext } from '../contexts/colorContext';
 
 export interface Asset{
     displayName: string;
@@ -22,7 +24,7 @@ export interface Category{
     categoryImage: string;
 }
 
-export interface Color{
+export interface ColorType{
     colorName: string;
     group: string;
 }
@@ -33,9 +35,10 @@ export interface Color{
 
 export default function FaceMods(){
     const { category, categoryBounds } = useCategoryContext();
+    const { setColorList } = useColorContext();
     const [assetList, setAssetList] = useState<Asset[]>([]);
     const [categoryList, setCategoryList] = useState<Category[]>([]);
-    const [colorList, setColorList] = useState<Color[]>([]);
+    // const [colorList, setColorList] = useState<ColorType[]>([]);
     
     // const [assetPage, setAssetPage] = useState(0);
     
@@ -60,7 +63,7 @@ export default function FaceMods(){
     const retrieveColors = async () =>{
         const q = query (colorsRef, where ("group", "==", category));
         const colorDocs = await getDocs(q);
-        const colors = colorDocs.docs.map(d => d.data() as Color)
+        const colors = colorDocs.docs.map(d => d.data() as ColorType)
         // console.log("Category Docs: ", categories);
         setColorList(colors);
     }
@@ -71,18 +74,10 @@ export default function FaceMods(){
     }, [category, categoryBounds]);
 
     return(
-        <div className="flex flex-wrap justify-center w-[550px] h-[650px] bg-red-500">
+        <div className="flex flex-wrap justify-center w-1/2 h-5/4 bg-red-500 mr-7">
             <CategoryCarousel categoryList={categoryList}/>
             <AssetCarousel assetList= {assetList}/>
-        {/* Only show ColorSelector for specific categories */}
-        {["Head", "Hair", "Body"].includes(category) && (
-            <ColorSelector colorList={colorList} />
-        )}
-
-        {/* Only show Controls for other categories */}
-        {["Eyes", "Mouth"].includes(category) && (
-            <Controls category={category} />
-  )}
+            <DialogueBox/>
         </div>
     );
 }

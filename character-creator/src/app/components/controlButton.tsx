@@ -1,5 +1,5 @@
 'use client';
-import { useModelContext, EyePosition } from "../contexts/modelContext";
+import { useModelContext } from "../contexts/modelContext";
 
 interface controllerProps {
     // colorList: Color[];
@@ -11,24 +11,24 @@ interface controllerProps {
 
 export default function ControlButton( { isPositive, isX, category, buttonIcon } : controllerProps){
     // console.log(assetList);
-    const { eyePosition, setEyePosition, mouthPosition, setMouthPosition} = useModelContext();
+    const { eyePosition, setEyePosition, mouthPosition, setMouthPosition, nosePosition, setNosePosition} = useModelContext();
 
     const moveEye = () =>{
         if (isX && isPositive){
-            const max = Math.min(0.17, eyePosition.x + 0.01);
-            setEyePosition ((prev: EyePosition) => ({...prev, ["x"]: max}));
+            const max = Math.min(0.17, eyePosition[0] + 0.01);
+            setEyePosition ((prev: [number,number]) => ({...prev, [0]: max}));
         }
         else if (isX && !isPositive){
-            const min = Math.max(0.10, eyePosition.x - 0.01);
-            setEyePosition ((prev: EyePosition) => ({...prev, ["x"]: min}));
+            const min = Math.max(0.10, eyePosition[0] - 0.01);
+            setEyePosition ((prev: [number,number]) => ({...prev, [0]: min}));
         }
         else if (!isX && isPositive){
-            const max = Math.min(0.07, eyePosition.y + 0.01);
-            setEyePosition ((prev: EyePosition) => ({...prev, ["y"]: max}));
+            const max = Math.min(0.07, eyePosition[1] + 0.01);
+            setEyePosition ((prev: [number,number]) => ({...prev, [1]: max}));
         }
         else{
-            const min = Math.max(0, eyePosition.y - 0.01);
-            setEyePosition ((prev: EyePosition) => ({...prev, ["y"]: min}));
+            const min = Math.max(0, eyePosition[1] - 0.01);
+            setEyePosition ((prev: [number,number]) => ({...prev, [1]: min}));
         }
     }
 
@@ -43,9 +43,23 @@ export default function ControlButton( { isPositive, isX, category, buttonIcon }
         }
     }
 
+    // Maybe fix later, am just duplicating for now:
+
+    const moveNose = () => {
+        if (isPositive){
+            const max = Math.min(0.05, nosePosition + 0.01);
+            setNosePosition(max);
+        }
+        else{
+            const min = Math.max(-0.05, nosePosition - 0.01);
+            setNosePosition(min);
+        }
+    }
+
     const setters: Record<string, (val?:string) => void> = {
         "Eyes": moveEye,
         "Mouth": moveMouth,
+        "Nose": moveNose,
     }
 
     const onIncrement = () =>{
@@ -54,9 +68,9 @@ export default function ControlButton( { isPositive, isX, category, buttonIcon }
     }
 
     return(
-        <div className="flex flex-wrap justify-center items-center w-[550px] h-[100px] bg-blue-500">
+        <div className="flex flex-wrap justify-center items-center">
             <button 
-                className="text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm px-2.5 py-2.5 text-center me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                className="w-15 h-15 rounded-xl shadow-lg m-2 hover:bg-blue-800"
                 type="button" 
                 onClick={() => {
                     onIncrement();

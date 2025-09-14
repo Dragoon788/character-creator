@@ -33,15 +33,14 @@ export default function AssetButton({
             setCurrAsset(assetName)
             return;
         }
-        console.log(assetNode);
         setter(assetNode);
         setCurrAsset(assetName);
     }
     return(
         <div className={
             assetName === currAsset
-            ? "w-25 h-25 rounded overflow-hidden shadow-lg m-3 border-3 border-blue-500"
-            : "w-25 h-25 rounded overflow-hidden shadow-lg m-3"
+            ? "w-25 h-25 rounded overflow-hidden shadow-lg m-3 mb-9 border-3 border-blue-500"
+            : "w-25 h-25 rounded overflow-hidden shadow-lg m-3 mb-10"
         }>
             <button 
                 type="button" 

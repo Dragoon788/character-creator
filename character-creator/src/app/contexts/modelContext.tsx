@@ -6,18 +6,16 @@ interface ModelContextProviderProps{
     children: ReactNode;
 }
 
-export interface EyePosition{
-    x: number;
-    y: number;
-}
-
-interface Model {
+export interface Model {
     headNode: string;
     hairNode: string;
     bodyNode: string;
     noseNode: string;
     eyeOffset: [number, number];
     mouthOffset: [number, number];
+    eyePosition: [number, number];
+    nosePosition: number;
+    mouthPosition: number;
 }
 
 
@@ -43,8 +41,11 @@ interface ModelContextType {
     mouthOffset: [number, number];
     setMouthOffset: Dispatch<any>;
 
-    eyePosition: EyePosition;
+    eyePosition: [number, number];
     setEyePosition: Dispatch<any>;
+
+    nosePosition: number;
+    setNosePosition: Dispatch<any>;
 
     mouthPosition: number;
     setMouthPosition: Dispatch<any>;
@@ -53,10 +54,6 @@ interface ModelContextType {
     setCurrAsset: Dispatch<any>;
 }
 
-const defaultEyePosition: EyePosition = {
-    x: 0.12,
-    y: 0,
-}
 
 const defaultModel: Model = {
   headNode: 'Head1',
@@ -65,6 +62,9 @@ const defaultModel: Model = {
   noseNode: 'Nose1',
   eyeOffset: [1,1], //X can't be > 2, and Y can't be > 19
   mouthOffset: [1,1], // X can't be > 2, Y can't be > 11
+  eyePosition: [0.12,0],
+  nosePosition: 0,
+  mouthPosition: -0.15,
 };
 
 // const defaultColor: Color = {
@@ -96,11 +96,14 @@ const ModelContext = createContext<ModelContextType>({
     mouthOffset: defaultModel.mouthOffset,
     setMouthOffset: () => {},
 
-    eyePosition: defaultEyePosition,
+    eyePosition: defaultModel.eyePosition,
     setEyePosition: () => {},
 
-    mouthPosition: -0.15,
+    mouthPosition: defaultModel.mouthPosition,
     setMouthPosition: () => {},
+    
+    nosePosition: defaultModel.nosePosition,
+    setNosePosition: () => {},
 
     currAsset: 'Head1',
     setCurrAsset: () => {},
@@ -119,8 +122,9 @@ export default function ModelContextProvider({
     const [noseNode, setNoseNode] = useState('Nose1');
     const [eyeOffset, setEyeOffset] = useState<[number, number]>([1,1]);
     const [mouthOffset, setMouthOffset] = useState<[number, number]>([1,1]);
-    const [eyePosition, setEyePosition] = useState(defaultEyePosition);
+    const [eyePosition, setEyePosition] = useState<[number,number]>([0.12,0]);
     const [mouthPosition, setMouthPosition] = useState(-0.15);
+    const [nosePosition, setNosePosition] = useState(0);
     const [currAsset, setCurrAsset] = useState('Head1');
 
     const contextValue = {
@@ -133,6 +137,7 @@ export default function ModelContextProvider({
         mouthOffset, setMouthOffset,
         eyePosition, setEyePosition,
         mouthPosition, setMouthPosition,
+        nosePosition, setNosePosition,
         currAsset, setCurrAsset,
     }
 

@@ -1,12 +1,11 @@
 'use client';
 
 import { createContext, ReactNode, useContext, useState, Dispatch } from 'react';
-import { string } from 'three/tsl';
+import {ColorType} from '../components/faceMods';
 
 interface ColorContextProviderProps{
     children: ReactNode;
 }
-
 export interface Color {
     headColor: string;
     hairColor: string;
@@ -19,6 +18,8 @@ interface ColorContextType {
     setColor: Dispatch<any>;
     currColor: string;
     setCurrColor: Dispatch<any>;
+    colorList: ColorType[];
+    setColorList: Dispatch<any>;
 }
 
 const defaultColor: Color = {
@@ -33,6 +34,8 @@ const ColorContext = createContext<ColorContextType>({
     setColor: () => {},
     currColor: defaultColor.headColor,
     setCurrColor: () => {},
+    colorList: [],
+    setColorList: () => {},
 });
 
 export const useColorContext = () => useContext(ColorContext);
@@ -42,9 +45,10 @@ export default function ColorContextProvider({
 }: ColorContextProviderProps){
     const [color, setColor] = useState(defaultColor);
     const [currColor, setCurrColor] = useState(defaultColor.headColor);
+    const [colorList, setColorList] = useState([]);
 
     return(
-        <ColorContext.Provider value ={{ color, setColor, currColor,  setCurrColor}}>
+        <ColorContext.Provider value ={{ color, setColor, currColor,  setCurrColor, colorList, setColorList}}>
             {children}
         </ColorContext.Provider>
     );

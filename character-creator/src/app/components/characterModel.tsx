@@ -4,15 +4,18 @@ import * as THREE from "three";
 import { useModelContext } from '@/app/contexts/modelContext';
 import { useColorContext } from '@/app/contexts/colorContext';
 
+import WeeBodies from "./WeeBodies";
+
 
 export default function Character(){
-    const { nodes : bodyNodes, materials : bodyMaterials, scene : bodyScene} = useGLTF("/models/weeBodies.glb");
+    const { nodes : bodyNodes, materials : bodyMaterials, scene: bodyScene} = useGLTF("/models/weeBodies.glb");
     const { nodes: headNodes, materials: headMaterials, scene : headScene} = useGLTF("/models/weeHeads.glb");
     const { nodes: hairNodes, materials: hairMaterials, scene : hairScene} = useGLTF("/models/weeHair.glb");
     const { nodes: noseNodes, materials: noseMaterials, scene : noseScene } = useGLTF("/models/weeNoses.glb");
 
-    const { headNode, hairNode, bodyNode, noseNode, eyeOffset, mouthOffset, eyePosition, mouthPosition } = useModelContext();
+    const { headNode, hairNode, bodyNode, noseNode, eyeOffset, mouthOffset, eyePosition, mouthPosition, nosePosition } = useModelContext();
     const { color } = useColorContext();
+
 
     // const shadowMap = useTexture("/textures/shadow.png");
     // const envMap = useTexture("/textures/env0.png");
@@ -72,6 +75,8 @@ export default function Character(){
     // useEffect(() =>{
     //     console.log("Nodes: ", noseNodes);
     // });
+
+
     return (
         <group>
             {/* <primitive object={nodes.polygon0} /> */}
@@ -80,11 +85,11 @@ export default function Character(){
             <primitive object={headNodes[headNode]} />
             <primitive object={hairNodes[hairNode]} />
             <group position={[0, 1.5, 0.28]}>
-                <mesh scale={[-1, 1, 1]} position={[-eyePosition.x, eyePosition.y, 0]}>
+                <mesh scale={[-1, 1, 1]} position={[-eyePosition[0], eyePosition[1], 0]}>
                     <planeGeometry args={[0.2, 0.2]} />
                     <meshBasicMaterial map={eyeTexture} transparent alphaTest={0.5} depthWrite={false} />
                 </mesh>
-                <mesh position={[eyePosition.x, eyePosition.y, 0]}>
+                <mesh position={[eyePosition[0], eyePosition[1], 0]}>
                     <planeGeometry args={[0.2, 0.2]} />
                     <meshBasicMaterial map={eyeTexture} transparent alphaTest={0.5} depthWrite={false}/>
                 </mesh>
@@ -106,7 +111,7 @@ export default function Character(){
                     <meshBasicMaterial map={noseTexture} transparent />
                 </mesh> */}
 
-                <primitive object={noseNodes[noseName]}>
+                <primitive object={noseNodes[noseName]} position={[0, nosePosition, 0]}>
                     <mesh geometry={(noseNodes[noseMesh] as THREE.Mesh).geometry}>
                         <meshBasicMaterial map={noseTexture} transparent color="black" alphaTest={0.5} depthWrite={false} />
                     </mesh>

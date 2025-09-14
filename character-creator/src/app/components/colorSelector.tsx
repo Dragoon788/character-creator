@@ -1,15 +1,15 @@
 'use client';
 import ColorButton from './colorButton';
-import { Color } from './faceMods';
+import { ColorType } from './faceMods';
 
 interface colorSelectorProps {
-    colorList: Color[];
+    colorList: ColorType[];
 }
 
 export default function ColorSelector( { colorList } : colorSelectorProps){
     // console.log(assetList);
     return(
-        <div className="flex flex-wrap justify-center items-center w-[550px] h-[100px] bg-blue-500">
+        <div className="absolute z-50 flex flex-wrap justify-center items-center w-full h-1/6">
             {colorList.map((color) => 
                 <ColorButton key={color.colorName} colorName={color.colorName} imagePath={"Hair1.png"} />
                 )}

@@ -12,7 +12,7 @@ export default function CategoryCarousel( { categoryList } : categoryCarouselPro
     // console.log(categoryList);
     
     return(
-        <div className="flex flex-wrap justify-center items-center w-[550px] h-[100px] bg-blue-500">
+        <div className="flex flex-wrap justify-center items-center w-full h-1/6 bg-blue-500">
             <OrderButton isPositive={false} buttonIcon={"<"}/>
             {categoryList.map((category) => 
                 <CategoryButton

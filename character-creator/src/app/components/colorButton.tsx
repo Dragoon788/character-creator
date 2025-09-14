@@ -31,8 +31,8 @@ export default function ColorButton({ colorName, imagePath}: colorButtonProps){
     return(
         <div className={
             colorName === currColor
-            ? "w-25 h-25 rounded overflow-hidden shadow-lg m-3 border-3 border-blue-500"
-            : "w-25 h-25 rounded overflow-hidden shadow-lg m-3"
+            ? "w-20 h-15 rounded overflow-hidden shadow-lg m-3 border-3 border-blue-500"
+            : "w-20 h-15 rounded overflow-hidden shadow-lg m-3"
         }>
             <button 
                 type="button" 

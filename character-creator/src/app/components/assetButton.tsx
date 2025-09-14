@@ -28,6 +28,7 @@ export default function AssetButton({
     }
     const onSelectAsset = () =>{
         const setter = setters[assetCategory];
+        console.log(assetName);
         if (assetCategory == "Eyes" || assetCategory == "Mouth"){
             setter(assetOffset);
             setCurrAsset(assetName)

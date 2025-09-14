@@ -1,13 +1,11 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { getDocs, query, collection, where, orderBy, startAfter, limit } from "firebase/firestore";
+import { getDocs, query, collection, where} from "firebase/firestore";
 import { db } from '../../../firebase/clientApp';
 
 import AssetCarousel from './assetCarousel';
 import CategoryCarousel from './categoryCarousel';
 import DialogueBox from './dialogueBox';
-import ColorSelector from './colorSelector';
-import Controls from './controls';
 import { useCategoryContext } from '@/app/contexts/categoryContext';
 import { useColorContext } from '../contexts/colorContext';
 

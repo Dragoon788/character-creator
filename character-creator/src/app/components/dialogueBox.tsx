@@ -35,8 +35,8 @@ export default function DialogueBox()  {
         const newDoc = {
             glbName: glbName,
             glbMessage: glbMessage,
-            model: {finalModel},
-            color: {color},
+            model: {...finalModel},
+            color: {...color},
         }
         e.preventDefault();
         setLoading(true);

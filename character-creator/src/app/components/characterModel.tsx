@@ -1,5 +1,5 @@
-import { useGLTF, useTexture } from "@react-three/drei";
-import { useEffect } from "react";
+import { useGLTF, useTexture, useAnimations } from "@react-three/drei";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { useModelContext, Model } from '@/app/contexts/modelContext';
 import { useColorContext, Color } from '@/app/contexts/colorContext';
@@ -10,13 +10,20 @@ interface CharacterProps{
 }
 
 export default function Character( { model, color }: CharacterProps){
-    const { nodes : bodyNodes, materials : bodyMaterials, scene: bodyScene} = useGLTF("/models/weeBodies.glb");
+    const { nodes : bodyNodes, materials : bodyMaterials, scene: bodyScene, animations: bodyAnimations} = useGLTF("/models/weeBodies.glb");
     const { nodes: headNodes, materials: headMaterials, scene : headScene} = useGLTF("/models/weeHeads.glb");
     const { nodes: hairNodes, materials: hairMaterials, scene : hairScene} = useGLTF("/models/weeHair.glb");
     const { nodes: noseNodes, materials: noseMaterials, scene : noseScene } = useGLTF("/models/weeNoses.glb");
 
     const { headNode, hairNode, bodyNode, noseNode, eyeOffset, mouthOffset, eyePosition, mouthPosition, nosePosition } = useModelContext();
     // const { color } = useColorContext();
+    const { actions } = useAnimations(bodyAnimations, bodyScene)
+
+    useEffect(() => {
+        if (actions.weeIdle) {
+        actions.weeIdle.play()
+        }
+    }, [actions])
 
 
     // const shadowMap = useTexture("/textures/shadow.png");
@@ -82,8 +89,7 @@ export default function Character( { model, color }: CharacterProps){
     return (
         <group>
             {/* <primitive object={nodes.polygon0} /> */}
-            <primitive object={bodyNodes[bodyLower]} />
-            <primitive object={bodyNodes[bodyUpper]} />
+            <primitive object={bodyScene}/>
             <primitive object={headNodes[model.headNode]} />
             <primitive object={hairNodes[model.hairNode]} />
             <group position={[0, 1.5, 0.28]}>

@@ -17,8 +17,10 @@ export default function ColorButton({ colorName, imagePath}: colorButtonProps){
         "Body": "shirtColor"
     }
 
+    const key = setters[category];
+
+
     const onSelectAsset = () =>{
-        const key = setters[category];
         if (!key) {
             console.warn(`No setter found for category: ${category}`);
             return;
@@ -30,7 +32,7 @@ export default function ColorButton({ colorName, imagePath}: colorButtonProps){
 
     return(
         <div className={
-            colorName === currColor
+            colorName === color[key]
             ? "w-20 h-15 rounded overflow-hidden shadow-lg m-3 border-3 border-blue-500"
             : "w-20 h-15 rounded overflow-hidden shadow-lg m-3"
         }>

@@ -19,6 +19,17 @@ export interface Model {
 }
 
 
+export interface currAssets{
+    [key: string]: string;
+    Head: string;
+    Hair: string;
+    Body: string;
+    Nose: string;
+    Eyes: string;
+    Mouth: string;
+}
+
+
 interface ModelContextType {
     model: Model;
     setModel: Dispatch<any>;
@@ -50,8 +61,8 @@ interface ModelContextType {
     mouthPosition: number;
     setMouthPosition: Dispatch<any>;
 
-    currAsset: string;
-    setCurrAsset: Dispatch<any>;
+    currAssets: currAssets;
+    setCurrAssets: Dispatch<any>;
 }
 
 
@@ -67,12 +78,14 @@ const defaultModel: Model = {
   mouthPosition: -0.15,
 };
 
-// const defaultColor: Color = {
-//     headColor: "peachfuzz",
-//     hairColor: "black",
-//     shirtColor: "skyblue",
-//     pantColor: "grey",
-// }
+const defaultCurrAssets: currAssets = {
+    Head: 'Head1',
+    Hair: 'Hair1',
+    Nose: 'Nose1',
+    Body: 'weeBodies',
+    Eyes: 'Eye1',
+    Mouth: 'Mouth1',
+}
 
 const ModelContext = createContext<ModelContextType>({
     model: defaultModel,
@@ -105,8 +118,8 @@ const ModelContext = createContext<ModelContextType>({
     nosePosition: defaultModel.nosePosition,
     setNosePosition: () => {},
 
-    currAsset: 'Head1',
-    setCurrAsset: () => {},
+    currAssets: defaultCurrAssets,
+    setCurrAssets: () => {},
 
 });
 
@@ -125,7 +138,7 @@ export default function ModelContextProvider({
     const [eyePosition, setEyePosition] = useState<[number,number]>([0.12,0]);
     const [mouthPosition, setMouthPosition] = useState(-0.15);
     const [nosePosition, setNosePosition] = useState(0);
-    const [currAsset, setCurrAsset] = useState('Head1');
+    const [currAssets, setCurrAssets] = useState<currAssets>(defaultCurrAssets);
 
     const contextValue = {
         model, setModel,
@@ -138,7 +151,7 @@ export default function ModelContextProvider({
         eyePosition, setEyePosition,
         mouthPosition, setMouthPosition,
         nosePosition, setNosePosition,
-        currAsset, setCurrAsset,
+        currAssets, setCurrAssets,
     }
 
     return(

@@ -1,5 +1,5 @@
 'use client';
-import { useModelContext } from '@/app/contexts/modelContext';
+import { useModelContext, currAssets } from '@/app/contexts/modelContext';
 
 interface assetButtonProps{
     assetName:string;
@@ -16,7 +16,7 @@ export default function AssetButton({
     assetImage,
     assetOffset,
 }: assetButtonProps){
-    const { setHeadNode, setHairNode, setNoseNode, setEyeOffset, setMouthOffset, currAsset, setCurrAsset, setBodyNode} = useModelContext();
+    const { setHeadNode, setHairNode, setNoseNode, setEyeOffset, setMouthOffset, currAssets, setCurrAssets, setBodyNode} = useModelContext();
 
     const setters: Record<string, (val?:string | [number, number] | null) => void> = {
         Head: setHeadNode,
@@ -28,18 +28,18 @@ export default function AssetButton({
     }
     const onSelectAsset = () =>{
         const setter = setters[assetCategory];
-        console.log(assetName);
+        // console.log(currAssets);
         if (assetCategory == "Eyes" || assetCategory == "Mouth"){
             setter(assetOffset);
-            setCurrAsset(assetName)
+            setCurrAssets((prev: currAssets) => ({ ...prev, [assetCategory]: assetName }))
             return;
         }
         setter(assetNode);
-        setCurrAsset(assetName);
+        setCurrAssets((prev: currAssets) => ({ ...prev, [assetCategory]: assetName }));
     }
     return(
         <div className={
-            assetName === currAsset
+            assetName === currAssets[assetCategory]
             ? "w-25 h-25 rounded overflow-hidden shadow-lg m-3 mb-9 border-3 border-blue-500"
             : "w-25 h-25 rounded overflow-hidden shadow-lg m-3 mb-10"
         }>

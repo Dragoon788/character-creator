@@ -6,7 +6,11 @@ import {ColorType} from '../components/faceMods';
 interface ColorContextProviderProps{
     children: ReactNode;
 }
+
+export type currAssets = Record<string, string>;
+
 export interface Color {
+    [key: string]: string;
     headColor: string;
     hairColor: string;
     shirtColor: string;

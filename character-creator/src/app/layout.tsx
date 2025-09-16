@@ -5,6 +5,12 @@ import ModelContextProvider from './contexts/modelContext'
 import CategoryContextProvider from "./contexts/categoryContext";
 import ColorContextProvider from "./contexts/colorContext";
 
+import localFont from 'next/font/local'
+ 
+const newRodin = localFont({
+  src: './fonts/FOT-NewRodin Pro B.otf',
+})
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -28,7 +34,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={newRodin.className}
+        // className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ModelContextProvider><CategoryContextProvider><ColorContextProvider>{children}</ColorContextProvider></CategoryContextProvider></ModelContextProvider>
       </body>

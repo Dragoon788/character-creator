@@ -44,6 +44,7 @@ export default function WeeMaker() {
     const categoriesRef = collection(db, "CustomizationGroups");
     const colorsRef = collection(db, "CustomizationColors");
 
+    // RETRIEVING INFO FROM FIRESTORE DB
     const retrieveAssets = async () => {
         const q = query(assetsRef, where("group", "==", category));
         const assetsDocs = await getDocs(q);

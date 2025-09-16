@@ -109,3 +109,6 @@ Today, I'll continue cleaning up my codebase as well as the database and improvi
 
 ## cleaning up CustomizationColors
 Right now, I'm currently storing each of the colors individaully attached to the group like I did with the assets. Instead of storing them separately and iterating through the list, I will store the list of colors for each group as a string of arrays (color Names). I had to fix the different type declaration in weeMaker and also the way we indexed through our list from firebase. Further, I also removed the currColor state from our color Context and now just track it through our color State.
+
+## Fixing how our assets and category are referenced
+Throughout the process so far, I've been using the string to reference the current category and assets. This is a bit finnicky since if I make a change to my database, it may not be the proper type and can't be read. So instead of using the displayName string, I will instead be using the documentID.

@@ -9,7 +9,7 @@ interface colorButtonProps{
 
 export default function ColorButton({ colorName, imagePath}: colorButtonProps){
     // getting our appropriate values in our colorContext
-    const { color, setColor, setCurrColor } = useColorContext();
+    const { color, setColor } = useColorContext();
     const { category } = useCategoryContext();
 
     // Record to properly map our category Name to our proper key in our color object in colorContext

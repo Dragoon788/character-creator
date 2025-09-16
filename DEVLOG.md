@@ -108,4 +108,4 @@ Today I just spent time cleaning up the controlButton code and making it cleaner
 Today, I'll continue cleaning up my codebase as well as the database and improving flow between components.
 
 ## cleaning up CustomizationColors
-Right now, I'm currently storing each of the colors individaully attached to the group like I did with the assets. Instead of storing them separately and iterating through the list, I will store the list of colors for each group as a string of arrays (color Names).
+Right now, I'm currently storing each of the colors individaully attached to the group like I did with the assets. Instead of storing them separately and iterating through the list, I will store the list of colors for each group as a string of arrays (color Names). I had to fix the different type declaration in weeMaker and also the way we indexed through our list from firebase. Further, I also removed the currColor state from our color Context and now just track it through our color State.

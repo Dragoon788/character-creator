@@ -1,7 +1,6 @@
 'use client';
 
 import { createContext, ReactNode, useContext, useState, Dispatch } from 'react';
-import {ColorType} from '../components/faceMods';
 
 interface ColorContextProviderProps{
     children: ReactNode;

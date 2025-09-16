@@ -2,18 +2,21 @@
 import CategoryButton from './categoryButton';
 import OrderButton from './incrementOrder';
 
-import { Category } from './faceMods';
+import { Category } from './weeMaker';
 
 interface categoryCarouselProps {
     categoryList: Category[];
 }
 
+// Category Bounds feels a bit finnicky maybe fix
+
 export default function CategoryCarousel( { categoryList } : categoryCarouselProps){
-    // console.log(categoryList);
-    
     return(
         <div className="flex flex-wrap justify-center items-center w-full h-1/6 bg-blue-500">
+            {/* Category click through button */}
             <OrderButton isPositive={false} buttonIcon={"<"}/>
+
+            {/* Our actual category selector */}
             {categoryList.map((category) => 
                 <CategoryButton
                     key={category.Name}
@@ -21,19 +24,9 @@ export default function CategoryCarousel( { categoryList } : categoryCarouselPro
                     categoryImage={category.categoryImage}
                 />
             )}
+
+            {/* CategorY clickthrough button */}
             <OrderButton isPositive={true} buttonIcon={">"}/>
-            {/* <AssetButton assetName={"Fluffy Hair!"} assetNode={"Hair55"} assetCategory={"Hair"} assetImage={"Hair1.png"}/>
-            <AssetButton assetName={"Fluffy Hair!"} assetNode={"Hair55"} assetCategory={"Hair"} assetImage={"Hair1.png"}/>
-            <AssetButton assetName={"Fluffy Hair!"} assetNode={"Hair55"} assetCategory={"Hair"} assetImage={"Hair1.png"}/>
-            <AssetButton assetName={"Fluffy Hair!"} assetNode={"Hair55"} assetCategory={"Hair"} assetImage={"Hair1.png"}/>
-            <AssetButton assetName={"Fluffy Hair!"} assetNode={"Hair55"} assetCategory={"Hair"} assetImage={"Hair1.png"}/>
-            <AssetButton assetName={"Fluffy Hair!"} assetNode={"Hair55"} assetCategory={"Hair"} assetImage={"Hair1.png"}/>
-            <AssetButton assetName={"Fluffy Hair!"} assetNode={"Hair55"} assetCategory={"Hair"} assetImage={"Hair1.png"}/>
-            <AssetButton assetName={"Fluffy Hair!"} assetNode={"Hair55"} assetCategory={"Hair"} assetImage={"Hair1.png"}/> */}
-            {/* <AssetButton assetName={"Fluffy Hair!"} assetNode={"Hair55"} assetCategory={"Hair"} assetImage={"Hair1.png"}/>
-            <AssetButton assetName={"Fluffy Hair!"} assetNode={"Hair55"} assetCategory={"Hair"} assetImage={"Hair1.png"}/>
-            <AssetButton assetName={"Fluffy Hair!"} assetNode={"Hair55"} assetCategory={"Hair"} assetImage={"Hair1.png"}/>
-            <AssetButton assetName={"Fluffy Hair!"} assetNode={"Hair55"} assetCategory={"Hair"} assetImage={"Hair1.png"}/> */}
         </div>
     );
 }

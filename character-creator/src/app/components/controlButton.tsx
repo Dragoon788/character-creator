@@ -1,8 +1,8 @@
 'use client';
-import { mixElement } from "three/tsl";
 import { useModelContext } from "../contexts/modelContext";
 
 interface controllerProps {
+    // Prop for handling the position of the movement passed
     increment: { x: number; y: number };
     categoryName: string;
     buttonIcon: string;
@@ -10,16 +10,11 @@ interface controllerProps {
 }
 
 export default function ControlButton( { increment, categoryName, buttonIcon } : controllerProps){
+    // Faical Positions and setter functions
     const { eyePosition, setEyePosition, mouthPosition, setMouthPosition, nosePosition, setNosePosition} = useModelContext();
 
-    // const setters: Record <string, (val?:{x: number; y: number}) => void> = {
-    //     Eyes: setEyePosition,
-    //     Mouth: setMouthPosition,
-    //     Nose: setNosePosition,
-    // }
-
+    // Helper function for moving the different components facial textures
     const movePosition = () => {
-        const newPosition : { x:number; y:number} = increment;
         let maxX = 0.17;
         let minX = 0.1;
         let maxY = 0.07;
@@ -37,7 +32,7 @@ export default function ControlButton( { increment, categoryName, buttonIcon } :
         }
         else if (categoryName == "Nose"){
             maxY = 0.05;
-            minY = 0.05;
+            minY = -0.05;
             const newPosition : { x:number; y:number} = {x: nosePosition.x, y: (Math.min(Math.max(nosePosition.y + increment.y, minY), maxY))};
             setNosePosition(newPosition);
         }

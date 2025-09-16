@@ -26,9 +26,12 @@ export default function ThreeScene() {
       <Canvas camera= {{position: [0, 1.4, 1]}}>
         {/* Camera Controls */}
         <OrbitControls target={[0, 1.4, 0]} maxPolarAngle={1.5} minPolarAngle={1.5} minAzimuthAngle={-0.5} maxAzimuthAngle={0.5}/>
+        
         {/* Lighting */}
         <ambientLight />
         <directionalLight position={[10, 10, 5]} />
+
+        {/* Our character model that we are rendering */}
         <Character model={currModel} color={color}/>
         {/* <Avatar/> */}
       </Canvas>

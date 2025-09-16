@@ -8,26 +8,27 @@ interface colorButtonProps{
 }
 
 export default function ColorButton({ colorName, imagePath}: colorButtonProps){
-    const { color, setColor, currColor, setCurrColor } = useColorContext();
+    // getting our appropriate values in our colorContext
+    const { color, setColor, setCurrColor } = useColorContext();
     const { category } = useCategoryContext();
 
+    // Record to properly map our category Name to our proper key in our color object in colorContext
     const setters: Record <string, string> ={
         "Head": "headColor",
         "Hair": "hairColor",
         "Body": "shirtColor"
     }
-
     const key = setters[category];
 
-
-    const onSelectAsset = () =>{
-        if (!key) {
+    // Helper function for selecting the color 
+    const onSelectColor = () =>{
+        if (key) {
+            setColor((prev: Color) => ({ ...prev, [key]: colorName }));
+        }
+        else{
             console.warn(`No setter found for category: ${category}`);
             return;
         }
-        setColor((prev: Color) => ({ ...prev, [key]: colorName }));
-        setCurrColor(colorName);
-        // console.log(colorName)
     }
 
     return(
@@ -38,7 +39,7 @@ export default function ColorButton({ colorName, imagePath}: colorButtonProps){
         }>
             <button 
                 type="button" 
-                onClick={() => onSelectAsset()}
+                onClick={() => onSelectColor()}
             >
                 {colorName}
                 {/* <img className="w-full h-full items-center" src={imagePath} alt={imagePath}/> */}

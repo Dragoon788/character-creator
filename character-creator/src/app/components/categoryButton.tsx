@@ -12,7 +12,6 @@ export default function CategoryButton({
     const { category, setCategory} = useCategoryContext();
 
     const onSelectCategory = () =>{
-        console.log("Current Category: ", categoryName)
         setCategory(categoryName);
     }
     return(

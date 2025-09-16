@@ -1,24 +1,31 @@
-import { useColorContext } from '../contexts/colorContext'
 import { useCategoryContext } from '../contexts/categoryContext';
 
 import ThreeScene from './threeScene';
 import ColorSelector from './colorSelector';
 import Controls from './controls';
 
-export default function ModelContainer() {
-    const { colorList } = useColorContext();
+interface ModelContainerProps {
+    // Names of colors for the current Category that we are prop drilling to colorSelector
+    colorList: string[]
+}
+
+export default function ModelContainer( {colorList} : ModelContainerProps) {
+    // Current Category
     const { category } = useCategoryContext();
-    console.log(colorList)
 
     return (
         <div className="relative w-2/5 h-full bg-blue-300 rounded-3xl">
+            {/* Color Selector for picking the model colors that only appears for Head, Hair, and Body */}
             {["Head", "Hair", "Body"].includes(category) && (
                 <ColorSelector colorList={colorList} />
             )}
-    
+
+            {/* Face controls that move the position of facial textures and only appears for Eyes, Mouth, and Nose */}
             {["Eyes", "Mouth", "Nose"].includes(category) && (
                 <Controls category={category} />
             )}
+
+            {/* Three.js scene containing all the lights and our model */}
             <ThreeScene/>
         </div>
     );

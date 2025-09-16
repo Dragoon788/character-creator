@@ -7,31 +7,25 @@ import { addDoc, collection } from 'firebase/firestore';
 import { useModelContext, Model } from '../contexts/modelContext';
 import { useColorContext } from '../contexts/colorContext';
 
-
 export default function DialogueBox()  {
+    // Get all the final model parts and color for saving the model
     const { hairNode, headNode, bodyNode, noseNode, eyeOffset, mouthOffset, eyePosition, mouthPosition, nosePosition} = useModelContext();
     const { color } = useColorContext();
 
+    // DialogRef for referencing the modal
     const dialogRef = useRef<HTMLDialogElement | null>(null);
 
+    // States to track the user input and actions in the modal
     const [glbName, setGlbName] = useState('');
     const [glbMessage, setGlbMessage] = useState('');
     const [loading, setLoading] = useState(false);
 
+    // Firestore database ModelArchive Ref
     const archiveRef = collection(db, "ModelArchive");
 
+    // helper function for when user submits their model
     const submitDoc = async (e: React.FormEvent) => {
-        const finalModel : Model = {
-            hairNode,
-            headNode,
-            bodyNode,
-            noseNode,
-            eyeOffset,
-            mouthOffset,
-            eyePosition,
-            mouthPosition,
-            nosePosition,
-        }
+        const finalModel : Model = {hairNode, headNode, bodyNode, noseNode, eyeOffset, mouthOffset, eyePosition, mouthPosition, nosePosition}
         const newDoc = {
             glbName: glbName,
             glbMessage: glbMessage,
@@ -56,6 +50,7 @@ export default function DialogueBox()  {
 
   return (
     <>
+    {/* Think Ijust ripped this html because I thought my own form looked awful */}
       <dialog
         ref={dialogRef}
         className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 
@@ -105,7 +100,7 @@ export default function DialogueBox()  {
       </dialog>
 
       <button
-        className="mt-6 px-6 py-3 bg-green-600 text-white rounded-lg text-lg 
+        className="w-full mt-6 px-6 py-3 bg-green-600 text-white rounded-lg text-lg 
                    hover:bg-green-700"
         onClick={() => dialogRef.current?.showModal()}
       >

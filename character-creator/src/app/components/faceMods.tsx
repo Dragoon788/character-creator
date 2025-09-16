@@ -1,80 +1,26 @@
 'use client';
-import { useState, useEffect } from 'react';
-import { getDocs, query, collection, where} from "firebase/firestore";
-import { db } from '../../../firebase/clientApp';
-
 import AssetCarousel from './assetCarousel';
 import CategoryCarousel from './categoryCarousel';
 import DialogueBox from './dialogueBox';
-import { useCategoryContext } from '@/app/contexts/categoryContext';
-import { useColorContext } from '../contexts/colorContext';
 
-export interface Asset{
-    displayName: string;
-    group: string;
-    nodeName: string;
-    offset?: {xOffset: number; yOffset: number} | null;
+import { Category, Asset } from './weeMaker';
+
+interface faceModsProps {
+    // data retrieved from database being prop drilled
+    categoryList: Category[];
+    assetList: Asset[];
 }
 
-export interface Category{
-    Name: string;
-    Position: number;
-    categoryImage: string;
-}
-
-export interface ColorType{
-    colorList: string[];
-    group: string;
-}
-
-// interface faceModsProps {
-
-// }
-
-export default function FaceMods(){
-    const { category, categoryBounds } = useCategoryContext();
-    const { setColorList } = useColorContext();
-    const [assetList, setAssetList] = useState<Asset[]>([]);
-    const [categoryList, setCategoryList] = useState<Category[]>([]);
-    // const [colorList, setColorList] = useState<ColorType[]>([]);
-    
-    // const [assetPage, setAssetPage] = useState(0);
-    
-    const assetsRef = collection(db, "CustomizationAssets");
-    const categoriesRef = collection(db, "CustomizationGroups");
-    const colorsRef = collection(db, "CustomizationColors");
-
-    const retrieveAssets = async () => {
-        const q = query(assetsRef, where("group", "==", category));
-        const assetsDocs = await getDocs(q);
-        const assets = assetsDocs.docs.map(d => d.data() as Asset);
-        // console.log("Asset Docs:", assets);
-        setAssetList(assets);
-    };
-    const retrieveCategories = async () =>{
-        const q = query (categoriesRef, where ("Position", ">=", categoryBounds[0]), where("Position", "<=", categoryBounds[1]));
-        const categoryDocs = await getDocs(q);
-        const categories = categoryDocs.docs.map(d => d.data() as Category)
-        // console.log("Category Docs: ", categories);
-        setCategoryList(categories);
-    }
-    const retrieveColors = async () =>{
-        const q = query (colorsRef, where ("group", "==", category));
-        const colorDocs = await getDocs(q);
-        const colors = colorDocs.docs.map(d => d.data() as ColorType)
-        // console.log("Category Docs: ", categories);
-        setColorList(colors[0].colorList);
-    }
-    useEffect(() => {
-        retrieveAssets();
-        retrieveCategories();
-        retrieveColors();
-    }, [category, categoryBounds]);
-
+export default function FaceMods({categoryList, assetList} : faceModsProps){
     return(
         <div className="flex flex-wrap justify-center w-1/2 h-5/4 bg-red-500 mr-7">
+            {/* Component for viewing/selecting through categories */}
             <CategoryCarousel categoryList={categoryList}/>
-            <AssetCarousel assetList= {assetList}/>gh
+
+            {/* Component for viewing/selecting different assets */}
+            <AssetCarousel assetList= {assetList}/>
+
+            {/* Component for submitting model functionality */}
             <DialogueBox/>
         </div>
     );

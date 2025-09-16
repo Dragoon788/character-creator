@@ -1,8 +1,8 @@
 'use client';
 import ColorButton from './colorButton';
-import { ColorType } from './faceMods';
 
 interface colorSelectorProps {
+    // list of colors for current category that we are using to map our colorList
     colorList: string[];
 }
 

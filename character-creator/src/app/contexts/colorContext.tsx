@@ -22,7 +22,7 @@ interface ColorContextType {
     setColor: Dispatch<any>;
     currColor: string;
     setCurrColor: Dispatch<any>;
-    colorList: ColorType[];
+    colorList: string[];
     setColorList: Dispatch<any>;
 }
 

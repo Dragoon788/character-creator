@@ -103,3 +103,9 @@ I kind of realized this morning that the time spent cleaning my code up today is
 
 ## Cleaning up controlButton
 Today I just spent time cleaning up the controlButton code and making it cleaner. This ended up taking longer than I wanted because I also had to update all my firebase assetNames.
+
+# 9/16/25:
+Today, I'll continue cleaning up my codebase as well as the database and improving flow between components.
+
+## cleaning up CustomizationColors
+Right now, I'm currently storing each of the colors individaully attached to the group like I did with the assets. Instead of storing them separately and iterating through the list, I will store the list of colors for each group as a string of arrays (color Names).

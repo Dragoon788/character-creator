@@ -23,7 +23,7 @@ export interface Category{
 }
 
 export interface ColorType{
-    colorName: string;
+    colorList: string[];
     group: string;
 }
 
@@ -63,7 +63,7 @@ export default function FaceMods(){
         const colorDocs = await getDocs(q);
         const colors = colorDocs.docs.map(d => d.data() as ColorType)
         // console.log("Category Docs: ", categories);
-        setColorList(colors);
+        setColorList(colors[0].colorList);
     }
     useEffect(() => {
         retrieveAssets();
@@ -74,7 +74,7 @@ export default function FaceMods(){
     return(
         <div className="flex flex-wrap justify-center w-1/2 h-5/4 bg-red-500 mr-7">
             <CategoryCarousel categoryList={categoryList}/>
-            <AssetCarousel assetList= {assetList}/>
+            <AssetCarousel assetList= {assetList}/>gh
             <DialogueBox/>
         </div>
     );

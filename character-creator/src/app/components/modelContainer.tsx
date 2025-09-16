@@ -8,6 +8,7 @@ import Controls from './controls';
 export default function ModelContainer() {
     const { colorList } = useColorContext();
     const { category } = useCategoryContext();
+    console.log(colorList)
 
     return (
         <div className="relative w-2/5 h-full bg-blue-300 rounded-3xl">

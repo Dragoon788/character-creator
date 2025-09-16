@@ -11,11 +11,11 @@ export interface Model {
     hairNode: string;
     bodyNode: string;
     noseNode: string;
-    eyeOffset: [number, number];
-    mouthOffset: [number, number];
-    eyePosition: [number, number];
-    nosePosition: number;
-    mouthPosition: number;
+    eyeOffset: { xOffset: number; yOffset: number };
+    mouthOffset: { xOffset: number; yOffset: number };
+    eyePosition: { x: number; y: number };
+    nosePosition: { x: number; y: number };
+    mouthPosition: { x: number; y: number };
 }
 
 
@@ -46,19 +46,19 @@ interface ModelContextType {
     noseNode: string;
     setNoseNode: Dispatch<any>;
 
-    eyeOffset: [number, number];
+    eyeOffset: { xOffset: number; yOffset: number };
     setEyeOffset: Dispatch<any>;
 
-    mouthOffset: [number, number];
+    mouthOffset: { xOffset: number; yOffset: number };
     setMouthOffset: Dispatch<any>;
 
-    eyePosition: [number, number];
+    eyePosition: { x: number; y: number };
     setEyePosition: Dispatch<any>;
 
-    nosePosition: number;
+    nosePosition: { x: number; y: number }
     setNosePosition: Dispatch<any>;
 
-    mouthPosition: number;
+    mouthPosition: { x: number; y: number }
     setMouthPosition: Dispatch<any>;
 
     currAssets: currAssets;
@@ -71,11 +71,11 @@ const defaultModel: Model = {
   hairNode: 'Hair1',
   bodyNode: 'male',
   noseNode: 'Nose1',
-  eyeOffset: [1,1], //X can't be > 2, and Y can't be > 19
-  mouthOffset: [1,1], // X can't be > 2, Y can't be > 11
-  eyePosition: [0.12,0],
-  nosePosition: 0,
-  mouthPosition: -0.15,
+  eyeOffset: {xOffset: 1, yOffset: 1}, //xOffset can't be > 2, and yOffset can't be > 19
+  mouthOffset: {xOffset: 1, yOffset:1}, // yOffset can't be > 2, yOffset can't be > 11
+  eyePosition: { x: 0.12, y: 0 },
+  nosePosition: { x: 0, y: 0 },
+  mouthPosition: { x: 0, y:-0.15 },
 };
 
 const defaultCurrAssets: currAssets = {
@@ -129,15 +129,15 @@ export default function ModelContextProvider({
     children,
 }: ModelContextProviderProps){
     const [model, setModel] = useState(defaultModel);
-    const [hairNode, setHairNode] = useState('Hair1');
-    const [headNode, setHeadNode] = useState('Head1')
-    const [bodyNode, setBodyNode] = useState('male');
-    const [noseNode, setNoseNode] = useState('Nose1');
-    const [eyeOffset, setEyeOffset] = useState<[number, number]>([1,1]);
-    const [mouthOffset, setMouthOffset] = useState<[number, number]>([1,1]);
-    const [eyePosition, setEyePosition] = useState<[number,number]>([0.12,0]);
-    const [mouthPosition, setMouthPosition] = useState(-0.15);
-    const [nosePosition, setNosePosition] = useState(0);
+    const [hairNode, setHairNode] = useState(defaultModel.hairNode);
+    const [headNode, setHeadNode] = useState(defaultModel.headNode)
+    const [bodyNode, setBodyNode] = useState(defaultModel.bodyNode);
+    const [noseNode, setNoseNode] = useState(defaultModel.noseNode);
+    const [eyeOffset, setEyeOffset] = useState<{ xOffset: number; yOffset: number }>(defaultModel.eyeOffset);
+    const [mouthOffset, setMouthOffset] = useState<{ xOffset: number; yOffset: number }>(defaultModel.mouthOffset);
+    const [eyePosition, setEyePosition] = useState<{ x: number; y: number }>(defaultModel.eyePosition);
+    const [mouthPosition, setMouthPosition] = useState<{ x: number; y:number}>(defaultModel.mouthPosition);
+    const [nosePosition, setNosePosition] = useState<{ x: number; y:number}>(defaultModel.nosePosition);
     const [currAssets, setCurrAssets] = useState<currAssets>(defaultCurrAssets);
 
     const contextValue = {

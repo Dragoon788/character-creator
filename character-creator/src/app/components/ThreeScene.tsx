@@ -29,8 +29,8 @@ export default function ThreeScene() {
         {/* Lighting */}
         <ambientLight />
         <directionalLight position={[10, 10, 5]} />
-        {/* <Character model={currModel} color={color}/> */}
-        <Avatar/>
+        <Character model={currModel} color={color}/>
+        {/* <Avatar/> */}
       </Canvas>
     </div>
 

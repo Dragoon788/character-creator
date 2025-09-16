@@ -1,71 +1,51 @@
 'use client';
+import { mixElement } from "three/tsl";
 import { useModelContext } from "../contexts/modelContext";
 
 interface controllerProps {
-    // colorList: Color[];
-    isPositive?: boolean;
-    isX?: boolean;
-    category: string;
+    increment: { x: number; y: number };
+    categoryName: string;
     buttonIcon: string;
+    // bound: number;
 }
 
-export default function ControlButton( { isPositive, isX, category, buttonIcon } : controllerProps){
-    // console.log(assetList);
+export default function ControlButton( { increment, categoryName, buttonIcon } : controllerProps){
     const { eyePosition, setEyePosition, mouthPosition, setMouthPosition, nosePosition, setNosePosition} = useModelContext();
 
-    const moveEye = () =>{
-        if (isX && isPositive){
-            const max = Math.min(0.17, eyePosition[0] + 0.01);
-            setEyePosition ((prev: [number,number]) => ({...prev, [0]: max}));
+    // const setters: Record <string, (val?:{x: number; y: number}) => void> = {
+    //     Eyes: setEyePosition,
+    //     Mouth: setMouthPosition,
+    //     Nose: setNosePosition,
+    // }
+
+    const movePosition = () => {
+        const newPosition : { x:number; y:number} = increment;
+        let maxX = 0.17;
+        let minX = 0.1;
+        let maxY = 0.07;
+        let minY = -0.25;
+        
+        if (categoryName == "Eyes"){
+            const newPosition : { x:number; y:number} = {x: Math.min(Math.max(eyePosition.x + increment.x, minX), maxX), y: (Math.min(Math.max(eyePosition.y + increment.y, minY), maxY))};
+            setEyePosition(newPosition);
         }
-        else if (isX && !isPositive){
-            const min = Math.max(0.10, eyePosition[0] - 0.01);
-            setEyePosition ((prev: [number,number]) => ({...prev, [0]: min}));
+        else if (categoryName == "Mouth"){
+            maxY = 0;
+            minY = -0.25;
+            const newPosition : { x:number; y:number} = {x: mouthPosition.x, y: (Math.min(Math.max(mouthPosition.y + increment.y, minY), maxY))};
+            setMouthPosition (newPosition);
         }
-        else if (!isX && isPositive){
-            const max = Math.min(0.07, eyePosition[1] + 0.01);
-            setEyePosition ((prev: [number,number]) => ({...prev, [1]: max}));
+        else if (categoryName == "Nose"){
+            maxY = 0.05;
+            minY = 0.05;
+            const newPosition : { x:number; y:number} = {x: nosePosition.x, y: (Math.min(Math.max(nosePosition.y + increment.y, minY), maxY))};
+            setNosePosition(newPosition);
         }
         else{
-            const min = Math.max(0, eyePosition[1] - 0.01);
-            setEyePosition ((prev: [number,number]) => ({...prev, [1]: min}));
+            console.error("Error setting new Position");
         }
     }
 
-    const moveMouth = () => {
-        if (isPositive){
-            const max = Math.min(0, mouthPosition + 0.01);
-            setMouthPosition(max);
-        }
-        else{
-            const min = Math.max(-0.25, mouthPosition - 0.01);
-            setMouthPosition(min);
-        }
-    }
-
-    // Maybe fix later, am just duplicating for now:
-
-    const moveNose = () => {
-        if (isPositive){
-            const max = Math.min(0.05, nosePosition + 0.01);
-            setNosePosition(max);
-        }
-        else{
-            const min = Math.max(-0.05, nosePosition - 0.01);
-            setNosePosition(min);
-        }
-    }
-
-    const setters: Record<string, (val?:string) => void> = {
-        "Eyes": moveEye,
-        "Mouth": moveMouth,
-        "Nose": moveNose,
-    }
-
-    const onIncrement = () =>{
-        const setter = setters[category];
-        setter();
-    }
 
     return(
         <div className="flex flex-wrap justify-center items-center">
@@ -73,7 +53,8 @@ export default function ControlButton( { isPositive, isX, category, buttonIcon }
                 className="w-15 h-15 rounded-xl shadow-lg m-2 hover:bg-blue-800"
                 type="button" 
                 onClick={() => {
-                    onIncrement();
+                    console.log(categoryName);
+                    movePosition();
                 }}
             >
                 {/* <img className="w-full h-full items-center" src={categoryImage} alt={categoryImage}/> */}

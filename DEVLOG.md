@@ -100,3 +100,6 @@ This day I didn't do much work beyond finishing my submit button. This should've
 
 ## Back to today
 I kind of realized this morning that the time spent cleaning my code up today is necessary and important. Instead of my head forward approach that I had these last couple days, I'll instead stick my head down and do the dirty work of clean up. I had strayed a bit towards making disorganized and ugly code these last couple days, and I want to work on fixing that up and get my code in a polished state before I start improving the aesthetics of my app. So that's what I'll be doing today.
+
+## Cleaning up controlButton
+Today I just spent time cleaning up the controlButton code and making it cleaner. This ended up taking longer than I wanted because I also had to update all my firebase assetNames.

@@ -33,12 +33,13 @@ export default function Character( { model, color }: CharacterProps){
     //     normalMap: "/textures/env1.png",
     //     aoMap: "/textures/shadow.png",
     // });
+    console.log(model.eyeOffset);
     const eyeTexture = useTexture("/textures/eyes.png");
     eyeTexture.repeat.set(1/3, 1/20);
-    eyeTexture.offset.set(model.eyeOffset[0]/3, model.eyeOffset[1]/20);
+    eyeTexture.offset.set(model.eyeOffset.xOffset/3, model.eyeOffset.yOffset/20);
     const mouthTexture = useTexture("/textures/mouths.png");
     mouthTexture.repeat.set(1/3, 1/12);
-    mouthTexture.offset.set(model.mouthOffset[0]/3, model.mouthOffset[1]/12);
+    mouthTexture.offset.set(model.mouthOffset.xOffset/3, model.mouthOffset.yOffset/12);
 
     const noseString = "/textures/" + model.noseNode + ".png";
     const noseName = model.noseNode + "_Mesh";
@@ -93,15 +94,15 @@ export default function Character( { model, color }: CharacterProps){
             <primitive object={headNodes[model.headNode]} />
             <primitive object={hairNodes[model.hairNode]} />
             <group position={[0, 1.5, 0.28]}>
-                <mesh scale={[-1, 1, 1]} position={[-model.eyePosition[0], model.eyePosition[1], 0]}>
+                <mesh scale={[-1, 1, 1]} position={[-model.eyePosition.x, model.eyePosition.y, 0]}>
                     <planeGeometry args={[0.2, 0.2]} />
                     <meshBasicMaterial map={eyeTexture} transparent alphaTest={0.5} depthWrite={false} />
                 </mesh>
-                <mesh position={[model.eyePosition[0], model.eyePosition[1], 0]}>
+                <mesh position={[model.eyePosition.x, model.eyePosition.y, 0]}>
                     <planeGeometry args={[0.2, 0.2]} />
                     <meshBasicMaterial map={eyeTexture} transparent alphaTest={0.5} depthWrite={false}/>
                 </mesh>
-                <mesh position={[0, model.mouthPosition, 0]}>
+                <mesh position={[0, model.mouthPosition.y, 0]}>
                     <planeGeometry args={[0.2, 0.2]} />
                     <meshBasicMaterial map={mouthTexture} transparent alphaTest={0.5} depthWrite={false}/>
                 </mesh>
@@ -119,7 +120,7 @@ export default function Character( { model, color }: CharacterProps){
                     <meshBasicMaterial map={noseTexture} transparent />
                 </mesh> */}
 
-                <primitive object={noseNodes[noseName]} position={[0, model.nosePosition, 0]}>
+                <primitive object={noseNodes[noseName]} position={[0, model.nosePosition.y, 0]}>
                     <mesh geometry={(noseNodes[noseMesh] as THREE.Mesh).geometry}>
                         <meshBasicMaterial map={noseTexture} transparent color="black" alphaTest={0.5} depthWrite={false} />
                     </mesh>

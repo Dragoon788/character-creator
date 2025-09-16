@@ -13,7 +13,7 @@ export interface Asset{
     displayName: string;
     group: string;
     nodeName: string;
-    offset?: [number, number] | null;
+    offset?: {xOffset: number; yOffset: number} | null;
 }
 
 export interface Category{

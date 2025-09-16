@@ -6,7 +6,7 @@ interface assetButtonProps{
     assetNode?: string | null;
     assetCategory: string;
     assetImage: string;
-    assetOffset?: [number, number] | null;
+    assetOffset?: {xOffset: number; yOffset: number} | null;
 }
 
 export default function AssetButton({
@@ -16,9 +16,9 @@ export default function AssetButton({
     assetImage,
     assetOffset,
 }: assetButtonProps){
-    const { setHeadNode, setHairNode, setNoseNode, setEyeOffset, setMouthOffset, currAssets, setCurrAssets, setBodyNode} = useModelContext();
+    const { eyeOffset, eyePosition, setHeadNode, setHairNode, setNoseNode, setEyeOffset, setMouthOffset, currAssets, setCurrAssets, setBodyNode} = useModelContext();
 
-    const setters: Record<string, (val?:string | [number, number] | null) => void> = {
+    const setters: Record<string, (val?:string | {xOffset: number; yOffset: number} | null) => void> = {
         Head: setHeadNode,
         Hair: setHairNode,
         Body: setBodyNode,
@@ -31,11 +31,16 @@ export default function AssetButton({
         // console.log(currAssets);
         if (assetCategory == "Eyes" || assetCategory == "Mouth"){
             setter(assetOffset);
+            // console.log(eyeOffset);
+            // console.log(eyePosition);
+
             setCurrAssets((prev: currAssets) => ({ ...prev, [assetCategory]: assetName }))
             return;
         }
-        setter(assetNode);
-        setCurrAssets((prev: currAssets) => ({ ...prev, [assetCategory]: assetName }));
+        if (setter){
+            setter(assetNode);
+            setCurrAssets((prev: currAssets) => ({ ...prev, [assetCategory]: assetName }));
+        }
     }
     return(
         <div className={

@@ -11,27 +11,12 @@ export default function Controls( { category } : controlProps){
     
     return(
         <div className="absolute z-50 flex flex-wrap justify-center items-center w-full h-1/6">
+            <ControlButton increment={{x: 0, y: 0.01}} categoryName={category} buttonIcon="^"/>
+            <ControlButton increment={{x: 0 , y: -0.01}} categoryName={category} buttonIcon="v" />
             {category === "Eyes" && (
                 <>
-                <ControlButton isPositive={true} isX={true} category="Eyes" buttonIcon=">" />
-                <ControlButton isPositive={false} isX={true} category="Eyes" buttonIcon="<" />
-                <ControlButton isPositive={true} isX={false} category="Eyes" buttonIcon="^" />
-                <ControlButton isPositive={false} isX={false} category="Eyes" buttonIcon="v" />
-                </>
-            )}
-
-            {category === "Mouth" && (
-                <>
-                {/* Only vertical controls for mouth */}
-                <ControlButton isPositive={true} isX={false} category="Mouth" buttonIcon="^" />
-                <ControlButton isPositive={false} isX={false} category="Mouth" buttonIcon="v" />
-                </>
-            )}
-            {category === "Nose" && (
-                <>
-                {/* Only vertical controls for Nose */}
-                <ControlButton isPositive={true} isX={false} category="Nose" buttonIcon="^" />
-                <ControlButton isPositive={false} isX={false} category="Nose" buttonIcon="v" />
+                    <ControlButton increment={{x: 0.01, y:0}} categoryName="Eyes" buttonIcon=">" />
+                    <ControlButton increment={{x: -0.01, y:0}} categoryName="Eyes" buttonIcon="<" />
                 </>
             )}
         </div>

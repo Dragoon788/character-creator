@@ -112,3 +112,20 @@ Right now, I'm currently storing each of the colors individaully attached to the
 
 ## Fixing how our assets and category are referenced
 Throughout the process so far, I've been using the string to reference the current category and assets. This is a bit finnicky since if I make a change to my database, it may not be the proper type and can't be read. So instead of using the displayName string, I will instead be using the documentID.
+
+# 9/17/25:
+I wanted today to start with fixing how I'll be using my 3D models, but working with the skinnedMeshes and not having a lot of experience is making this process go slow. I've decided to instead finally work on the visuals of the frontend and make everything look nice!
+
+## Design
+Using my design notes from the start, I want to go with an mii make aesthetic (2000s vibes with a gradient background). I also want this app to feel like it's from the 2000s, so I'd like to implement sound effects and music that is reminiscent of that period.
+
+### Must Implement:
+* Fixing button design and making it dynamic
+* Improving color selector and control designs
+* Using icons for category picker
+* Adding images to all my assets
+
+### Cool Ideas I could implement:
+* Mii font Nintendo has used in their games
+* A mouse that looks like the wii curosr
+* A Mii channel room where the saved models talk to each other

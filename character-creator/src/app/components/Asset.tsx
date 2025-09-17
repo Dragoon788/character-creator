@@ -1,6 +1,6 @@
 import { useGLTF } from '@react-three/drei'
 import { useMemo } from 'react'
-import { Skeleton, BufferGeometry, Material, Mesh, BufferAttribute, SkinnedMesh, Matrix4 } from 'three'
+import { Skeleton, BufferGeometry, Material, Mesh } from 'three'
 
 interface BodyPartProps {
   nodeName: string
@@ -10,39 +10,52 @@ interface BodyPartProps {
 interface Item {
   geometry: BufferGeometry
   material: Material | Material[]
+  isSkinned: boolean
 }
 
 export const BodyPart = ({ nodeName, skeleton }: BodyPartProps) => {
-  const { scene } = useGLTF('/models/' + nodeName + '.glb')
+  const { scene } = useGLTF('/models/Hair1Test.glb')
 
   const attachedItems = useMemo(() => {
     const items: Item[] = []
-    scene.traverse((child) => {
+    scene.traverseVisible((child) => {
       if ((child as Mesh).isMesh) {
         const mesh = child as Mesh
+        const isSkinned = !!(
+          mesh.geometry.attributes.skinIndex &&
+          mesh.geometry.attributes.skinWeight
+        )
         items.push({
           geometry: mesh.geometry,
           material: mesh.material,
+          isSkinned,
         })
       }
     })
-    console.log(items);
     return items
   }, [scene])
 
   return (
     <>
       {attachedItems.map((item, index) =>
+        item.isSkinned ? (
           <skinnedMesh
             key={index}
             geometry={item.geometry}
             material={item.material}
             skeleton={skeleton}
-            bindMatrix = {new Matrix4()}
-            bindMatrixInverse = {new Matrix4()}
             castShadow
             receiveShadow
           />
+        ) : (
+          <mesh
+            key={index}
+            geometry={item.geometry}
+            material={item.material}
+            castShadow
+            receiveShadow
+          />
+        )
       )}
     </>
   )

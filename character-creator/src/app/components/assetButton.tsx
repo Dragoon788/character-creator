@@ -51,8 +51,8 @@ export default function AssetButton({
     return(
         <div className={
             assetName === currAssets[assetCategory]
-            ? "w-1/4 h-1/4 rounded overflow-hidden shadow-lg m-3 mb-5 border-3 border-blue-500"
-            : "w-1/4 h-1/4 rounded overflow-hidden shadow-lg m-3 mb-5"
+            ? "w-1/5 aspect-square rounded overflow-hidden shadow-lg m-3 mb-5 border-3 border-blue-500"
+            : "w-1/5 aspect-square rounded overflow-hidden shadow-lg m-3 mb-5"
         }>
             <button 
                 type="button" 

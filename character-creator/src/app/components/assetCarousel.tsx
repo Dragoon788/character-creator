@@ -10,8 +10,8 @@ interface assetCarouselProps {
 export default function AssetCarousel( { assetList } : assetCarouselProps){
     // console.log(assetList);
     return(
-        <div className="flex space-x-4 overflow-y-scroll p-2 w-full h-2/3 justify-center bg-red-200">
-            <div className="grid grid-cols-4 grid-rows-2">
+        <div className="flex space-x-4 overflow-y-scroll p-2 w-full h-2/3 bg-red-200">
+            <div className="flex flex-wrap justify-center items-center bg-red-200">
                 {/* Our asset viewer and selector */}
                 {assetList.map((asset) => 
                     <AssetButton

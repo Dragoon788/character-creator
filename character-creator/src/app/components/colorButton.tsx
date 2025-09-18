@@ -32,18 +32,14 @@ export default function ColorButton({ colorName, imagePath}: colorButtonProps){
     }
 
     return(
-        <div className={
+        <a className={
             colorName === color[key]
-            ? "w-1/6 h-6/10 rounded overflow-hidden shadow-lg m-3 border-3 border-blue-500"
-            : "w-1/6 h-6/10 rounded overflow-hidden shadow-lg m-3"
-        }>
-            <button 
-                type="button" 
-                onClick={() => onSelectColor()}
-            >
-                {colorName}
-                {/* <img className="w-full h-full items-center" src={imagePath} alt={imagePath}/> */}
-            </button>
-        </div>
+            ? `w-1/8 aspect-square rounded overflow-hidden shadow-lg m-3 border-3 border-blue-500`
+            : `w-1/8 aspect-square rounded overflow-hidden shadow-lg m-3`
+            }
+            style={{ backgroundColor: colorName }}
+            onClick = {() => onSelectColor()}
+        >
+        </a>
     );
 }

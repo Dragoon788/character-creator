@@ -17,8 +17,8 @@ export default function CategoryButton({
     return(
         <div className={
             categoryName === category
-            ? "w-25 h-25 rounded overflow-hidden shadow-lg m-3 border-3 border-blue-500"
-            : "w-25 h-25 rounded overflow-hidden shadow-lg m-3"
+            ? "w-1/6 aspect-square rounded overflow-hidden shadow-lg m-3 border-3 border-blue-500"
+            : "w-1/6 aspect-square rounded overflow-hidden shadow-lg m-3"
         }>
             <button 
                 type="button" 

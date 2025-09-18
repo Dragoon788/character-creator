@@ -4,7 +4,7 @@ export default function Home() {
 
   return (
     <>
-      <div className="flex h-screen w-screen items-center justify-center bg-slate-100">
+      <div className="flex h-screen w-screen items-center justify-center bg-[url(/bg-image2.png)] bg-cover">
         <WeeMaker />
       </ div>
     </>

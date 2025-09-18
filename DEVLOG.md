@@ -129,3 +129,19 @@ Using my design notes from the start, I want to go with an mii make aesthetic (2
 * Mii font Nintendo has used in their games
 * A mouse that looks like the wii curosr
 * A Mii channel room where the saved models talk to each other
+
+# 9/18/25:
+What's left on the chopping block? Well I have to set breakpoints for the mobile, and tablet view. I have to update the assets, categories, colors, and controls with an image that can be used to display their icon/style. And the big one is properly displaying the model and all the user created models on the page. 
+
+## Model Stuff
+So I've been stuck for a couple days on how to properly display the model. My current method right now is to export all the heads, hair, and stuff as separate skinnedMeshes, and load them individually. This first ignores facial textures and how that would properly follow the model (idk if that comes if I just export the model as .glb)
+
+I've also heard that I could instead export the model as a JSON and store that in Firestore Database.
+
+Or lastly, I could store the whole .glb file using the exporter into Firestore storage and fetch.
+
+The main issues that I have to tackle with each of these is:
+
+* Loading and displaying the models later (multiple user created models in a scene)
+* Properly displaying the textures and facial features if the models move around
+* Fixing the model normals and having the user still be able to change the model.

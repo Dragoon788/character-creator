@@ -45,7 +45,7 @@ export default function ControlButton( { increment, categoryName, buttonIcon } :
     return(
         <div className="flex flex-wrap justify-center items-center">
             <button 
-                className="w-15 h-15 rounded-xl shadow-lg m-2 hover:bg-blue-800"
+                className="w-5/6 h-full rounded-xl shadow-lg m-2 hover:bg-blue-800"
                 type="button" 
                 onClick={() => {
                     console.log(categoryName);

@@ -33,7 +33,7 @@ export default function Character( { model, color }: CharacterProps){
     //     normalMap: "/textures/env1.png",
     //     aoMap: "/textures/shadow.png",
     // });
-    console.log(model.eyeOffset);
+    // console.log(model.eyeOffset);
     const eyeTexture = useTexture("/textures/eyes.png");
     eyeTexture.repeat.set(1/3, 1/20);
     eyeTexture.offset.set(model.eyeOffset.xOffset/3, model.eyeOffset.yOffset/20);

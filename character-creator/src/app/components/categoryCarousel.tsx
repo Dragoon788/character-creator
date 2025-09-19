@@ -21,7 +21,7 @@ export default function CategoryCarousel( { categoryList } : categoryCarouselPro
                 <CategoryButton
                     key={category.Name}
                     categoryName ={category.Name}
-                    categoryImage={category.categoryImage}
+                    categoryImage={"/textures/Categories/" + category.Name + ".png"}
                 />
             )}
 

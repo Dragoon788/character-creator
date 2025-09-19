@@ -25,7 +25,7 @@ export default function CategoryButton({
                 onClick={() => onSelectCategory()}
             >
                 {/* <img className="w-full h-full items-center" src={categoryImage} alt={categoryImage}/> */}
-                {categoryName}
+                <img className="w-full h-full items-center" src={categoryImage} alt={categoryName}/>
             </button>
         </div>
     );

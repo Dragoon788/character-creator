@@ -19,7 +19,7 @@ export default function AssetCarousel( { assetList } : assetCarouselProps){
                         assetName={asset.displayName}
                         assetNode={asset.nodeName}
                         assetCategory={asset.group}
-                        assetImage={"Hair1.png"}
+                        assetImage={"/textures/" + asset.group + "/" + asset.displayName + ".png"}
                         assetOffset={asset.offset}
                     />
                     )}

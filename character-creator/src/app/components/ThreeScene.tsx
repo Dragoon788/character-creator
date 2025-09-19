@@ -25,7 +25,7 @@ export default function ThreeScene() {
     <div className="flex items-center justify-start w-full h-full bg-gradient-to-t from-violet-300 to-violet-100 rounded-3xl">
       <Canvas camera= {{position: [0, 1.4, 1]}}>
         {/* Camera Controls */}
-        <OrbitControls target={[0, 1.4, 0]} maxPolarAngle={1.5} minPolarAngle={1.5} minAzimuthAngle={-0.5} maxAzimuthAngle={0.5}/>
+        <OrbitControls target={[0, 1.4, 0]} maxPolarAngle={1.5} minPolarAngle={1.5}/>
         
         {/* Lighting */}
         <ambientLight />

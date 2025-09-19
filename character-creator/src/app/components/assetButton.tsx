@@ -33,6 +33,8 @@ export default function AssetButton({
     // Helper function to handle setting current asset functionality
     const onSelectAsset = () =>{
         const setter = setters[assetCategory];
+        console.log(assetName);
+
         if (setter){
             if (assetCategory == "Eyes" || assetCategory == "Mouth"){
                 setter(assetOffset);

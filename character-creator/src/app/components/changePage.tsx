@@ -11,7 +11,7 @@ export default function OrderButton( { isPositive, buttonIcon } : orderButtonPro
     const onIncrement = () =>{
         let min =  categoryBounds[0];
         let max = categoryBounds[1];
-        console.log("min,max: ", [min,max])
+        // console.log("min,max: ", [min,max])
 
         if (isPositive){
             if (max < 6){

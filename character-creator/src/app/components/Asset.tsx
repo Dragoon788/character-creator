@@ -14,7 +14,7 @@ interface Item {
 }
 
 export const BodyPart = ({ nodeName, skeleton }: BodyPartProps) => {
-  const { scene } = useGLTF('/models/Hair1Test.glb')
+  const { scene } = useGLTF('/models/'+nodeName+'.glb')
 
   const attachedItems = useMemo(() => {
     const items: Item[] = []

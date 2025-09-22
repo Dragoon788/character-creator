@@ -15,7 +15,7 @@ export default function Character( { model, color }: CharacterProps){
     const { nodes: hairNodes, materials: hairMaterials, scene : hairScene} = useGLTF("/models/weeHair.glb");
     const { nodes: noseNodes, materials: noseMaterials, scene : noseScene } = useGLTF("/models/weeNoses.glb");
 
-    const { headNode, hairNode, bodyNode, noseNode, eyeOffset, mouthOffset, eyePosition, mouthPosition, nosePosition } = useModelContext();
+    // const { headNode, hairNode, bodyNode, noseNode, eyeOffset, mouthOffset, eyePosition, mouthPosition, nosePosition } = useModelContext();
     // const { color } = useColorContext();
     const { actions } = useAnimations(bodyAnimations, bodyScene)
 
@@ -40,6 +40,10 @@ export default function Character( { model, color }: CharacterProps){
     const mouthTexture = useTexture("/textures/mouths.png");
     mouthTexture.repeat.set(1/3, 1/12);
     mouthTexture.offset.set(model.mouthOffset.xOffset/3, model.mouthOffset.yOffset/12);
+    
+    const browTexture = useTexture("/textures/eyebrows.png");
+    browTexture.repeat.set(1/4, 1/6);
+    browTexture.offset.set(1/4,1/5);
 
     const noseString = "/textures/" + model.noseNode + ".png";
     const noseName = model.noseNode + "_Mesh";
@@ -91,9 +95,9 @@ export default function Character( { model, color }: CharacterProps){
         <group>
             {/* <primitive object={nodes.polygon0} /> */}
             <primitive object={bodyScene}/>
-            <primitive object={headNodes[model.headNode]} />
-            <primitive object={hairNodes[model.hairNode]} />
-            <group position={[0, 1.5, 0.28]}>
+            <primitive object={headNodes[model.headNode]}/>
+            <primitive object={hairNodes[model.hairNode]} position={[0,-0.01,0]}/>
+            <group position={[0, 1.5, 0.27]}>
                 <mesh scale={[-1, 1, 1]} position={[-model.eyePosition.x, model.eyePosition.y, 0]}>
                     <planeGeometry args={[0.2, 0.2]} />
                     <meshBasicMaterial map={eyeTexture} transparent alphaTest={0.5} depthWrite={false} />

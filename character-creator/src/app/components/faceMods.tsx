@@ -13,7 +13,7 @@ interface faceModsProps {
 
 export default function FaceMods({categoryList, assetList} : faceModsProps){
     return(
-        <div className="flex flex-wrap justify-center w-1/2 h-5/4 bg-red-500 mr-7">
+        <div className="flex flex-wrap justify-center w-1/2 h-5/4 mr-7">
             {/* Component for viewing/selecting through categories */}
             <CategoryCarousel categoryList={categoryList}/>
 

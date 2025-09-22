@@ -1,4 +1,5 @@
 import { useCategoryContext } from '@/app/contexts/categoryContext';
+import useSound from 'use-sound';
 
 interface categoryButtonProps{
     categoryName: string;
@@ -10,15 +11,23 @@ export default function CategoryButton({
     categoryImage
 }: categoryButtonProps){
     const { category, setCategory} = useCategoryContext();
+    const [playSelect, { sound: selectSound }] = useSound("/sounds/SelectCategory.wav", { volume: 0.50 })
+    const [playHover] = useSound("/sounds/SelectCategory.wav", { volume: 0.50 })
 
     const onSelectCategory = () =>{
+        playSelect();
+        selectSound?.once('end', () => {
+            setTimeout(() => {
+                playSelect();
+            }, 100)
+        });
         setCategory(categoryName);
     }
     return(
         <div className={
             categoryName === category
-            ? "w-1/6 aspect-square rounded overflow-hidden shadow-lg m-3 border-3 border-blue-500"
-            : "w-1/6 aspect-square rounded overflow-hidden shadow-lg m-3"
+            ? "w-1/10 aspect-square rounded overflow-hidden shadow-lg m-3 border-3 border-blue-500 bg-blue-500"
+            : "w-1/10 aspect-square rounded overflow-hidden shadow-lg m-3 bg-sky-950 border-6 border-gray-900"
         }>
             <button 
                 type="button" 

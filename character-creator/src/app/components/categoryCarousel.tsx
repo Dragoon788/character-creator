@@ -1,6 +1,7 @@
 'use client';
 import CategoryButton from './categoryButton';
 import OrderButton from './incrementOrder';
+import { ChevronRight, ChevronLeft } from 'lucide-react';
 
 import { Category } from './weeMaker';
 
@@ -12,9 +13,9 @@ interface categoryCarouselProps {
 
 export default function CategoryCarousel( { categoryList } : categoryCarouselProps){
     return(
-        <div className="flex flex-wrap justify-center items-center w-full h-1/6 bg-blue-500">
+        <div className="flex flex-wrap justify-center items-center w-full h-1/6">
             {/* Category click through button */}
-            <OrderButton isPositive={false} buttonIcon={"<"}/>
+            <OrderButton isPositive={false} buttonIcon={<ChevronLeft/>}/>
 
             {/* Our actual category selector */}
             {categoryList.map((category) => 
@@ -26,7 +27,7 @@ export default function CategoryCarousel( { categoryList } : categoryCarouselPro
             )}
 
             {/* CategorY clickthrough button */}
-            <OrderButton isPositive={true} buttonIcon={">"}/>
+            <OrderButton isPositive={true} buttonIcon={<ChevronRight/>}/>
         </div>
     );
 }

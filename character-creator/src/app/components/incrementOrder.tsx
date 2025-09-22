@@ -2,7 +2,7 @@ import { useCategoryContext } from '@/app/contexts/categoryContext';
 
 interface orderButtonProps{
     isPositive: boolean;
-    buttonIcon: string;
+    buttonIcon: React.ReactNode;
 }
 
 export default function OrderButton( { isPositive, buttonIcon } : orderButtonProps){
@@ -25,7 +25,7 @@ export default function OrderButton( { isPositive, buttonIcon } : orderButtonPro
     return(
         <div>
             <button 
-                className="w-1/8 aspect-1/2 text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm px-2.5 py-2.5 text-center me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                className="w-full text-white hover:bg-blue-500 bg-gray-500 rounded-lg hover:bg-gray-800"
                 type="button" 
                 onClick={() => {
                     onIncrement();

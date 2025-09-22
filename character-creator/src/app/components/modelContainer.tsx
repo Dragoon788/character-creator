@@ -14,7 +14,7 @@ export default function ModelContainer( {colorList} : ModelContainerProps) {
     const { category } = useCategoryContext();
 
     return (
-        <div className="relative w-2/5 h-full bg-blue-300 rounded-3xl">
+        <div className="relative w-2/5 h-full rounded-3xl">
             {/* Color Selector for picking the model colors that only appears for Head, Hair, and Body */}
             {["Head", "Hair", "Body"].includes(category) && (
                 <ColorSelector colorList={colorList} />

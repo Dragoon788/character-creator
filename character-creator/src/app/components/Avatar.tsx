@@ -23,30 +23,30 @@ export default function Avatar( {} : AvatarProps) {
       <group name="Scene">
         <group name="miiBodies">
           <primitive object={nodes.all_root} />
-            <Suspense key ={headNode}>
+            {/* <Suspense key ={headNode}>
               <BodyPart
                   nodeName={headNode}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
-              />
-            </Suspense>
-            {/* <Suspense key ={hairNode}>
+              /> */}
+            {/* </Suspense> */}
+            <Suspense key ={hairNode}>
               <BodyPart
                   nodeName={hairNode}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
               />
-            </Suspense> */}
-            {/* <Suspense key ={noseNode}>
+            </Suspense>
+            <Suspense key ={noseNode}>
               <BodyPart
                   nodeName={noseNode}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
               />
-            </Suspense> */}
-            {/* <Suspense key ={"maleBody"}>
+            </Suspense>
+            <Suspense key ={"maleBody"}>
               <BodyPart
                   nodeName={"maleBody"}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
               />
-            </Suspense> */}
+            </Suspense>
             {/* {assetList.map((asset) => 
 
                 )} */}

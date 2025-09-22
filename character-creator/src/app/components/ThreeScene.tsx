@@ -1,6 +1,8 @@
 'use client';
 import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
+import { useRef, useEffect } from "react";
+
 import Character from "./characterModel";
 import Avatar from "./Avatar"
 
@@ -21,15 +23,19 @@ export default function ThreeScene() {
     mouthPosition,
     nosePosition
   }
+
+
+  
   return (
-    <div className="flex items-center justify-start w-full h-full bg-gradient-to-t from-violet-300 to-violet-100 rounded-3xl">
-      <Canvas camera= {{position: [0, 1.4, 1]}}>
+    <div className="flex items-center justify-start w-full h-full">
+      <Canvas camera= {{position: [0, 1.4, 1]}} >
+        
         {/* Camera Controls */}
-        <OrbitControls target={[0, 1.4, 0]} maxPolarAngle={1.5} minPolarAngle={1.5}/>
+        <OrbitControls target={[0, 1.5, 0]} maxPolarAngle={1.5} minPolarAngle={1.5}/>
         
         {/* Lighting */}
         <ambientLight />
-        <directionalLight position={[10, 10, 5]} />
+        <directionalLight position= {[0, 1, 2]} target-position={[0, 1.3, 0]} />
 
         {/* Our character model that we are rendering */}
         <Character model={currModel} color={color}/>

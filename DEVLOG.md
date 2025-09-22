@@ -145,3 +145,17 @@ The main issues that I have to tackle with each of these is:
 * Loading and displaying the models later (multiple user created models in a scene)
 * Properly displaying the textures and facial features if the models move around
 * Fixing the model normals and having the user still be able to change the model.
+
+# 9/19/25:
+Found out someone is doing the exact thing and his shit looks so polished ;-;
+
+# 9/20/25:
+Man these models are fucking killing me. Idk what I want to do with it and it's slowing me down so much (f*** blender). Can I make my page feel more like a nintendo wii product too? I also don't know what I'm going to do with displaying the models. Maybe I should just take a snapshot from the front and save that as a list of all the people who've visited. That would be easier!!!
+
+Fuck it, I'm gonna work on improving the design and my shitty code rn. I'll fix models later (i need to feel like I'm doing something). Maybe add eyebrows later. Fuck!
+
+# 9/22/25:
+Mostly took a break this weekend and did some reading that I've been enjoying. Yukio Mishima is a very interesting guy.
+
+## I'm gonna make my app look like the mii with the cursor and shit
+It mostly says it in the title but yeah.

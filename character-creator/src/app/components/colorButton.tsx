@@ -1,6 +1,7 @@
 'use client';
 import { useColorContext, Color } from '@/app/contexts/colorContext';
 import { useCategoryContext } from '../contexts/categoryContext';
+import useSound from 'use-sound';
 
 interface colorButtonProps{
     colorName: string;
@@ -8,6 +9,8 @@ interface colorButtonProps{
 }
 
 export default function ColorButton({ colorName, imagePath}: colorButtonProps){
+    const [playSelect] = useSound('/sounds/AssetSelect2.wav');
+
     // getting our appropriate values in our colorContext
     const { color, setColor } = useColorContext();
     const { category } = useCategoryContext();
@@ -23,6 +26,7 @@ export default function ColorButton({ colorName, imagePath}: colorButtonProps){
     // Helper function for selecting the color 
     const onSelectColor = () =>{
         if (key) {
+            playSelect();
             setColor((prev: Color) => ({ ...prev, [key]: colorName }));
         }
         else{
@@ -32,14 +36,14 @@ export default function ColorButton({ colorName, imagePath}: colorButtonProps){
     }
 
     return(
-        <a className={
+        <button className={
             colorName === color[key]
-            ? `w-1/8 aspect-square rounded overflow-hidden shadow-lg border-3 border-blue-500`
-            : `w-1/8 aspect-square rounded overflow-hidden shadow-lg`
+            ? `w-1/8 aspect-square rounded overflow-hidden shadow-lg border-3 border-blue-500 flex-shrink-0`
+            : `w-1/8 aspect-square rounded overflow-hidden shadow-lg flex-shrink-0`
             }
             style={{ backgroundColor: colorName }}
             onClick = {() => onSelectColor()}
         >
-        </a>
+        </button>
     );
 }

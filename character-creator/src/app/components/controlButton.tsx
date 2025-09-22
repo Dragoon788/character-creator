@@ -5,7 +5,7 @@ interface controllerProps {
     // Prop for handling the position of the movement passed
     increment: { x: number; y: number };
     categoryName: string;
-    buttonIcon: string;
+    buttonIcon: React.ReactNode;
     // bound: number;
 }
 
@@ -43,19 +43,17 @@ export default function ControlButton( { increment, categoryName, buttonIcon } :
 
 
     return(
-        <div className="w-1/6 aspect-square rounded-xl shadow-lg m-2">
-            <button 
-                className="hover:bg-blue-800"
-                type="button" 
-                onClick={() => {
-                    console.log(categoryName);
-                    movePosition();
-                }}
-            >
-                {/* <img className="w-full h-full items-center" src={categoryImage} alt={categoryImage}/> */}
-                "{buttonIcon}"
-            </button>
-        </div>
+        <button 
+            className="flex items-center justify-center w-1/8 aspect-square rounded-xl shadow-lg m-2 bg-sky-950/50 hover:bg-blue-950"
+            type="button" 
+            onClick={() => {
+                // console.log(categoryName);
+                movePosition();
+            }}
+        >
+            {/* <img className="w-full h-full items-center" src={categoryImage} alt={categoryImage}/> */}
+            {buttonIcon}
+        </button>
 
     );
 }

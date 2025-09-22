@@ -3,11 +3,17 @@
 import { useRef, useState } from 'react';
 import { db } from '../../../firebase/clientApp';
 import { addDoc, collection } from 'firebase/firestore';
+import { CirclePlus } from 'lucide-react';
+import useSound from 'use-sound';
 
 import { useModelContext, Model } from '../contexts/modelContext';
 import { useColorContext } from '../contexts/colorContext';
 
 export default function DialogueBox()  {
+
+    const [playSound] = useSound('/sounds/Confirm.wav', { volume: 0.50})
+    const [playHide] = useSound('/sounds/Hide.wav', {volume: 0.50})
+
     // Get all the final model parts and color for saving the model
     const { hairNode, headNode, bodyNode, noseNode, eyeOffset, mouthOffset, eyePosition, mouthPosition, nosePosition} = useModelContext();
     const { color } = useColorContext();
@@ -47,6 +53,16 @@ export default function DialogueBox()  {
         }
     };
 
+    const onButtonClick = () => {
+      playSound();
+      dialogRef.current?.showModal();
+    }
+
+    const onCancelClick = () => {
+      playHide();
+      dialogRef.current?.close();
+    }
+
 
   return (
     <>
@@ -81,7 +97,7 @@ export default function DialogueBox()  {
           <div className="flex justify-end space-x-3 pt-2">
             <button
               type="button"
-              onClick={() => dialogRef.current?.close()}
+              onClick={() => onCancelClick()}
               className="px-4 py-2 rounded-lg bg-gray-200 text-gray-700 
                          hover:bg-gray-300"
             >
@@ -99,13 +115,16 @@ export default function DialogueBox()  {
         </form>
       </dialog>
 
-      <button
-        className="w-full h-1/6 text-3xl px-6 py-3 bg-green-600 text-white rounded-lg
-                   hover:bg-green-700"
-        onClick={() => dialogRef.current?.showModal()}
-      >
-        Confirm
-      </button>
+      <div className="flex flex-wrap justify-center items-center w-full h-1/6">
+        <button
+          className="flex w-2/3 h-2/3 sm:text-base md:text-xl lg:text-3xl px-6 py-3 border-5 border-sky-950 bg-green-600 text-white rounded-3xl
+                    hover:bg-green-700 items-center justify-center gap-4"
+          onClick={() => onButtonClick()}
+        >
+          Confirm
+          <CirclePlus/>
+        </button>
+      </div>
     </>
   );
 }

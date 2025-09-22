@@ -8,6 +8,7 @@ import { useCategoryContext } from '@/app/contexts/categoryContext';
 
 import FaceMods from './faceMods';
 import ModelContainer from './modelContainer';
+import MouseMove from './trackMouse';
 
 // 
 // DEFINING OUR DATA TYPES FOR IMPORTS FROM FIREBASE
@@ -79,7 +80,8 @@ export default function WeeMaker() {
     }, [categoryBounds])
 
   return (
-    <div className="flex h-3/4 w-3/4 items-center justify-around border-5 border-black bg-slate-600 rounded-3xl">
+    <div className="flex h-3/4 w-3/4 items-center justify-around border-20 border-white/90 bg-gradient-to-t from-violet-300 to-violet-100">
+        {/* <MouseMove offset={{x: -20, y: 20}}/> */}
         <ModelContainer colorList={colorList}/> 
         <FaceMods categoryList={categoryList} assetList={assetList}/>
     </div>

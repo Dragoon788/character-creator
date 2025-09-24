@@ -159,3 +159,8 @@ Mostly took a break this weekend and did some reading that I've been enjoying. Y
 
 ## I'm gonna make my app look like the mii with the cursor and shit
 It mostly says it in the title but yeah.
+
+# 9/23/25:
+I spent most of the morning cleaning up the models and the armature. Now all the heads, hair, and nose are properly aligned. The only problem left is that the body normals seem to have flipped on my female and male bodies. Will Fix later. Another problem is that the body materials and surface texture cause it to be very dark when it should be bright. I was able to implement color swapping for all the current head models but I'll need to add all the head and hair models to my code once I've finalized the models.
+
+In the process of currently trying to have the assets change like they used to.

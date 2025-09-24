@@ -1,9 +1,13 @@
 import { useGLTF } from '@react-three/drei'
-import { useMemo } from 'react'
-import { Skeleton, BufferGeometry, Material, Mesh } from 'three'
+import { useMemo, useEffect } from 'react'
+import { Skeleton, BufferGeometry, Material, Mesh, MeshStandardMaterial, MeshBasicMaterial } from 'three'
+
+import {Model, useModelContext} from '@/app/contexts/modelContext';
+import {useColorContext} from '@/app/contexts/colorContext';
+import Head from 'next/head';
 
 interface BodyPartProps {
-  nodeName: string
+  path: string
   skeleton: Skeleton
 }
 
@@ -13,8 +17,33 @@ interface Item {
   isSkinned: boolean
 }
 
-export const BodyPart = ({ nodeName, skeleton }: BodyPartProps) => {
-  const { scene } = useGLTF('/models/'+nodeName+'.glb')
+export const BodyPart = ({ path, skeleton }: BodyPartProps) => {
+  const { color } = useColorContext();
+  const { scene } = useGLTF(path)
+
+
+  useEffect( () => {
+    scene.traverse( (child) => {
+      if ((child as Mesh).isMesh){
+        const mesh = child as Mesh;
+        if (mesh.name.includes("Head")){
+          (mesh.material as MeshBasicMaterial).color.set(color.headColor);
+        };
+        if (mesh.name.includes("Hair")){
+          (mesh.material as MeshBasicMaterial).color.set(color.hairColor);
+        }
+        if (mesh.name.includes("Nose")){
+          (mesh.material as MeshBasicMaterial).color.set(color.headColor);
+        };
+        if (mesh.name.includes("Upper")){
+          (mesh.material as MeshBasicMaterial).color.set(color.shirtColor)
+        }
+        if (mesh.name.includes("Lower")){
+          (mesh.material as MeshBasicMaterial).color.set(color.pantColor)
+        }
+      }
+    })
+  }, [color]);
 
   const attachedItems = useMemo(() => {
     const items: Item[] = []

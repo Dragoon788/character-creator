@@ -9,10 +9,11 @@ interface AvatarProps {
   // offset?: [number, number] | null;
 }
 
+
 export default function Avatar( {} : AvatarProps) {
   const group = useRef<THREE.Group>(null)
-  const {headNode, hairNode, noseNode} = useModelContext();
-  const { nodes, materials, animations } = useGLTF('/models/armature.glb')
+  const {headNode, hairNode, noseNode, bodyNode} = useModelContext();
+  const { nodes, materials, animations } = useGLTF('/models/updatedArmature.glb')
   const { actions } = useAnimations(animations, group)
 
   useEffect(() =>{
@@ -23,27 +24,27 @@ export default function Avatar( {} : AvatarProps) {
       <group name="Scene">
         <group name="miiBodies">
           <primitive object={nodes.all_root} />
-            {/* <Suspense key ={headNode}>
+            <Suspense key ={headNode}>
               <BodyPart
-                  nodeName={headNode}
+                  path={'/models/Head/ ' + headNode + '/' + '.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
-              /> */}
-            {/* </Suspense> */}
+              />
+            </Suspense>
             <Suspense key ={hairNode}>
               <BodyPart
-                  nodeName={hairNode}
+                  path={'/models/Hair/ ' + hairNode + '/' + '.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
               />
             </Suspense>
             <Suspense key ={noseNode}>
               <BodyPart
-                  nodeName={noseNode}
+                  path={'/models/Nose/ ' + noseNode + '/' + '.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
               />
             </Suspense>
-            <Suspense key ={"maleBody"}>
+            <Suspense key ={bodyNode}>
               <BodyPart
-                  nodeName={"maleBody"}
+                  path={'/models/Body/ ' + bodyNode + '/' + '.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
               />
             </Suspense>

@@ -38,8 +38,8 @@ export default function ThreeScene() {
         <directionalLight position= {[0, 1, 2]} target-position={[0, 1.3, 0]} />
 
         {/* Our character model that we are rendering */}
-        <Character model={currModel} color={color}/>
-        {/* <Avatar/> */}
+        {/* <Character model={currModel} color={color}/> */}
+        <Avatar/>
       </Canvas>
     </div>
 

@@ -50,6 +50,8 @@ export default function DialogueBox()  {
         }
         finally{
             setLoading(false);
+            setGlbName('');
+            setGlbMessage('');
         }
     };
 

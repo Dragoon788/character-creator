@@ -2,13 +2,14 @@ import { useGLTF } from '@react-three/drei'
 import { useMemo, useEffect } from 'react'
 import { Skeleton, BufferGeometry, Material, Mesh, MeshStandardMaterial, MeshBasicMaterial } from 'three'
 
-import {Model, useModelContext} from '@/app/contexts/modelContext';
-import {useColorContext} from '@/app/contexts/colorContext';
+import {Color} from '@/app/contexts/colorContext';
 import Head from 'next/head';
 
 interface BodyPartProps {
   path: string
   skeleton: Skeleton
+  nodeName: string
+  color: Color
 }
 
 interface Item {
@@ -17,8 +18,7 @@ interface Item {
   isSkinned: boolean
 }
 
-export const BodyPart = ({ path, skeleton }: BodyPartProps) => {
-  const { color } = useColorContext();
+export const BodyPart = ({ path, skeleton, nodeName, color }: BodyPartProps) => {
   const { scene } = useGLTF(path)
 
 
@@ -48,7 +48,7 @@ export const BodyPart = ({ path, skeleton }: BodyPartProps) => {
   const attachedItems = useMemo(() => {
     const items: Item[] = []
     scene.traverseVisible((child) => {
-      if ((child as Mesh).isMesh) {
+      if ((child as Mesh).isMesh && child.name == nodeName || child.name == nodeName+"_Mesh" || child.name == "maleLower" || child.name == "maleUpper") {
         const mesh = child as Mesh
         const isSkinned = !!(
           mesh.geometry.attributes.skinIndex &&

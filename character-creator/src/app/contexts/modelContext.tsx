@@ -69,7 +69,7 @@ interface ModelContextType {
 const defaultModel: Model = {
   headNode: 'Head1',
   hairNode: 'Hair1',
-  bodyNode: 'male',
+  bodyNode: 'maleBody',
   noseNode: 'Nose1',
   eyeOffset: {xOffset: 1, yOffset: 1}, //xOffset can't be > 2, and yOffset can't be > 19
   mouthOffset: {xOffset: 1, yOffset:1}, // yOffset can't be > 2, yOffset can't be > 11

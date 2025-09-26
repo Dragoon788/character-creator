@@ -1,20 +1,24 @@
 import React, { useRef, Suspense, useEffect } from 'react';
-import { useGLTF, useAnimations } from '@react-three/drei';
-import { useModelContext } from '@/app/contexts/modelContext';
+import { useGLTF, useAnimations, useTexture } from '@react-three/drei';
+import { Model } from '@/app/contexts/modelContext';
+import { Color } from '@/app/contexts/colorContext';
 import * as THREE from 'three';
 import { BodyPart } from './Asset';
 
+import FacePlate from './facePlate'
+
 interface AvatarProps {
-  // nodeName?: string | null;
-  // offset?: [number, number] | null;
+  model: Model;
+  color: Color;
 }
 
 
-export default function Avatar( {} : AvatarProps) {
+export default function Avatar( { model, color } : AvatarProps) {
   const group = useRef<THREE.Group>(null)
-  const {headNode, hairNode, noseNode, bodyNode} = useModelContext();
-  const { nodes, materials, animations } = useGLTF('/models/updatedArmature.glb')
+  const { nodes, materials, animations } = useGLTF('/models/updatedArmature2.glb')
   const { actions } = useAnimations(animations, group)
+  const noseBone = nodes.Nose as THREE.Bone
+
 
   useEffect(() =>{
     actions["weeIdle"]?.play();
@@ -24,29 +28,40 @@ export default function Avatar( {} : AvatarProps) {
       <group name="Scene">
         <group name="miiBodies">
           <primitive object={nodes.all_root} />
-            <Suspense key ={headNode}>
+            <Suspense key ={model.headNode}>
               <BodyPart
-                  path={'/models/Head/ ' + headNode + '/' + '.glb'}
+                  path={'/models/allHead.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
+                  nodeName={model.headNode}
+                  color={color}
               />
             </Suspense>
-            <Suspense key ={hairNode}>
+            <Suspense key ={model.hairNode}>
               <BodyPart
-                  path={'/models/Hair/ ' + hairNode + '/' + '.glb'}
+                  path={'/models/allHair.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
+                  nodeName={model.hairNode}
+                  color={color}
               />
             </Suspense>
-            <Suspense key ={noseNode}>
+            <Suspense key ={model.noseNode}>
               <BodyPart
-                  path={'/models/Nose/ ' + noseNode + '/' + '.glb'}
+                  path={'/models/allNose.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
+                  nodeName={model.noseNode}
+                  color={color}
               />
             </Suspense>
-            <Suspense key ={bodyNode}>
+            {/* <Suspense key ={model.bodyNode}>
               <BodyPart
-                  path={'/models/Body/ ' + bodyNode + '/' + '.glb'}
+                  path={'/models/Body/' + model.bodyNode + '.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
+                  nodeName={model.bodyNode}
+                  color={color}
               />
+            </Suspense> */}
+            <Suspense>
+              <FacePlate skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton} model={model}/>
             </Suspense>
             {/* {assetList.map((asset) => 
 

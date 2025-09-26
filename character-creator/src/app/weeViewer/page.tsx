@@ -9,6 +9,7 @@ import { OrbitControls } from "@react-three/drei";
 import { useModelContext, Model } from '@/app/contexts/modelContext';
 import { useColorContext, Color } from '@/app/contexts/colorContext';
 import Character from '@/app/components/characterModel';
+import Avatar from '@/app/components/Avatar';
 
 export default function WeeViewer(){
     const [weeModels, setWeeModels] = useState<{model: Model; color: Color}[]>([]);
@@ -36,7 +37,7 @@ export default function WeeViewer(){
             <Suspense>
                 {weeModels.map((m, i) => (
                     <group position={[i,0,0]}>
-                        <Character key={i} model={m.model} color={m.color}/>
+                        <Avatar key={i} model={m.model} color={m.color}/>
                     </group>
                 ))}
             </Suspense>

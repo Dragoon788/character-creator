@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useState, Suspense} from 'react';
+import { useMemo, useState, Suspense} from 'react';
 import { getDocs, collection,} from "firebase/firestore";
 import { db } from '../../../firebase/clientApp';
 import { Canvas, useThree } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
+import { OrbitControls, View } from "@react-three/drei";
 
 import { useModelContext, Model } from '@/app/contexts/modelContext';
 import { useColorContext, Color } from '@/app/contexts/colorContext';
@@ -22,26 +22,28 @@ export default function WeeViewer(){
         console.log(models);
     }
 
-    useEffect(()=> {
+    useMemo(()=> {
         retrieveModels();
     }, []);
 
     return(
         <div className="flex items-center justify-start w-full h-full bg-gradient-to-t from-violet-300 to-violet-100 rounded-3xl">
+
         <Canvas camera= {{position: [0, 1.4, 1]}}>
             {/* Camera Controls */}
             <OrbitControls target={[0, 1.4, 0]}/>
             {/* Lighting */}
             <ambientLight />
             <directionalLight position={[10, 10, 5]} />
-            <Suspense>
-                {weeModels.map((m, i) => (
-                    <group position={[i,0,0]}>
+            {weeModels.map((m, i) => (
+                <group position={[i,0,0]}>
+                    <Suspense>
                         <Avatar key={i} model={m.model} color={m.color}/>
-                    </group>
-                ))}
-            </Suspense>
-        </Canvas>
+                    </Suspense>
+                </group>
+            ))}
+        </Canvas>  
+
         </div>
     );
 }

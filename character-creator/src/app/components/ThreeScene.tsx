@@ -50,8 +50,8 @@ export default function ThreeScene() {
         <ambientLight />
 
         {/* Our character model that we are rendering */}
-        {/* <Character model={currModel} color={color}/> */}
-        <Avatar model={currModel} color={color}/>
+        <Character model={currModel} color={color}/>
+        {/* <Avatar model={currModel} color={color}/> */}
       </Canvas>
     </div>
 

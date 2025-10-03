@@ -52,14 +52,14 @@ export default function Avatar( { model, color } : AvatarProps) {
                   color={color}
               />
             </Suspense>
-            {/* <Suspense key ={model.bodyNode}>
+            <Suspense key ={model.bodyNode}>
               <BodyPart
                   path={'/models/Body/' + model.bodyNode + '.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
                   nodeName={model.bodyNode}
                   color={color}
               />
-            </Suspense> */}
+            </Suspense>
             <Suspense>
               <FacePlate skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton} model={model}/>
             </Suspense>

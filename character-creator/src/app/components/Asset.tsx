@@ -19,7 +19,7 @@ interface Item {
 }
 
 export const BodyPart = ({ path, skeleton, nodeName, color }: BodyPartProps) => {
-  const { scene } = useGLTF(path)
+  const { scene } = useGLTF('https://vazxmixjsiawhamofees.supabase.co/storage/v1/object/public/models/duck/model.gltf')
 
 
   useEffect( () => {

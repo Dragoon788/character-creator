@@ -167,3 +167,6 @@ In the process of currently trying to have the assets change like they used to.
 
 # 9/26/25:
 I think I have the updated model in a spot where it looks ok, but I don't think it look as nice as the original. Although this will overall make it easier to make the 'created miis' page, it currently doesn't look satisfying. 
+
+# 9/27/25:
+What if I used the Asset and Avatar method when I'm loading all the created models for a wii Plaza type. I wouldn't have to run into the issue where it loads individual files since they'll all have to be loaded in before displaying anyways (a little less interactive). I still wanna make it look as close as possible to the mii maker portion, but some minor differences would be ok.

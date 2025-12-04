@@ -31,7 +31,7 @@ export default function Avatar( { model, color } : AvatarProps) {
           <primitive object={nodes.root} />
             <Suspense key ={model.headNode}>
               <BodyPart
-                  path={'/models/allHead5.glb'}
+                  path={'/models/TestModel3.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
                   nodeName={model.headNode}
                   color={color}
@@ -39,7 +39,7 @@ export default function Avatar( { model, color } : AvatarProps) {
             </Suspense>
             <Suspense key ={model.hairNode}>
               <BodyPart
-                  path={'/models/allHair2.glb'}
+                  path={'/models/allHair6.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
                   nodeName={model.hairNode}
                   color={color}
@@ -47,7 +47,7 @@ export default function Avatar( { model, color } : AvatarProps) {
             </Suspense>
             <Suspense key ={model.noseNode}>
               <BodyPart
-                  path={'/models/allNose2.glb'}
+                  path={'/models/allNose4.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
                   nodeName={model.noseNode}
                   color={color}
@@ -63,7 +63,7 @@ export default function Avatar( { model, color } : AvatarProps) {
             </Suspense>
             <Suspense key ={"eyeL000"}>
               <BodyPart
-                  path={'/models/allLEye3.glb'}
+                  path={'/models/allLEye4.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
                   nodeName={"eyeL000"}
                   color={color}
@@ -71,7 +71,7 @@ export default function Avatar( { model, color } : AvatarProps) {
             </Suspense>
             <Suspense key ={"eyeR000"}>
               <BodyPart
-                  path={'/models/allREye.glb'}
+                  path={'/models/allREye2.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
                   nodeName={"eyeR000"}
                   color={color}
@@ -79,7 +79,7 @@ export default function Avatar( { model, color } : AvatarProps) {
             </Suspense>
           <Suspense key ={"mouth000"}>
               <BodyPart
-                  path={'/models/allMouth.glb'}
+                  path={'/models/allMouth2.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
                   nodeName={"mouth000"}
                   color={color}
@@ -105,4 +105,10 @@ export default function Avatar( { model, color } : AvatarProps) {
   )
 }
 
-// useGLTF.preload('/models/armature.glb')
+// useGLTF.preload('/models/maleBody.glb');
+// useGLTF.preload('/models/allMouth2.glb');
+// useGLTF.preload('/models/allREye2.glb');
+// useGLTF.preload('/models/allLEye4.glb');
+// useGLTF.preload('/models/allNose4.glb');
+// useGLTF.preload('/models/allHair6.glb');
+

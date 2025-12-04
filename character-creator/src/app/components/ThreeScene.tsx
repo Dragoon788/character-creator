@@ -28,10 +28,10 @@ export default function ThreeScene() {
   
   return (
     <div className="flex items-center justify-start w-full h-full">
-      <Canvas camera= {{position: [0, 1.4, 1], fov: 45}} >
+      <Canvas camera= {{position: [0, 0, 2], fov: 45}} >
         
         {/* Camera Controls */}
-        <OrbitControls target={[0, 1.5, 0]} maxPolarAngle={1.5} minPolarAngle={1.5}/>
+        <OrbitControls target={[0, 1, 0]} maxPolarAngle={1.5} minPolarAngle={1.5}/>
         <fog attach="fog" args={["#555", 15, 25]}/>
 
         {/* Lighting */}

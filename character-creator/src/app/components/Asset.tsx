@@ -19,31 +19,31 @@ interface Item {
 }
 
 export const BodyPart = ({ path, skeleton, nodeName, color }: BodyPartProps) => {
-  const { scene } = useGLTF(path)
+  const { nodes, scene } = useGLTF(path)
 
 
-  useEffect( () => {
-    scene.traverse( (child) => {
-      if ((child as Mesh).isMesh){
-        const mesh = child as Mesh;
-        if (mesh.name.includes("head")){
-          (mesh.material as MeshBasicMaterial).color.set(color.headColor);
-        };
-        if (mesh.name.includes("hair")){
-          (mesh.material as MeshBasicMaterial).color.set(color.hairColor);
-        }
-        if (mesh.name.includes("nose")){
-          (mesh.material as MeshBasicMaterial).color.set(color.headColor);
-        };
-        if (mesh.name.includes("Upper")){
-          (mesh.material as MeshBasicMaterial).color.set(color.shirtColor)
-        }
-        if (mesh.name.includes("Lower")){
-          (mesh.material as MeshBasicMaterial).color.set(color.pantColor)
-        }
-      }
-    })
-  }, [color]);
+  // useEffect( () => {
+  //   scene.traverse( (child) => {
+  //     if ((child as Mesh).isMesh){
+  //       const mesh = child as Mesh;
+  //       if (mesh.name.includes("head")){
+  //         (mesh.material as MeshBasicMaterial).color.set(color.headColor);
+  //       };
+  //       if (mesh.name.includes("hair")){
+  //         (mesh.material as MeshBasicMaterial).color.set(color.hairColor);
+  //       }
+  //       if (mesh.name.includes("nose")){
+  //         (mesh.material as MeshBasicMaterial).color.set(color.headColor);
+  //       };
+  //       if (mesh.name.includes("Upper")){
+  //         (mesh.material as MeshBasicMaterial).color.set(color.shirtColor)
+  //       }
+  //       if (mesh.name.includes("Lower")){
+  //         (mesh.material as MeshBasicMaterial).color.set(color.pantColor)
+  //       }
+  //     }
+  //   })
+  // }, [color]);
 
     // Helper function to avoid code duplication
   const extractMeshData = (mesh: Mesh, items: any[]) => {
@@ -59,57 +59,71 @@ export const BodyPart = ({ path, skeleton, nodeName, color }: BodyPartProps) => 
     });
   }
 
-  const attachedItems = useMemo(() => {
-    const items: Item[] = []
-    scene.traverse((child) => {
-      // 1. Check if this is the object we are looking for (Group OR Mesh)
-      if (child.name === nodeName) {
-        
-        // CASE A: The object itself is a Mesh (Simple case)
-        if ((child as Mesh).isMesh) {
-          const mesh = child as Mesh;
-          extractMeshData(mesh, items);
-        }
+  const targetNodes = useMemo(() => {
+    const meshes: Mesh[] = []
+    const targetNode = nodes[nodeName];
 
-        // CASE B: The object is a Group (The "Nose000" case)
-        // We must manually loop the children because the children 
-        // likely have different names (e.g. "Plane013") and won't be caught by the main if()
-        if ((child as Group).isGroup) {
-          // FIX: Use .forEach, not .traverse
-          child.children.forEach((innerChild) => {
-            // FIX: Check if the CHILD is a mesh, not the parent
-            if ((innerChild as Mesh).isMesh) {
-              const mesh = innerChild as Mesh;
-              extractMeshData(mesh, items);
-            }
-          });
+    if (!targetNode) return [];
+
+    if ((targetNode as Mesh).isMesh){
+      const mesh = targetNode as Mesh;
+      meshes.push(mesh);
+    }
+    else if ((targetNode as Group).isGroup){
+      targetNode.children.forEach((innerChild) => {
+        if ((innerChild as Mesh).isMesh){
+          const mesh = innerChild as Mesh;
+          meshes.push(mesh);
         }
-      }
-    })
-    return items
-  }, [scene])
+      })
+    }
+    return meshes;
+
+  }, [scene]);
+
+  const getMaterialColor = (material: Material | Material[], palette: Color) => {
+    // Handle edge case: Sometimes a mesh has an array of materials
+    const mat = Array.isArray(material) ? material[0] : material;
+    
+    // Clean the name (Blender sometimes adds suffix like "Mii Skin.001")
+    const matName = mat.name.replace(/\.[0-9]+$/, ''); 
+
+    switch (matName) {
+      case 'mii skin': return palette.headColor; // or palette.skinColor
+      case 'mii hair': return palette.hairColor;
+      case 'mii shirt': return palette.shirtColor;
+      case 'mii pants': return palette.pantColor;
+      default: return null; // Return null if we shouldn't override the color
+    }
+  }
 
   return (
     <>
-      {attachedItems.map((item, index) =>
-        item.isSkinned ? (
+      {targetNodes.map((mesh, index) =>{
+        const isSkinned = !!(mesh.geometry.attributes.skinIndex && mesh.geometry.attributes.skinWeight);
+        const overrideColor = getMaterialColor(mesh.material, color);
+
+        return isSkinned ? (
           <skinnedMesh
             key={index}
-            geometry={item.geometry}
-            material={item.material}
+            geometry={mesh.geometry}
+            material={mesh.material}
             skeleton={skeleton}
             castShadow
             receiveShadow
+            material-color={overrideColor}
           />
         ) : (
           <mesh
             key={index}
-            geometry={item.geometry}
-            material={item.material}
+            geometry={mesh.geometry}
+            material={mesh.material}
             castShadow
             receiveShadow
+            material-color={overrideColor}
           />
         )
+      }
       )}
     </>
   )

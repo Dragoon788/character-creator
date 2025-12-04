@@ -67,10 +67,10 @@ interface ModelContextType {
 
 
 const defaultModel: Model = {
-  headNode: 'Head1',
-  hairNode: 'Hair1',
-  bodyNode: 'maleBody',
-  noseNode: 'Nose1',
+  headNode: 'head000',
+  hairNode: 'hair000',
+  bodyNode: 'body000',
+  noseNode: 'nose000',
   eyeOffset: {xOffset: 1, yOffset: 1}, //xOffset can't be > 2, and yOffset can't be > 19
   mouthOffset: {xOffset: 1, yOffset:1}, // yOffset can't be > 2, yOffset can't be > 11
   eyePosition: { x: 0.12, y: 0 },
@@ -79,9 +79,9 @@ const defaultModel: Model = {
 };
 
 const defaultCurrAssets: currAssets = {
-    Head: 'Head1',
-    Hair: 'Hair1',
-    Nose: 'Nose1',
+    Head: 'head000',
+    Hair: 'hair000',
+    Nose: 'nose000',
     Body: 'weeBodies',
     Eyes: 'Eye1',
     Mouth: 'Mouth1',

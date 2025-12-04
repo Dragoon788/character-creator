@@ -15,22 +15,23 @@ interface AvatarProps {
 
 export default function Avatar( { model, color } : AvatarProps) {
   const group = useRef<THREE.Group>(null)
-  const { nodes, materials, animations } = useGLTF('/models/updatedArmature2.glb')
+  const { nodes, materials, animations } = useGLTF('/models/maleBody.glb')
+  console.log(animations);
   const { actions } = useAnimations(animations, group)
-  const noseBone = nodes.Nose as THREE.Bone
+  // const noseBone = nodes.Nose as THREE.Bone
 
 
   useEffect(() =>{
-    actions["weeIdle"]?.play();
+    actions["look around"]?.play();
   }, [actions])
   return (
     <group ref={group} dispose={null}>
       <group name="Scene">
-        <group name="miiBodies">
-          <primitive object={nodes.all_root} />
+        <group name="Mii_Armature">
+          <primitive object={nodes.root} />
             <Suspense key ={model.headNode}>
               <BodyPart
-                  path={'/models/allHead.glb'}
+                  path={'/models/allHead5.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
                   nodeName={model.headNode}
                   color={color}
@@ -38,7 +39,7 @@ export default function Avatar( { model, color } : AvatarProps) {
             </Suspense>
             <Suspense key ={model.hairNode}>
               <BodyPart
-                  path={'/models/allHair.glb'}
+                  path={'/models/allHair2.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
                   nodeName={model.hairNode}
                   color={color}
@@ -46,7 +47,7 @@ export default function Avatar( { model, color } : AvatarProps) {
             </Suspense>
             <Suspense key ={model.noseNode}>
               <BodyPart
-                  path={'/models/allNose.glb'}
+                  path={'/models/allNose2.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
                   nodeName={model.noseNode}
                   color={color}
@@ -54,15 +55,39 @@ export default function Avatar( { model, color } : AvatarProps) {
             </Suspense>
             <Suspense key ={model.bodyNode}>
               <BodyPart
-                  path={'/models/Body/' + model.bodyNode + '.glb'}
+                  path={'/models/maleBody.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
                   nodeName={model.bodyNode}
                   color={color}
               />
             </Suspense>
-            <Suspense>
-              <FacePlate skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton} model={model}/>
+            <Suspense key ={"eyeL000"}>
+              <BodyPart
+                  path={'/models/allLEye3.glb'}
+                  skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
+                  nodeName={"eyeL000"}
+                  color={color}
+              />
             </Suspense>
+            <Suspense key ={"eyeR000"}>
+              <BodyPart
+                  path={'/models/allREye.glb'}
+                  skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
+                  nodeName={"eyeR000"}
+                  color={color}
+              />
+            </Suspense>
+          <Suspense key ={"mouth000"}>
+              <BodyPart
+                  path={'/models/allMouth.glb'}
+                  skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
+                  nodeName={"mouth000"}
+                  color={color}
+              />
+            </Suspense>
+            {/* <Suspense>
+              <FacePlate skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton} model={model}/>
+            </Suspense> */}
             {/* {assetList.map((asset) => 
 
                 )} */}
@@ -80,4 +105,4 @@ export default function Avatar( { model, color } : AvatarProps) {
   )
 }
 
-useGLTF.preload('/models/armature.glb')
+// useGLTF.preload('/models/armature.glb')

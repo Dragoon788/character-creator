@@ -5,8 +5,6 @@ import { Color } from '@/app/contexts/colorContext';
 import * as THREE from 'three';
 import { BodyPart } from './Asset';
 
-import FacePlate from './facePlate'
-
 interface AvatarProps {
   model: Model;
   color: Color;
@@ -16,10 +14,8 @@ interface AvatarProps {
 export default function Avatar( { model, color } : AvatarProps) {
   const group = useRef<THREE.Group>(null)
   const { nodes, materials, animations } = useGLTF('/models/maleBody.glb')
-  console.log(animations);
+  // console.log(animations);
   const { actions } = useAnimations(animations, group)
-  // const noseBone = nodes.Nose as THREE.Bone
-
 
   useEffect(() =>{
     actions["look around"]?.play();
@@ -31,7 +27,7 @@ export default function Avatar( { model, color } : AvatarProps) {
           <primitive object={nodes.root} />
             <Suspense key ={model.headNode}>
               <BodyPart
-                  path={'/models/TestModel3.glb'}
+                  path={'/models/allHead7.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
                   nodeName={model.headNode}
                   color={color}
@@ -61,44 +57,30 @@ export default function Avatar( { model, color } : AvatarProps) {
                   color={color}
               />
             </Suspense>
-            <Suspense key ={"eyeL000"}>
+            <Suspense key ={"L" + model.eyeNode}>
               <BodyPart
-                  path={'/models/allLEye4.glb'}
+                  path={'/models/allLEye5.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
-                  nodeName={"eyeL000"}
+                  nodeName={"L" + model.eyeNode}
                   color={color}
               />
             </Suspense>
-            <Suspense key ={"eyeR000"}>
+            <Suspense key ={"R" + model.eyeNode}>
               <BodyPart
-                  path={'/models/allREye2.glb'}
+                  path={'/models/allREye3.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
-                  nodeName={"eyeR000"}
+                  nodeName={"R" + model.eyeNode}
                   color={color}
               />
             </Suspense>
-          <Suspense key ={"mouth000"}>
+          <Suspense key ={model.mouthNode}>
               <BodyPart
                   path={'/models/allMouth2.glb'}
                   skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}
-                  nodeName={"mouth000"}
+                  nodeName={model.mouthNode}
                   color={color}
               />
             </Suspense>
-            {/* <Suspense>
-              <FacePlate skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton} model={model}/>
-            </Suspense> */}
-            {/* {assetList.map((asset) => 
-
-                )} */}
-          {/* {Object.keys(assetList).map(
-            (key)=>
-              assetList[key] && (
-                <Suspense key={key}>
-                  <BodyPart path={'/models/'+currAssets[key]+'.glb'} skeleton={(nodes.Plane as THREE.SkinnedMesh).skeleton}/>
-                </Suspense>
-              )
-          )} */}
         </group>
       </group>
     </group>

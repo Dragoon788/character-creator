@@ -12,56 +12,14 @@ interface BodyPartProps {
   color: Color
 }
 
-interface Item {
-  geometry: BufferGeometry
-  material: Material | Material[]
-  isSkinned: boolean
-}
-
 export const BodyPart = ({ path, skeleton, nodeName, color }: BodyPartProps) => {
   const { nodes, scene } = useGLTF(path)
-
-
-  // useEffect( () => {
-  //   scene.traverse( (child) => {
-  //     if ((child as Mesh).isMesh){
-  //       const mesh = child as Mesh;
-  //       if (mesh.name.includes("head")){
-  //         (mesh.material as MeshBasicMaterial).color.set(color.headColor);
-  //       };
-  //       if (mesh.name.includes("hair")){
-  //         (mesh.material as MeshBasicMaterial).color.set(color.hairColor);
-  //       }
-  //       if (mesh.name.includes("nose")){
-  //         (mesh.material as MeshBasicMaterial).color.set(color.headColor);
-  //       };
-  //       if (mesh.name.includes("Upper")){
-  //         (mesh.material as MeshBasicMaterial).color.set(color.shirtColor)
-  //       }
-  //       if (mesh.name.includes("Lower")){
-  //         (mesh.material as MeshBasicMaterial).color.set(color.pantColor)
-  //       }
-  //     }
-  //   })
-  // }, [color]);
-
-    // Helper function to avoid code duplication
-  const extractMeshData = (mesh: Mesh, items: any[]) => {
-    const isSkinned = !!(
-      mesh.geometry.attributes.skinIndex && 
-      mesh.geometry.attributes.skinWeight
-    );
-
-    items.push({
-      geometry: mesh.geometry,
-      material: mesh.material,
-      isSkinned,
-    });
-  }
 
   const targetNodes = useMemo(() => {
     const meshes: Mesh[] = []
     const targetNode = nodes[nodeName];
+    console.log(targetNode);
+
 
     if (!targetNode) return [];
 
@@ -97,12 +55,14 @@ export const BodyPart = ({ path, skeleton, nodeName, color }: BodyPartProps) => 
     }
   }
 
+  // Handle Eye position changes
+
   return (
     <>
       {targetNodes.map((mesh, index) =>{
         const isSkinned = !!(mesh.geometry.attributes.skinIndex && mesh.geometry.attributes.skinWeight);
         const overrideColor = getMaterialColor(mesh.material, color);
-
+        
         return isSkinned ? (
           <skinnedMesh
             key={index}

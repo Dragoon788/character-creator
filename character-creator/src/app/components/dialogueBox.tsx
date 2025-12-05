@@ -15,7 +15,7 @@ export default function DialogueBox()  {
     const [playHide] = useSound('/sounds/Hide.wav', {volume: 0.50})
 
     // Get all the final model parts and color for saving the model
-    const { hairNode, headNode, bodyNode, noseNode, eyeOffset, mouthOffset, eyePosition, mouthPosition, nosePosition} = useModelContext();
+    const { hairNode, headNode, bodyNode, noseNode, eyeNode, mouthNode, eyePosition, mouthPosition, nosePosition} = useModelContext();
     const { color } = useColorContext();
 
     // DialogRef for referencing the modal
@@ -31,7 +31,7 @@ export default function DialogueBox()  {
 
     // helper function for when user submits their model
     const submitDoc = async (e: React.FormEvent) => {
-        const finalModel : Model = {hairNode, headNode, bodyNode, noseNode, eyeOffset, mouthOffset, eyePosition, mouthPosition, nosePosition}
+        const finalModel : Model = {hairNode, headNode, bodyNode, noseNode, eyeNode, mouthNode, eyePosition, mouthPosition, nosePosition}
         const newDoc = {
             glbName: glbName,
             glbMessage: glbMessage,

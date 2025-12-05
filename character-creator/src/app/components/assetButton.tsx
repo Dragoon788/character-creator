@@ -30,16 +30,16 @@ export default function AssetButton({
     })
     // Setters for setting each asset without reloading the whole model
     // ** Nose refreshes the model which is weird and may need fixing
-    const {setHeadNode, setHairNode, setNoseNode, setEyeOffset, setMouthOffset, currAssets, setCurrAssets, setBodyNode} = useModelContext();
+    const {setHeadNode, setHairNode, setNoseNode, setEyeNode, setMouthNode, currAssets, setCurrAssets, setBodyNode} = useModelContext();
 
     // Function to help us organize our code and map the assetCategory string to the right setter function
-    const setters: Record<string, (val?:string | {xOffset: number; yOffset: number} | null) => void> = {
+    const setters: Record<string, (val?:string | null) => void> = {
         Head: setHeadNode,
         Hair: setHairNode,
         Body: setBodyNode,
         Nose: setNoseNode,
-        Eyes: setEyeOffset,
-        Mouth: setMouthOffset,
+        Eyes: setEyeNode,
+        Mouth: setMouthNode,
     }
 
     const playSelectHelper = () => {
@@ -56,16 +56,12 @@ export default function AssetButton({
     // Helper function to handle setting current asset functionality
     const onSelectAsset = () =>{
         const setter = setters[assetCategory];
-        console.log(assetName);
+        // console.log(assetName);
 
         if (setter){
             playSelectHelper();
-            if (assetCategory == "Eyes" || assetCategory == "Mouth"){
-                setter(assetOffset);
-                setCurrAssets((prev: currAssets) => ({ ...prev, [assetCategory]: assetName }))
-                return;
-            }
             setter(assetNode);
+            console.log(assetNode);
             setCurrAssets((prev: currAssets) => ({ ...prev, [assetCategory]: assetName }));
         }
         else{

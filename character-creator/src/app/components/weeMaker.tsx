@@ -1,7 +1,7 @@
 'use client';
-import {useState, useEffect} from 'react';
+import {useState, useEffect, useMemo} from 'react';
 
-import { getDocs, query, collection, where} from "firebase/firestore";
+import { getDocs, query, collection, where, addDoc} from "firebase/firestore";
 import { db } from '../../../firebase/clientApp';
 
 import { useCategoryContext } from '@/app/contexts/categoryContext';
@@ -51,6 +51,7 @@ export default function WeeMaker() {
         const assetsDocs = await getDocs(q);
         const assets = assetsDocs.docs.map(d => d.data() as Asset);
         setAssetList(assets);
+        console.log(assets);
     };
     const retrieveCategories = async () =>{
         const q = query (categoriesRef, where ("Position", ">=", categoryBounds[0]), where("Position", "<=", categoryBounds[1]));
@@ -78,6 +79,30 @@ export default function WeeMaker() {
     useEffect(() => {
         retrieveCategories();
     }, [categoryBounds])
+
+    // Testing writing to firestore to make it faster
+    // useEffect(() => {
+    //     const writeData = async () => {
+    //         // Loop from 0 to 12 inclusive
+    //         for (let i = 0; i < 36; i++) {
+            
+    //         // 1. Convert number to string
+    //         // 2. Pad start with '0' until length is 3
+    //         // Result: 1 -> "001", 10 -> "010", 100 -> "100"
+    //         const suffix = i.toString().padStart(3, '0');
+
+    //         const newDoc = {
+    //             displayName: "Mouth " + i,
+    //             group: "Mouth",
+    //             // Result: "head000", "head001", ... "head012"
+    //             nodeName: "mouth" + suffix 
+    //         }
+            
+    //         await addDoc(assetsRef, newDoc);
+    //         }
+    //     };
+    //     writeData();
+    // }, []);
 
   return (
     <div className="flex h-3/4 w-3/4 items-center justify-around border-20 border-white/90 bg-gradient-to-t from-violet-300 to-violet-100">

@@ -9,7 +9,6 @@ interface assetButtonProps{
     assetNode?: string | null;
     assetCategory: string;
     assetImage: string;
-    assetOffset?: {xOffset: number; yOffset: number} | null;
 }
 
 export default function AssetButton({
@@ -17,7 +16,6 @@ export default function AssetButton({
     assetNode,
     assetCategory,
     assetImage,
-    assetOffset,
 }: assetButtonProps){
     const [playSelect, { sound: selectSound }] = useSound('/sounds/AssetSelect1.wav', {
         volume: 0.50,
@@ -45,7 +43,6 @@ export default function AssetButton({
     const playSelectHelper = () => {
         // Play first sound
         playSelect();
-
         // When it finishes, play the second
         selectSound?.once('end', () => {
             setTimeout(() => {
@@ -56,12 +53,10 @@ export default function AssetButton({
     // Helper function to handle setting current asset functionality
     const onSelectAsset = () =>{
         const setter = setters[assetCategory];
-        // console.log(assetName);
 
         if (setter){
             playSelectHelper();
             setter(assetNode);
-            console.log(assetNode);
             setCurrAssets((prev: currAssets) => ({ ...prev, [assetCategory]: assetName }));
         }
         else{

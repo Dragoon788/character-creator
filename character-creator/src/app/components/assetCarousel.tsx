@@ -8,7 +8,6 @@ interface assetCarouselProps {
 }
 
 export default function AssetCarousel( { assetList } : assetCarouselProps){
-    // console.log(assetList);
     return(
         <div className="flex space-x-4 overflow-y-scroll p-2 w-full h-2/3 bg-white/50 rounded-3xl">
             <div className="flex flex-wrap justify-center items-center">
@@ -20,7 +19,6 @@ export default function AssetCarousel( { assetList } : assetCarouselProps){
                         assetNode={asset.nodeName}
                         assetCategory={asset.group}
                         assetImage={"/textures/" + asset.group + "/" + asset.nodeName + ".png"}
-                        assetOffset={asset.offset}
                     />
                     )}
             </div>

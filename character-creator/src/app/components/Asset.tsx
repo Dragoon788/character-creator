@@ -1,25 +1,24 @@
 import { useGLTF } from '@react-three/drei'
-import { useMemo, useEffect } from 'react'
-import { Skeleton, BufferGeometry, Material, Mesh, MeshStandardMaterial, MeshBasicMaterial, Group } from 'three'
+import { useMemo } from 'react'
+import { Skeleton, Material, Mesh, Group } from 'three'
 
 import {Color} from '@/app/contexts/colorContext';
-import Head from 'next/head';
 
 interface BodyPartProps {
-  path: string
-  skeleton: Skeleton
-  nodeName: string
-  color: Color
+  path: string;
+  skeleton: Skeleton;
+  nodeName: string;
+  color: Color;
 }
 
 export const BodyPart = ({ path, skeleton, nodeName, color }: BodyPartProps) => {
   const { nodes, scene } = useGLTF(path)
+  // Maybe preload the path when our category context is on our current body?
 
+  // Retrieve Just the current Model nodes to display
   const targetNodes = useMemo(() => {
     const meshes: Mesh[] = []
     const targetNode = nodes[nodeName];
-    console.log(targetNode);
-
 
     if (!targetNode) return [];
 
@@ -36,10 +35,11 @@ export const BodyPart = ({ path, skeleton, nodeName, color }: BodyPartProps) => 
       })
     }
     return meshes;
-
   }, [scene]);
 
-  const getMaterialColor = (material: Material | Material[], palette: Color) => {
+
+  // Helper for getting the appropriate color for the respective BodyPart
+  const getMaterialColor = (material: Material | Material[]) => {
     // Handle edge case: Sometimes a mesh has an array of materials
     const mat = Array.isArray(material) ? material[0] : material;
     
@@ -47,22 +47,19 @@ export const BodyPart = ({ path, skeleton, nodeName, color }: BodyPartProps) => 
     const matName = mat.name.replace(/\.[0-9]+$/, ''); 
 
     switch (matName) {
-      case 'mii skin': return palette.headColor; // or palette.skinColor
-      case 'mii hair': return palette.hairColor;
-      case 'mii shirt': return palette.shirtColor;
-      case 'mii pants': return palette.pantColor;
+      case 'mii skin': return color.headColor; // or palette.skinColor
+      case 'mii hair': return color.hairColor;
+      case 'mii shirt': return color.shirtColor;
+      case 'mii pants': return color.pantColor;
       default: return null; // Return null if we shouldn't override the color
     }
   }
-
-  // Handle Eye position changes
 
   return (
     <>
       {targetNodes.map((mesh, index) =>{
         const isSkinned = !!(mesh.geometry.attributes.skinIndex && mesh.geometry.attributes.skinWeight);
-        const overrideColor = getMaterialColor(mesh.material, color);
-        
+        const overrideColor = getMaterialColor(mesh.material);
         return isSkinned ? (
           <skinnedMesh
             key={index}

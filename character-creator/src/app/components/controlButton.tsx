@@ -1,5 +1,5 @@
 'use client';
-import { useModelContext } from "../contexts/modelContext";
+import { useModelContext, defaultModel } from "../contexts/modelContext";
 
 interface controllerProps {
     // Prop for handling the position of the movement passed
@@ -15,24 +15,24 @@ export default function ControlButton( { increment, categoryName, buttonIcon } :
 
     // Helper function for moving the different components facial textures
     const movePosition = () => {
-        let maxX = 0.17;
-        let minX = 0.1;
-        let maxY = 0.07;
-        let minY = -0.25;
+        let maxX = defaultModel.eyePosition.x + 0.10;
+        let minX = defaultModel.eyePosition.x - 0.1;
+        let maxY = defaultModel.eyePosition.y + 0.1;
+        let minY = defaultModel.eyePosition.y - 0.1;
         
         if (categoryName == "Eyes"){
             const newPosition : { x:number; y:number} = {x: Math.min(Math.max(eyePosition.x + increment.x, minX), maxX), y: (Math.min(Math.max(eyePosition.y + increment.y, minY), maxY))};
             setEyePosition(newPosition);
         }
         else if (categoryName == "Mouth"){
-            maxY = 0;
-            minY = -0.25;
+            maxY = defaultModel.mouthPosition.y + 0.1;
+            minY = defaultModel.mouthPosition.y - 0.1;
             const newPosition : { x:number; y:number} = {x: mouthPosition.x, y: (Math.min(Math.max(mouthPosition.y + increment.y, minY), maxY))};
             setMouthPosition (newPosition);
         }
         else if (categoryName == "Nose"){
-            maxY = 0.05;
-            minY = -0.05;
+            maxY = defaultModel.nosePosition.y + 0.1;
+            minY = defaultModel.nosePosition.y - 0.1;
             const newPosition : { x:number; y:number} = {x: nosePosition.x, y: (Math.min(Math.max(nosePosition.y + increment.y, minY), maxY))};
             setNosePosition(newPosition);
         }

@@ -17,7 +17,6 @@ export interface Asset{
     displayName: string;
     group: string;
     nodeName: string;
-    offset?: {xOffset: number; yOffset: number} | null;
 }
 
 export interface Category{
@@ -51,7 +50,6 @@ export default function WeeMaker() {
         const assetsDocs = await getDocs(q);
         const assets = assetsDocs.docs.map(d => d.data() as Asset);
         setAssetList(assets);
-        console.log(assets);
     };
     const retrieveCategories = async () =>{
         const q = query (categoriesRef, where ("Position", ">=", categoryBounds[0]), where("Position", "<=", categoryBounds[1]));
@@ -80,7 +78,7 @@ export default function WeeMaker() {
         retrieveCategories();
     }, [categoryBounds])
 
-    // Testing writing to firestore to make it faster
+    // COMMENTED OUT FUNCTIONALITY FOR QUICKLY UPDATING FIRESTORE DB
     // useEffect(() => {
     //     const writeData = async () => {
     //         // Loop from 0 to 12 inclusive

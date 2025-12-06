@@ -66,16 +66,16 @@ interface ModelContextType {
 }
 
 
-const defaultModel: Model = {
+export const defaultModel: Model = {
   headNode: 'head000',
   hairNode: 'hair000',
   bodyNode: 'body000',
   noseNode: 'nose000',
   eyeNode: 'eye000',
   mouthNode: 'mouth000',
-  eyePosition: { x: 0.12, y: 0 },
-  nosePosition: { x: 0, y: 0 },
-  mouthPosition: { x: 0, y:-0.15 },
+  eyePosition: { x: 0.05, y: 0.27 },
+  nosePosition: { x: 0, y: 0.16 },
+  mouthPosition: { x: 0, y: 0.05 },
 };
 
 const defaultCurrAssets: currAssets = {
@@ -84,7 +84,7 @@ const defaultCurrAssets: currAssets = {
     Nose: 'nose000',
     Eyes: 'eye000',
     Mouth: 'mouth000',
-    Body: 'maleBody',
+    Body: 'body000',
 }
 
 const ModelContext = createContext<ModelContextType>({

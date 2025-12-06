@@ -1,4 +1,4 @@
-import React, { useRef, Suspense, useEffect } from 'react';
+import React, { useRef, Suspense, useEffect, useMemo } from 'react';
 import { useGLTF, useAnimations, useTexture } from '@react-three/drei';
 import { Model, useModelContext } from '@/app/contexts/modelContext';
 import { Color } from '@/app/contexts/colorContext';
@@ -13,39 +13,48 @@ interface AvatarProps {
 export default function Avatar( { model, color } : AvatarProps) {
   const {eyePosition, mouthPosition, nosePosition} = useModelContext();
   const group = useRef<THREE.Group>(null)
-  const { nodes, materials, animations } = useGLTF('/models/updatedArmature7.glb')
+  const { nodes, materials, animations } = useGLTF('/models/updatedArmature8.glb')
   const { actions } = useAnimations(animations, group)
 
+  // Play Animation on loop
   useEffect(() =>{
     actions["look around"]?.play();
   }, [actions]);
 
+  // Retrieve the bone references to modify position
   const modelSkeleton = (nodes.Plane as THREE.SkinnedMesh).skeleton;
+  const bones = useMemo(() => {
+    return {
+      eyeL: modelSkeleton.getBoneByName("eyeL"),
+      eyeR: modelSkeleton.getBoneByName("eyeR"),
+      mouth: modelSkeleton.getBoneByName("mouth"),
+      nose: modelSkeleton.getBoneByName("nose")
+    }
+  }, [modelSkeleton]);
 
-  // useEffect(() => {
-  //   const eyeL = modelSkeleton.getBoneByName("eyeL");
-  //   const eyeR = modelSkeleton.getBoneByName("eyeR");
-  //   const mouth = modelSkeleton.getBoneByName("mouth");
-  //   const nose = modelSkeleton.getBoneByName("nose");
-
-  //   if (eyeL){
-  //     eyeL.position.x = eyePosition.x;
-  //     eyeL.position.y = eyePosition.y;
-  //   }
-  //   if (eyeR){
-  //     eyeR.position.x = -eyePosition.x;
-  //     eyeR.position.y = eyePosition.y;
-  //   }
-  //   if (mouth){
-  //     // console.log(mouth.position.x);
-  //     // mouth.position.x = mouthPosition.x;
-  //     mouth.position.y = mouthPosition.y;
-  //   }
-  //   if (nose){
-  //     // nose.position.x = nosePosition.x;
-  //     nose.position.y = nosePosition.y;
-  //   }
-  // }, [eyePosition, mouthPosition, nosePosition]);
+  // Handle Position changes for eyes, mouth, and nose
+  useEffect(() => {
+    if (bones.eyeL){
+      bones.eyeL.position.x = eyePosition.x;
+      bones.eyeL.position.y = eyePosition.y;
+    }
+    if (bones.eyeR){
+      bones.eyeR.position.x = -(eyePosition.x);
+      bones.eyeR.position.y = eyePosition.y;
+      console.log(bones.eyeR.position);
+    }
+  }, [eyePosition]);
+  useEffect(() => {
+    if (bones.mouth){
+      bones.mouth.position.y = mouthPosition.y;
+    }
+  }, [mouthPosition]);
+  useEffect(() => {
+    if (bones.nose){
+      bones.nose.position.y = nosePosition.y;
+    }
+  }, [nosePosition]);
+  // //
 
   return (
     <group ref={group} dispose={null}>
@@ -94,7 +103,7 @@ export default function Avatar( { model, color } : AvatarProps) {
             </Suspense>
             <Suspense key ={"R" + model.eyeNode}>
               <BodyPart
-                  path={'/models/allREye3.glb'}
+                  path={'/models/allREye9.glb'}
                   skeleton={modelSkeleton}
                   nodeName={"R" + model.eyeNode}
                   color={color}

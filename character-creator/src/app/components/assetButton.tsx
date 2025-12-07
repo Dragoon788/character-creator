@@ -28,7 +28,7 @@ export default function AssetButton({
     })
     // Setters for setting each asset without reloading the whole model
     // ** Nose refreshes the model which is weird and may need fixing
-    const {setHeadNode, setHairNode, setNoseNode, setEyeNode, setMouthNode, currAssets, setCurrAssets, setBodyNode} = useModelContext();
+    const {setHeadNode, setHairNode, setNoseNode, setEyeNode, setMouthNode, currAssets, setCurrAssets, setBodyNode, setHairPosition, hairPosition} = useModelContext();
 
     // Function to help us organize our code and map the assetCategory string to the right setter function
     const setters: Record<string, (val?:string | null) => void> = {
@@ -53,6 +53,37 @@ export default function AssetButton({
     // Helper function to handle setting current asset functionality
     const onSelectAsset = () =>{
         const setter = setters[assetCategory];
+
+        // if (assetCategory == "Head"){
+        //     // setHairPosition({x: 0, y: 0.67});
+        //     console.log(assetNode);
+
+        //     if (assetNode == 'head010'){
+        //         setHairPosition({x: 0, y: 0.73});
+        //     }
+        //     else if (assetNode == 'head004'){
+        //         setHairPosition({x: 0, y: 0.69});
+        //     }
+        //     else if (assetNode == 'head009'){
+        //         setHairPosition({x: 0, y: 0.73});
+        //     }
+        //     else if (assetNode == 'head007'){
+        //         console.log(hairPosition.y);
+        //         setHairPosition({x: 0, y: 0.68});
+        //     }
+        //     else if (assetNode == 'head003'){
+        //         setHairPosition({x: 0, y: 0.73});
+        //     }
+        //     else if (assetNode == 'head006'){
+        //         setHairPosition({x: 0, y: 0.68});
+        //     }
+        //     else if (assetNode == 'head011'){
+        //         setHairPosition({x: 0, y: 0.75});
+        //     }            
+        //     else {
+        //         setHairPosition({x: 0, y: 0.63});
+        //     }
+        // }
 
         if (setter){
             playSelectHelper();

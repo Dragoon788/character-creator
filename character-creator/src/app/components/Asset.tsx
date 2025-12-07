@@ -51,6 +51,7 @@ export const BodyPart = ({ path, skeleton, nodeName, color }: BodyPartProps) => 
       case 'mii hair': return color.hairColor;
       case 'mii shirt': return color.shirtColor;
       case 'mii pants': return color.pantColor;
+      case 'mii special': return color.shirtColor;
       default: return null; // Return null if we shouldn't override the color
     }
   }

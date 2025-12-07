@@ -10,7 +10,7 @@ import {Model, useModelContext} from '@/app/contexts/modelContext';
 import {useColorContext} from '@/app/contexts/colorContext';
 
 export default function ThreeScene() {  
-  const { headNode, hairNode, bodyNode, noseNode, eyeNode, mouthNode, eyePosition, mouthPosition, nosePosition, currAssets } = useModelContext();
+  const { headNode, hairNode, bodyNode, noseNode, eyeNode, mouthNode, eyePosition, mouthPosition, nosePosition, hairPosition, currAssets } = useModelContext();
   const { color } = useColorContext();
   const currModel : Model ={
     headNode,
@@ -21,7 +21,8 @@ export default function ThreeScene() {
     mouthNode,
     eyePosition,
     mouthPosition,
-    nosePosition
+    nosePosition,
+    hairPosition,
   }
   
   return (

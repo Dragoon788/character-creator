@@ -53,21 +53,21 @@ export default function WeeMaker() {
         const assetsDocs = await getDocs(q);
         const assets = assetsDocs.docs.map(d => d.data() as Asset);
         setAllAssets(assets);
-        // setAssetList(assets.filter((asset) => asset.group === category));
+        setAssetList(assets.filter((asset) => asset.group === category));
     };
     const retrieveCategories = async () =>{
         const q = query (categoriesRef, orderBy('Position', 'asc'));
         const categoryDocs = await getDocs(q);
         const categories = categoryDocs.docs.map(d => d.data() as Category)
         setAllCategories(categories);
-        // setCategoryList(categories.filter((category) => category.Position >= categoryBounds[0] && category.Position <= categoryBounds[1]));
+        setCategoryList(categories.filter((category) => category.Position >= categoryBounds[0] && category.Position <= categoryBounds[1]));
     }
     const retrieveColors = async () =>{
         const q = query (colorsRef);
         const colorDocs = await getDocs(q);
         const colors = colorDocs.docs.map(d => d.data() as ColorType);
         setAllColors(colors);
-        // setColorList(colors.filter((color) => color.group === category)[0].colorList);
+        setColorList(colors.filter((color) => color.group === category)[0].colorList);
     }
 
     useMemo(()=>{
@@ -114,10 +114,13 @@ export default function WeeMaker() {
     //     writeData();
     // }, []);
 
+    console.log(allAssets);
+    console.log(allCategories);
+
   return (
     <div className="flex h-3/4 w-3/4 items-center justify-around border-20 border-white/90 bg-gradient-to-t from-violet-300 to-violet-100">
         {/* <MouseMove offset={{x: -20, y: 20}}/> */}
-        <ModelContainer colorList={colorList}/> 
+        {/* <ModelContainer colorList={colorList}/>  */}
         <FaceMods categoryList={categoryList} assetList={assetList}/>
     </div>
   );

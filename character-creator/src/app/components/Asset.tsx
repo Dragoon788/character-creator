@@ -13,7 +13,7 @@ interface BodyPartProps {
 
 export const BodyPart = ({ path, skeleton, nodeName, color }: BodyPartProps) => {
   const { nodes, scene } = useGLTF(path);
-  console.log(path);
+  // console.log(path);
   // console.log(nodes);
   // const [nodes, setNodes] = useState();
   // const [scene, setScene] = useState();

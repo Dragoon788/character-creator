@@ -1,5 +1,5 @@
 import { useGLTF } from '@react-three/drei'
-import { useMemo } from 'react'
+import { useMemo, useEffect, useState } from 'react'
 import { Skeleton, Material, Mesh, Group } from 'three'
 
 import {Color} from '@/app/contexts/colorContext';
@@ -12,7 +12,17 @@ interface BodyPartProps {
 }
 
 export const BodyPart = ({ path, skeleton, nodeName, color }: BodyPartProps) => {
-  const { nodes, scene } = useGLTF(path)
+  const { nodes, scene } = useGLTF(path);
+  console.log(path);
+  // console.log(nodes);
+  // const [nodes, setNodes] = useState();
+  // const [scene, setScene] = useState();
+  // useEffect(()=> {
+  //   const { nodes, scene } = useGLTF(path);
+  //   setNodes(nodes);
+  //   setScene(scene);
+  // }, [path])
+  // console.log(path);
   // Maybe preload the path when our category context is on our current body?
 
   // Retrieve Just the current Model nodes to display
@@ -20,7 +30,10 @@ export const BodyPart = ({ path, skeleton, nodeName, color }: BodyPartProps) => 
     const meshes: Mesh[] = []
     const targetNode = nodes[nodeName];
 
-    if (!targetNode) return [];
+    if (!targetNode){
+      console.error("Node Name not found in model");
+      return [];
+    }
 
     if ((targetNode as Mesh).isMesh){
       const mesh = targetNode as Mesh;

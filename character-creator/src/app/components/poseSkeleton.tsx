@@ -33,7 +33,7 @@ export default function PoseSkeleton ({ skeleton } : SkeletonProps) {
     if (bones.eyeR){
         bones.eyeR.position.x = -(eyePosition.x);
         bones.eyeR.position.y = eyePosition.y;
-        console.log(bones.eyeR.position);
+        // console.log(bones.eyeR.position);
     }
     }, [eyePosition]);
     useEffect(() => {

@@ -1,6 +1,4 @@
 import WeeMaker from './components/weeMaker';
-import MouseMove from './components/trackMouse'
-
 export default function Home() {
 
   return (

@@ -1,14 +1,18 @@
 'use client';
-import {useState, useEffect, useMemo} from 'react';
+import {useState, useEffect, useMemo, Suspense} from 'react';
 
-import { getDocs, query, collection, where, addDoc, orderBy} from "firebase/firestore";
+import { getDocs, query, collection, orderBy} from "firebase/firestore";
 import { db } from '../../../firebase/clientApp';
 
 import { useCategoryContext } from '@/app/contexts/categoryContext';
 
 import FaceMods from './weeModel/faceMods';
-import ModelContainer from './weeModel/modelContainer';
-import MouseMove from './trackMouse';
+// import ModelContainer from './weeModel/modelContainer';
+import dynamic from 'next/dynamic';
+const ModelContainer = dynamic(() => import('./weeModel/modelContainer'), { 
+  ssr: false,
+  loading: () => <div className="text-violet-500">Loading 3D...</div>
+});
 
 // 
 // DEFINING OUR DATA TYPES FOR IMPORTS FROM FIREBASE
@@ -37,58 +41,78 @@ export default function WeeMaker() {
   // const [isEditorOpen, setIsEditorOpen] = useState(false);
     const { category, categoryBounds } = useCategoryContext();
     const [allAssets, setAllAssets] = useState<Asset[]>([]);
-    const [assetList, setAssetList] = useState<Asset[]>([]);
     const [allCategories, setAllCategories] = useState<Category[]>([]);
-    const [categoryList, setCategoryList] = useState<Category[]>([]);
     const [allColors, setAllColors] = useState<ColorType[]>([]);
-    const [colorList, setColorList] = useState<string[]>([]);
+    const [isLoading, setIsLoading] = useState(false);
     
     const assetsRef = collection(db, "CustomizationAssets");
     const categoriesRef = collection(db, "CustomizationGroups");
     const colorsRef = collection(db, "CustomizationColors");
 
     // RETRIEVING INFO FROM FIRESTORE DB
-    const retrieveAssets = async () => {
-        const q = query(assetsRef, orderBy('nodeName', 'asc'));
-        const assetsDocs = await getDocs(q);
-        const assets = assetsDocs.docs.map(d => d.data() as Asset);
-        setAllAssets(assets);
-        setAssetList(assets.filter((asset) => asset.group === category));
-    };
-    const retrieveCategories = async () =>{
-        const q = query (categoriesRef, orderBy('Position', 'asc'));
-        const categoryDocs = await getDocs(q);
-        const categories = categoryDocs.docs.map(d => d.data() as Category)
-        setAllCategories(categories);
-        setCategoryList(categories.filter((category) => category.Position >= categoryBounds[0] && category.Position <= categoryBounds[1]));
-    }
-    const retrieveColors = async () =>{
-        const q = query (colorsRef);
-        const colorDocs = await getDocs(q);
-        const colors = colorDocs.docs.map(d => d.data() as ColorType);
-        setAllColors(colors);
-        setColorList(colors.filter((color) => color.group === category)[0].colorList);
-    }
 
-    useMemo(()=>{
-        retrieveAssets();
-        retrieveCategories();
-        retrieveColors();
+    const fetchAllData = async () => {
+        setIsLoading(true);
+        try{
+            const assetQuery = query(assetsRef, orderBy('nodeName', 'asc'));
+            const categoryQuery = query (categoriesRef, orderBy('Position', 'asc'));
+            const colorQuery = query (colorsRef);
+
+            const [assetDocs, categoryDocs, colorDocs] = await Promise.all([getDocs(assetQuery), getDocs(categoryQuery), getDocs(colorQuery)]);
+            const assets = assetDocs.docs.map(d => d.data() as Asset);
+            const categories = categoryDocs.docs.map(d => d.data() as Category);
+            const colors = colorDocs.docs.map(d => d.data() as ColorType);
+            setAllAssets(assets);
+            setAllCategories(categories);
+            setAllColors(colors);
+        }
+        catch (error){
+            console.error("Error loading Mii Maker:", error);
+        }
+        finally{
+            setIsLoading(false);
+        }
+
+    }
+    // const retrieveAssets = async () => {
+    //     const q = query(assetsRef, orderBy('nodeName', 'asc'));
+    //     const assetsDocs = await getDocs(q);
+    //     const assets = assetsDocs.docs.map(d => d.data() as Asset);
+    //     setAllAssets(assets);
+    // };
+    // const retrieveCategories = async () =>{
+    //     const q = query (categoriesRef, orderBy('Position', 'asc'));
+    //     const categoryDocs = await getDocs(q);
+    //     const categories = categoryDocs.docs.map(d => d.data() as Category)
+    //     setAllCategories(categories);
+    // }
+    // const retrieveColors = async () =>{
+    //     const q = query (colorsRef);
+    //     const colorDocs = await getDocs(q);
+    //     const colors = colorDocs.docs.map(d => d.data() as ColorType);
+    //     setAllColors(colors);
+    // }
+
+    useEffect(()=>{
+        fetchAllData();
     }, [])
 
     // Retrieve Assets and Colors anytime category changes
-    useEffect(() => {
-        setAssetList(allAssets.filter((asset) => asset.group === category));
+    const assetList = useMemo(() => {
+        return allAssets.filter((asset) => asset.group === category);
+    }, [allAssets, category]);
+    const colorList = useMemo(() => {
         const actualColorList = allColors.filter((color) => color.group === category)[0];
         if (actualColorList){
-            setColorList(actualColorList.colorList);
+            return actualColorList.colorList;
         }
-    }, [category]);
+        return [];
+    }, [allColors, category]);
 
     // Retrieve new Categories only when our category bounds change (because of our button to click through categories)
-    useEffect(() => {
-        setCategoryList(allCategories.filter((category) => category.Position >= categoryBounds[0] && category.Position <= categoryBounds[1]));
-    }, [categoryBounds])
+    const categoryList = useMemo(()=>{
+        return allCategories.filter((category) => category.Position >= categoryBounds[0] && category.Position <= categoryBounds[1])
+    }, [allCategories, categoryBounds]);
 
     // COMMENTED OUT FUNCTIONALITY FOR QUICKLY UPDATING FIRESTORE DB
     // useEffect(() => {
@@ -114,11 +138,25 @@ export default function WeeMaker() {
     //     writeData();
     // }, []);
 
-  return (
-    <div className="flex h-3/4 w-3/4 items-center justify-around border-20 border-white/90 bg-gradient-to-t from-violet-300 to-violet-100">
-        {/* <MouseMove offset={{x: -20, y: 20}}/> */}
+    const OptimizedModel = useMemo(() => (
         <ModelContainer colorList={colorList}/> 
-        <FaceMods categoryList={categoryList} assetList={assetList}/>
-    </div>
-  );
+    ), [colorList]); // Only re-render if colors change
+
+    if (isLoading) {
+            return (
+                <div className="flex h-3/4 w-3/4 items-center justify-center bg-violet-100 border-20 border-white/90">
+                    <span className="text-violet-500 font-bold animate-pulse">Loading Wee Maker...</span>
+                </div>
+            );
+        }
+
+    return (
+        <div className="flex h-3/4 w-3/4 items-center justify-around border-20 border-white/90 bg-gradient-to-t from-violet-300 to-violet-100">
+            {/* <MouseMove offset={{x: -20, y: 20}}/> */}
+            <Suspense fallback={<div className="w-300 text-violet-500">Initializing Engine...</div>}>
+                {OptimizedModel}
+            </Suspense>
+            <FaceMods categoryList={categoryList} assetList={assetList}/>
+        </div>
+    );
 }

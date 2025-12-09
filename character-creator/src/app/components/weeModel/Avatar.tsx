@@ -28,12 +28,12 @@ interface ModelParts{
 
 
 export default function Avatar( { model, color } : AvatarProps) {
-  const bodyParts : ModelParts = {Head: [{node: model.headNode, path: "/models/allHead7.glb"}],
-                                      Hair: [{node: model.hairNode, path: "/models/allHair17.glb"}],
-                                      Nose: [{node: model.noseNode, path: "/models/allNose5.glb"}],
-                                      Body: [{node: model.bodyNode, path: "/models/allBodies.glb"}],
-                                      Eyes: [{node: "L"+model.eyeNode, path: "/models/allLEye5.glb"}, {node: "R"+model.eyeNode, path: "/models/allREye9.glb"}],
-                                      Mouth: [{node: model.mouthNode, path: "/models/allMouth9.glb"}]}
+  const bodyParts : ModelParts = {Head: [{node: model.headNode, path: "/models/defaultModel.glb"}],
+                                      Hair: [{node: model.hairNode, path: "/models/defaultModel.glb"}],
+                                      Nose: [{node: model.noseNode, path: "/models/defaultModel.glb"}],
+                                      Body: [{node: model.bodyNode, path: "/models/defaultModel.glb"}],
+                                      Eyes: [{node: "L"+model.eyeNode, path: "/models/defaultModel.glb"}, {node: "R"+model.eyeNode, path: "/models/defaultModel.glb"}],
+                                      Mouth: [{node: model.mouthNode, path: "/models/defaultModel.glb"}]}
   const { category } = useCategoryContext();
   // const { setModelPaths } = useModelContext();
   // const [bodyParts, setBodyParts] = useState<preloadDictionary>(defaultParts);
@@ -51,12 +51,12 @@ export default function Avatar( { model, color } : AvatarProps) {
   const modelSkeleton = (nodes.Plane as THREE.SkinnedMesh).skeleton;
 
   const catToPath : Record<string, AvatarObject[]> = {
-    Head: [{node: model.headNode, path: "/models/allHead7.glb"}],
-    Hair: [{node: model.hairNode, path: "/models/allHair17.glb"}],
-    Nose: [{node: model.noseNode, path: "/models/allNose5.glb"}],
-    Body: [{node: model.bodyNode, path: "/models/allBodies.glb"}],
-    Eyes: [{node: "L"+model.eyeNode, path: "/models/allLEye5.glb"}, {node: "R"+model.eyeNode, path: "/models/allREye9.glb"}],
-    Mouth: [{node: model.mouthNode, path: "/models/allMouth9.glb"}]
+    Head: [{node: model.headNode, path: "/models/defaultModel.glb"}],
+    Hair: [{node: model.hairNode, path: "/models/defaultModel.glb"}],
+    Nose: [{node: model.noseNode, path: "/models/defaultModel.glb"}],
+    Body: [{node: model.bodyNode, path: "/models/defaultModel.glb"}],
+    Eyes: [{node: "L"+model.eyeNode, path: "/models/defaultModel.glb"}, {node: "R"+model.eyeNode, path: "/models/defaultModel.glb"}],
+    Mouth: [{node: model.mouthNode, path: "/models/defaultModel.glb"}]
   }
 
   // useEffect(() => {

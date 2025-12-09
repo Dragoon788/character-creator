@@ -1,6 +1,6 @@
 import React, { useRef, Suspense, useEffect, useState } from 'react';
 import { useGLTF, useAnimations, useTexture } from '@react-three/drei';
-import { Model, useModelContext, defaultModel } from '@/app/contexts/modelContext';
+import { Model } from '@/app/contexts/modelContext';
 import { useCategoryContext } from '@/app/contexts/categoryContext';
 import { Color } from '@/app/contexts/colorContext';
 import * as THREE from 'three';
@@ -16,7 +16,7 @@ interface AvatarObject {
   node: string, path: string
 }
 
-interface preloadDictionary{
+interface ModelParts{
   [key: string]: AvatarObject[];
   Head: AvatarObject[];
   Hair: AvatarObject[];
@@ -28,7 +28,7 @@ interface preloadDictionary{
 
 
 export default function Avatar( { model, color } : AvatarProps) {
-  const defaultParts : preloadDictionary = {Head: [{node: model.headNode, path: "/models/allHead7.glb"}],
+  const bodyParts : ModelParts = {Head: [{node: model.headNode, path: "/models/allHead7.glb"}],
                                       Hair: [{node: model.hairNode, path: "/models/allHair17.glb"}],
                                       Nose: [{node: model.noseNode, path: "/models/allNose5.glb"}],
                                       Body: [{node: model.bodyNode, path: "/models/allBodies.glb"}],
@@ -80,7 +80,7 @@ export default function Avatar( { model, color } : AvatarProps) {
         <group name="Mii_Armature">
           <primitive object={nodes.root} />
             <PoseSkeleton skeleton = {modelSkeleton}/>
-            {Object.values(defaultParts).map((list : AvatarObject[]) => 
+            {Object.values(bodyParts).map((list : AvatarObject[]) => 
               list.map((childPart) => 
                 <Suspense key={`${childPart.node}-${childPart.path}`}>
                   <BodyPart 

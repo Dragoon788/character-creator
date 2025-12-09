@@ -1,7 +1,7 @@
 'use client';
 import {useState, useEffect, useMemo} from 'react';
 
-import { getDocs, query, collection, where, addDoc} from "firebase/firestore";
+import { getDocs, query, collection, where, addDoc, orderBy} from "firebase/firestore";
 import { db } from '../../../firebase/clientApp';
 
 import { useCategoryContext } from '@/app/contexts/categoryContext';
@@ -36,8 +36,11 @@ interface ColorType{
 export default function WeeMaker() {
   // const [isEditorOpen, setIsEditorOpen] = useState(false);
     const { category, categoryBounds } = useCategoryContext();
+    const [allAssets, setAllAssets] = useState<Asset[]>([]);
     const [assetList, setAssetList] = useState<Asset[]>([]);
+    const [allCategories, setAllCategories] = useState<Category[]>([]);
     const [categoryList, setCategoryList] = useState<Category[]>([]);
+    const [allColors, setAllColors] = useState<ColorType[]>([]);
     const [colorList, setColorList] = useState<string[]>([]);
     
     const assetsRef = collection(db, "CustomizationAssets");
@@ -46,36 +49,45 @@ export default function WeeMaker() {
 
     // RETRIEVING INFO FROM FIRESTORE DB
     const retrieveAssets = async () => {
-        const q = query(assetsRef, where("group", "==", category));
+        const q = query(assetsRef, orderBy('nodeName', 'asc'));
         const assetsDocs = await getDocs(q);
         const assets = assetsDocs.docs.map(d => d.data() as Asset);
-        setAssetList(assets);
+        setAllAssets(assets);
+        // setAssetList(assets.filter((asset) => asset.group === category));
     };
     const retrieveCategories = async () =>{
-        const q = query (categoriesRef, where ("Position", ">=", categoryBounds[0]), where("Position", "<=", categoryBounds[1]));
+        const q = query (categoriesRef, orderBy('Position', 'asc'));
         const categoryDocs = await getDocs(q);
         const categories = categoryDocs.docs.map(d => d.data() as Category)
-        setCategoryList(categories);
+        setAllCategories(categories);
+        // setCategoryList(categories.filter((category) => category.Position >= categoryBounds[0] && category.Position <= categoryBounds[1]));
     }
     const retrieveColors = async () =>{
-        const q = query (colorsRef, where ("group", "==", category));
+        const q = query (colorsRef);
         const colorDocs = await getDocs(q);
-        const colors = colorDocs.docs.map(d => d.data() as ColorType)
-        if (colors[0]){
-            setColorList(colors[0].colorList);
-        }
+        const colors = colorDocs.docs.map(d => d.data() as ColorType);
+        setAllColors(colors);
+        // setColorList(colors.filter((color) => color.group === category)[0].colorList);
     }
+
+    useMemo(()=>{
+        retrieveAssets();
+        retrieveCategories();
+        retrieveColors();
+    }, [])
 
     // Retrieve Assets and Colors anytime category changes
     useEffect(() => {
-        retrieveAssets();
-        retrieveColors();
+        setAssetList(allAssets.filter((asset) => asset.group === category));
+        const actualColorList = allColors.filter((color) => color.group === category)[0];
+        if (actualColorList){
+            setColorList(actualColorList.colorList);
+        }
     }, [category]);
 
     // Retrieve new Categories only when our category bounds change (because of our button to click through categories)
-    // Maybe better solution than fetching each time we click our arrow.
     useEffect(() => {
-        retrieveCategories();
+        setCategoryList(allCategories.filter((category) => category.Position >= categoryBounds[0] && category.Position <= categoryBounds[1]));
     }, [categoryBounds])
 
     // COMMENTED OUT FUNCTIONALITY FOR QUICKLY UPDATING FIRESTORE DB

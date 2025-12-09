@@ -120,7 +120,7 @@ export default function WeeMaker() {
   return (
     <div className="flex h-3/4 w-3/4 items-center justify-around border-20 border-white/90 bg-gradient-to-t from-violet-300 to-violet-100">
         {/* <MouseMove offset={{x: -20, y: 20}}/> */}
-        {/* <ModelContainer colorList={colorList}/>  */}
+        <ModelContainer colorList={colorList}/> 
         <FaceMods categoryList={categoryList} assetList={assetList}/>
     </div>
   );

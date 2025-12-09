@@ -1,6 +1,6 @@
 'use client';
 import { useColorContext, Color } from '@/app/contexts/colorContext';
-import { useCategoryContext } from '../contexts/categoryContext';
+import { useCategoryContext } from '../../contexts/categoryContext';
 import useSound from 'use-sound';
 
 interface colorButtonProps{

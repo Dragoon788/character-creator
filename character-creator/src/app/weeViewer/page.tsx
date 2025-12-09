@@ -8,8 +8,8 @@ import { OrbitControls, View } from "@react-three/drei";
 
 import { useModelContext, Model } from '@/app/contexts/modelContext';
 import { useColorContext, Color } from '@/app/contexts/colorContext';
-import Character from '@/app/components/characterModel';
-import Avatar from '@/app/components/Avatar';
+import Character from '@/app/components/weeModel/characterModel';
+import Avatar from '@/app/components/weeModel/Avatar';
 
 export default function WeeViewer(){
     const [weeModels, setWeeModels] = useState<{model: Model; color: Color}[]>([]);

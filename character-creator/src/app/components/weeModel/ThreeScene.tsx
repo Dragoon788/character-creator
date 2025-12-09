@@ -1,9 +1,7 @@
 'use client';
-import { Canvas, useThree } from "@react-three/fiber";
-import { OrbitControls, Environment, Backdrop, SoftShadows } from "@react-three/drei";
-import { useRef, useEffect } from "react";
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls, SoftShadows } from "@react-three/drei";
 
-import Character from "./characterModel";
 import Avatar from "./Avatar";
 
 import {Model, useModelContext} from '@/app/contexts/modelContext';

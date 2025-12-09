@@ -1,9 +1,6 @@
-import React, { useRef, Suspense, useEffect, useMemo } from 'react';
-import { useGLTF, useAnimations, useTexture } from '@react-three/drei';
-import { Model, useModelContext, defaultModel } from '@/app/contexts/modelContext';
-import { Color } from '@/app/contexts/colorContext';
+import React, { useEffect, useMemo } from 'react';
+import { useModelContext, defaultModel } from '@/app/contexts/modelContext';
 import * as THREE from 'three';
-import { BodyPart } from './Asset';
 
 interface SkeletonProps {
   skeleton: THREE.Skeleton

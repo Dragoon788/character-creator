@@ -1,8 +1,8 @@
-import { useCategoryContext } from '../contexts/categoryContext';
+import { useCategoryContext } from '../../contexts/categoryContext';
 
-import ThreeScene from './threeScene';
-import ColorSelector from './colorSelector';
-import Controls from './controls';
+import ThreeScene from './ThreeScene';
+import ColorSelector from '../organisms/colorSelector';
+import Controls from '../organisms/controls';
 
 interface ModelContainerProps {
     // Names of colors for the current Category that we are prop drilling to colorSelector

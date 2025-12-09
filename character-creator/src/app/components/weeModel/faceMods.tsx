@@ -1,9 +1,9 @@
 'use client';
-import AssetCarousel from './assetCarousel';
-import CategoryCarousel from './categoryCarousel';
-import DialogueBox from './dialogueBox';
+import AssetCarousel from '../organisms/assetCarousel';
+import CategoryCarousel from '../organisms/categoryCarousel';
+import DialogueBox from '../dialogueBox';
 
-import { Category, Asset } from './weeMaker';
+import { Category, Asset } from '../weeMaker';
 
 interface faceModsProps {
     // data retrieved from database being prop drilled

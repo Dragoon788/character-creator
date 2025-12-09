@@ -1,9 +1,9 @@
 'use client';
-import CategoryButton from './categoryButton';
-import OrderButton from './incrementOrder';
+import CategoryButton from '../molecules/categoryButton';
+import OrderButton from '../molecules/incrementOrder';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
 
-import { Category } from './weeMaker';
+import { Category } from '../weeMaker';
 
 interface categoryCarouselProps {
     categoryList: Category[];

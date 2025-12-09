@@ -6,8 +6,8 @@ import { db } from '../../../firebase/clientApp';
 
 import { useCategoryContext } from '@/app/contexts/categoryContext';
 
-import FaceMods from './faceMods';
-import ModelContainer from './modelContainer';
+import FaceMods from './weeModel/faceMods';
+import ModelContainer from './weeModel/modelContainer';
 import MouseMove from './trackMouse';
 
 // 

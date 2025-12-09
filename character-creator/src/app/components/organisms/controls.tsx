@@ -1,5 +1,5 @@
 'use client';
-import ControlButton from './controlButton';
+import ControlButton from '../molecules/controlButton';
 import { ChevronsRightLeft, ChevronsLeftRight, ChevronsUp, ChevronsDown } from 'lucide-react';
 
 

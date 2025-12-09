@@ -1,5 +1,5 @@
 'use client';
-import ColorButton from './colorButton';
+import ColorButton from '../molecules/colorButton';
 
 interface colorSelectorProps {
     // list of colors for current category that we are using to map our colorList

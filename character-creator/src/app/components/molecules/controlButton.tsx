@@ -1,5 +1,5 @@
 'use client';
-import { useModelContext, defaultModel } from "../contexts/modelContext";
+import { useModelContext, defaultModel } from "../../contexts/modelContext";
 
 interface controllerProps {
     // Prop for handling the position of the movement passed

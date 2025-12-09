@@ -1,7 +1,7 @@
 'use client';
-import AssetButton from './assetButton';
+import AssetButton from '../molecules/assetButton';
 
-import { Asset } from './weeMaker';
+import { Asset } from '../weeMaker';
 
 interface assetCarouselProps {
     assetList: Asset[];

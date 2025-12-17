@@ -26,8 +26,8 @@ interface ColorContextType {
 }
 
 const defaultColor: Color = {
-    headColor: "peachpuff",
-    hairColor: "yellow",
+    headColor: "#f5c9b5",
+    hairColor: "#362a20",
     shirtColor: "skyblue",
     pantColor: "black",
 }

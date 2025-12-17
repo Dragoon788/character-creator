@@ -65,7 +65,7 @@ export default function AssetButton({
 
     return(
         <div className={
-            assetName === currAssets[assetCategory]
+            assetNode === currAssets[assetCategory]
             ? "w-17 md:w-15 xl:w-1/6 aspect-square rounded overflow-hidden shadow-lg m-3 mb-5 bg-violet-300/60 border-6 border-blue-500 transition-transform duration-200 ease-in-out hover:scale-110"
             : "w-17 md:w-15 xl:w-1/6 aspect-square rounded overflow-hidden shadow-lg m-3 mb-5 bg-violet-300/60 border-6 border-gray-900 transition-transform duration-200 ease-in-out hover:scale-110"
         }>

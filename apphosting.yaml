@@ -1,0 +1,13 @@
+env:
+  - variable: NEXT_PUBLIC_FIREBASE_API_KEY
+    value: "AIzaSyDmywRiMb1Fp7XLOGSJL-c0whZMNuB_Ydg"
+  - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+    value: "wee-maker"
+  - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+    value: "wee-maker.firebaseapp.com"
+  - variable: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+    value: "wee-maker.firebasestorage.app"
+  - variable: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+    value: "606803541150"
+  - variable: NEXT_PUBLIC_FIREBASE_APP_ID
+    value: "1:606803541150:web:c7679e8b5e78824251cf8f"

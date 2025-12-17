@@ -36,24 +36,24 @@ export default function Avatar( { model, color } : AvatarProps) {
   // I chose to store the current body part paths in a dictionary for each body part
   
   // Dictionary representing default paths
-  const defaultParts : ModelParts = {Head: [{node: model.headNode, path: "/models/defaultModel4.glb"}],
-                                      Hair: [{node: model.hairNode, path: "/models/defaultModel4.glb"}],
-                                      Nose: [{node: model.noseNode, path: "/models/defaultModel4.glb"}],
-                                      Body: [{node: model.bodyNode, path: "/models/defaultModel4.glb"}],
-                                      Eyes: [{node: "L"+model.eyeNode, path: "/models/defaultModel4.glb"}, {node: "R"+model.eyeNode, path: "/models/defaultModel4.glb"}],
-                                      Mouth: [{node: model.mouthNode, path: "/models/defaultModel4.glb"}]}
+  const defaultParts : ModelParts = {Head: [{node: model.headNode, path: "/models/userModels/defaultModel.glb"}],
+                                      Hair: [{node: model.hairNode, path: "/models/userModels/defaultModel.glb"}],
+                                      Nose: [{node: model.noseNode, path: "/models/userModels/defaultModel.glb"}],
+                                      Body: [{node: model.bodyNode, path: "/models/userModels/defaultModel.glb"}],
+                                      Eyes: [{node: "L"+model.eyeNode, path: "/models/userModels/defaultModel.glb"}, {node: "R"+model.eyeNode, path: "/models/userModels/defaultModel.glb"}],
+                                      Mouth: [{node: model.mouthNode, path: "/models/userModels/defaultModel.glb"}]}
 
   // Model Part state that updates on category selection
   const [bodyParts, setBodyParts] = useState<ModelParts>(defaultParts);
 
   // Record for quickly identifying the proper path to the model with all the assets for each category
   const catToPath : Record<string, AvatarObject[]> = {
-    Head: [{node: model.headNode, path: "/models/allHead7.glb"}],
-    Hair: [{node: model.hairNode, path: "/models/allHair17.glb"}],
-    Nose: [{node: model.noseNode, path: "/models/allNose5.glb"}],
-    Body: [{node: model.bodyNode, path: "/models/allBodies.glb"}],
-    Eyes: [{node: "L"+model.eyeNode, path: "/models/allLEye8.glb"}, {node: "R"+model.eyeNode, path: "/models/allREye13.glb"}],
-    Mouth: [{node: model.mouthNode, path: "/models/allMouth12.glb"}]
+    Head: [{node: model.headNode, path: "/models/userModels/allHead.glb"}],
+    Hair: [{node: model.hairNode, path: "/models/userModels/allHair.glb"}],
+    Nose: [{node: model.noseNode, path: "/models/userModels/allNose.glb"}],
+    Body: [{node: model.bodyNode, path: "/models/userModels/allBodies.glb"}],
+    Eyes: [{node: "L"+model.eyeNode, path: "/models/userModels/allLEye.glb"}, {node: "R"+model.eyeNode, path: "/models/userModels/allREye.glb"}],
+    Mouth: [{node: model.mouthNode, path: "/models/userModels/allMouth.glb"}]
   }
 
   // Preloading each path once a user makes an update to the model, changes path when our category context updates
@@ -76,7 +76,7 @@ export default function Avatar( { model, color } : AvatarProps) {
   // Retrieving shared Armature and animations from armature mesh
   // 
   const group = useRef<THREE.Group>(null)
-  const { nodes, animations } = useGLTF('/models/updatedArmature9.glb')
+  const { nodes, animations } = useGLTF('/models/userModels/updatedArmature.glb')
   const { actions } = useAnimations(animations, group)
   // Play Animation on loop
   useEffect(() =>{
@@ -112,4 +112,4 @@ export default function Avatar( { model, color } : AvatarProps) {
     </group>
   )
 }
-useGLTF.preload("/models/defaultModel.glb");
+useGLTF.preload("/models/userModels/defaultModel.glb");

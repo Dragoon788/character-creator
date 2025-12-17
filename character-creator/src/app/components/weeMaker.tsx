@@ -9,10 +9,6 @@ import { useCategoryContext } from '@/app/contexts/categoryContext';
 import FaceMods from './weeModel/faceMods';
 // import ModelContainer from './weeModel/modelContainer';
 import dynamic from 'next/dynamic';
-const ModelContainer = dynamic(() => import('./weeModel/modelContainer'), { 
-  ssr: false,
-  loading: () => <div className="text-violet-500">Loading 3D...</div>
-});
 
 // 
 // DEFINING OUR DATA TYPES FOR IMPORTS FROM FIREBASE
@@ -33,6 +29,12 @@ interface ColorType{
     colorList: string[];
     group: string;
 }
+
+// Dynamic import of our three.js scene and model
+const ModelContainer = dynamic(() => import('./weeModel/modelContainer'), { 
+  ssr: false,
+  loading: () => <div className="text-violet-500">Loading 3D Model...</div>
+});
 
 // 
 // COMPONENT TO HOLD AND ORGANIZE OUR ENTIRE WEE MAKER COMPONENTS
@@ -74,24 +76,6 @@ export default function WeeMaker() {
         }
 
     }
-    // const retrieveAssets = async () => {
-    //     const q = query(assetsRef, orderBy('nodeName', 'asc'));
-    //     const assetsDocs = await getDocs(q);
-    //     const assets = assetsDocs.docs.map(d => d.data() as Asset);
-    //     setAllAssets(assets);
-    // };
-    // const retrieveCategories = async () =>{
-    //     const q = query (categoriesRef, orderBy('Position', 'asc'));
-    //     const categoryDocs = await getDocs(q);
-    //     const categories = categoryDocs.docs.map(d => d.data() as Category)
-    //     setAllCategories(categories);
-    // }
-    // const retrieveColors = async () =>{
-    //     const q = query (colorsRef);
-    //     const colorDocs = await getDocs(q);
-    //     const colors = colorDocs.docs.map(d => d.data() as ColorType);
-    //     setAllColors(colors);
-    // }
 
     useEffect(()=>{
         fetchAllData();
@@ -138,14 +122,16 @@ export default function WeeMaker() {
     //     writeData();
     // }, []);
 
+    // Only re-render our Model if colors change
     const OptimizedModel = useMemo(() => (
         <ModelContainer colorList={colorList}/> 
-    ), [colorList]); // Only re-render if colors change
-
+    ), [colorList]); 
+    
+    // Display Loading spinner
     if (isLoading) {
             return (
                 <div className="flex h-3/4 w-3/4 items-center justify-center bg-violet-100 border-20 border-white/90">
-                    <span className="text-violet-500 font-bold animate-pulse">Loading Wee Maker...</span>
+                    <span className="text-violet-500">Loading Wee Maker...</span>
                 </div>
             );
         }
@@ -153,7 +139,7 @@ export default function WeeMaker() {
     return (
         <div className="flex h-3/4 w-3/4 items-center justify-around border-20 border-white/90 bg-gradient-to-t from-violet-300 to-violet-100">
             {/* <MouseMove offset={{x: -20, y: 20}}/> */}
-            <Suspense fallback={<div className="w-300 text-violet-500">Initializing Engine...</div>}>
+            <Suspense>
                 {OptimizedModel}
             </Suspense>
             <FaceMods categoryList={categoryList} assetList={assetList}/>

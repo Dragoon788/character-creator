@@ -15,7 +15,7 @@ export interface Model {
     mouthNode: string;
     eyePosition: { x: number; y: number };
     nosePosition: { x: number; y: number };
-    mouthPosition: { x: number; y: number };
+    mouthPosition: { x: number; y: number; z: number };
     hairPosition: { x:number; y:number };
 }
 
@@ -59,7 +59,7 @@ interface ModelContextType {
     nosePosition: { x: number; y: number }
     setNosePosition: Dispatch<any>;
 
-    mouthPosition: { x: number; y: number }
+    mouthPosition: { x: number; y: number; z: number; }
     setMouthPosition: Dispatch<any>;
 
     hairPosition: { x: number; y:number }
@@ -79,8 +79,8 @@ export const defaultModel: Model = {
   mouthNode: 'mouth000',
   eyePosition: { x: 0.05, y: 0.27 },
   nosePosition: { x: 0, y: 0.16 },
-  mouthPosition: { x: 0, y: 0.05 },
-  hairPosition: {x: 0, y: 0.67}
+  mouthPosition: { x: 0, y: 0.05, z: 0.25 },
+  hairPosition: {x: 0, y: 0.69}
 };
 
 const defaultCurrAssets: currAssets = {
@@ -144,7 +144,7 @@ export default function ModelContextProvider({
     const [eyeNode, setEyeNode] = useState(defaultModel.eyeNode);
     const [mouthNode, setMouthNode] = useState(defaultModel.mouthNode);
     const [eyePosition, setEyePosition] = useState<{ x: number; y: number }>(defaultModel.eyePosition);
-    const [mouthPosition, setMouthPosition] = useState<{ x: number; y:number}>(defaultModel.mouthPosition);
+    const [mouthPosition, setMouthPosition] = useState<{ x: number; y:number; z:number;}>(defaultModel.mouthPosition);
     const [nosePosition, setNosePosition] = useState<{ x: number; y:number}>(defaultModel.nosePosition);
     const [hairPosition, setHairPosition] = useState<{ x: number; y:number}>(defaultModel.hairPosition);
     const [currAssets, setCurrAssets] = useState<currAssets>(defaultCurrAssets);

@@ -28,12 +28,12 @@ interface ModelParts{
 
 
 export default function Avatar( { model, color } : AvatarProps) {
-  const defaultParts : ModelParts = {Head: [{node: model.headNode, path: "/models/defaultModel.glb"}],
-                                      Hair: [{node: model.hairNode, path: "/models/defaultModel.glb"}],
-                                      Nose: [{node: model.noseNode, path: "/models/defaultModel.glb"}],
-                                      Body: [{node: model.bodyNode, path: "/models/defaultModel.glb"}],
-                                      Eyes: [{node: "L"+model.eyeNode, path: "/models/defaultModel.glb"}, {node: "R"+model.eyeNode, path: "/models/defaultModel.glb"}],
-                                      Mouth: [{node: model.mouthNode, path: "/models/defaultModel.glb"}]}
+  const defaultParts : ModelParts = {Head: [{node: model.headNode, path: "/models/defaultModel4.glb"}],
+                                      Hair: [{node: model.hairNode, path: "/models/defaultModel4.glb"}],
+                                      Nose: [{node: model.noseNode, path: "/models/defaultModel4.glb"}],
+                                      Body: [{node: model.bodyNode, path: "/models/defaultModel4.glb"}],
+                                      Eyes: [{node: "L"+model.eyeNode, path: "/models/defaultModel4.glb"}, {node: "R"+model.eyeNode, path: "/models/defaultModel4.glb"}],
+                                      Mouth: [{node: model.mouthNode, path: "/models/defaultModel4.glb"}]}
   const [bodyParts, setBodyParts] = useState<ModelParts>(defaultParts);
 
   const { category } = useCategoryContext();
@@ -57,8 +57,8 @@ export default function Avatar( { model, color } : AvatarProps) {
     Hair: [{node: model.hairNode, path: "/models/allHair17.glb"}],
     Nose: [{node: model.noseNode, path: "/models/allNose5.glb"}],
     Body: [{node: model.bodyNode, path: "/models/allBodies.glb"}],
-    Eyes: [{node: "L"+model.eyeNode, path: "/models/allLEye5.glb"}, {node: "R"+model.eyeNode, path: "/models/allREye9.glb"}],
-    Mouth: [{node: model.mouthNode, path: "/models/allMouth9.glb"}]
+    Eyes: [{node: "L"+model.eyeNode, path: "/models/allLEye8.glb"}, {node: "R"+model.eyeNode, path: "/models/allREye13.glb"}],
+    Mouth: [{node: model.mouthNode, path: "/models/allMouth12.glb"}]
   }
 
   useEffect(() => {

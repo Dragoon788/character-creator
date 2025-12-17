@@ -16,7 +16,7 @@ interface CategoryContextType {
 const CategoryContext = createContext<CategoryContextType>({
     category: "Hair",
     setCategory: () => {},
-    categoryBounds: [1,5],
+    categoryBounds: [1,4],
     setCategoryBounds: () => {},
 });
 

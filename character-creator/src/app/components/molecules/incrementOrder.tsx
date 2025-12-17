@@ -13,11 +13,11 @@ export default function OrderButton( { isPositive, buttonIcon } : orderButtonPro
         let max = categoryBounds[1];
 
         if (isPositive){
-            setCategoryBounds([Math.min(min+1, 4), Math.min(max+1,6)]);
+            setCategoryBounds([Math.min(min+1, 3), Math.min(max+1,6)]);
             return;
         }
         else{
-            setCategoryBounds([Math.max(min-1, 1),Math.max(max-1, 3)]);
+            setCategoryBounds([Math.max(min-1, 1),Math.max(max-1, 4)]);
             return;
         }
     };

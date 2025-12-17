@@ -98,30 +98,6 @@ export default function WeeMaker() {
         return allCategories.filter((category) => category.Position >= categoryBounds[0] && category.Position <= categoryBounds[1])
     }, [allCategories, categoryBounds]);
 
-    // COMMENTED OUT FUNCTIONALITY FOR QUICKLY UPDATING FIRESTORE DB
-    // useEffect(() => {
-    //     const writeData = async () => {
-    //         // Loop from 0 to 12 inclusive
-    //         for (let i = 0; i < 36; i++) {
-            
-    //         // 1. Convert number to string
-    //         // 2. Pad start with '0' until length is 3
-    //         // Result: 1 -> "001", 10 -> "010", 100 -> "100"
-    //         const suffix = i.toString().padStart(3, '0');
-
-    //         const newDoc = {
-    //             displayName: "Mouth " + i,
-    //             group: "Mouth",
-    //             // Result: "head000", "head001", ... "head012"
-    //             nodeName: "mouth" + suffix 
-    //         }
-            
-    //         await addDoc(assetsRef, newDoc);
-    //         }
-    //     };
-    //     writeData();
-    // }, []);
-
     // Only re-render our Model if colors change
     const OptimizedModel = useMemo(() => (
         <ModelContainer colorList={colorList}/> 
@@ -138,7 +114,6 @@ export default function WeeMaker() {
 
     return (
         <div className="flex h-3/4 w-3/4 items-center justify-around border-20 border-white/90 bg-gradient-to-t from-violet-300 to-violet-100">
-            {/* <MouseMove offset={{x: -20, y: 20}}/> */}
             <Suspense>
                 {OptimizedModel}
             </Suspense>

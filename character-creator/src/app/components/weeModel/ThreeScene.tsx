@@ -8,7 +8,7 @@ import {Model, useModelContext} from '@/app/contexts/modelContext';
 import {useColorContext} from '@/app/contexts/colorContext';
 
 export default function ThreeScene() {  
-  const { headNode, hairNode, bodyNode, noseNode, eyeNode, mouthNode, eyePosition, mouthPosition, nosePosition, hairPosition, currAssets } = useModelContext();
+  const { headNode, hairNode, bodyNode, noseNode, eyeNode, mouthNode, eyePosition, mouthPosition, nosePosition, hairPosition } = useModelContext();
   const { color } = useColorContext();
   const currModel : Model ={
     headNode,
@@ -28,6 +28,7 @@ export default function ThreeScene() {
       <Canvas camera= {{position: [0, 0, 2], fov: 45}} >
         
         {/* Camera Controls */}
+        {/* only rotate in the x-axis */}
         <OrbitControls target={[0, 1, 0]} maxPolarAngle={1.5} minPolarAngle={1.5}/>
         <fog attach="fog" args={["#555", 15, 25]}/>
 
@@ -47,7 +48,6 @@ export default function ThreeScene() {
         <ambientLight />
 
         {/* Our character model that we are rendering */}
-        {/* <Character model={currModel} color={color}/> */}
         <Avatar model={currModel} color={color}/>
       </Canvas>
     </div>

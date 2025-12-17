@@ -62,7 +62,6 @@ export default function PoseSkeleton ({ skeleton } : SkeletonProps) {
                 "head010": 0.1,
                 "head011": 0.12,
             }
-
             if (newHairPosition[headNode]){
                 const yPosition = newHairPosition[headNode] + baseHairPosition;
                 bones.hair.position.y = yPosition;
@@ -73,9 +72,8 @@ export default function PoseSkeleton ({ skeleton } : SkeletonProps) {
             setHairPosition({x: hairPosition.x, y: bones.hair.position.y});
         } 
         if (bones.mouth){
-            const basePosition = defaultModel.mouthPosition.z;
+            const baseMouthPosition = defaultModel.mouthPosition.z;
             const newMouthPosition: Record<string, number> = {
-
                 "head001": 0.01,
                 "head004": 0.02,
                 "head005": 0.01,
@@ -86,11 +84,11 @@ export default function PoseSkeleton ({ skeleton } : SkeletonProps) {
                 "head011": 0.01,
             }
             if (newMouthPosition[headNode]){
-                const zPosition = newMouthPosition[headNode] + basePosition;
+                const zPosition = newMouthPosition[headNode] + baseMouthPosition;
                 bones.mouth.position.z = zPosition;
             }
             else{
-                bones.mouth.position.z = basePosition;
+                bones.mouth.position.z = baseMouthPosition;
             }
             setMouthPosition({x: mouthPosition.x, y: mouthPosition.y, z:bones.mouth.position.z});
         }

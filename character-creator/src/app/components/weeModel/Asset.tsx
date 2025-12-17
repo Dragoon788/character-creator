@@ -11,21 +11,13 @@ interface BodyPartProps {
   color: Color;
 }
 
+// Helper component for displaying a particular bodypart given model path
+
 export const BodyPart = ({ path, skeleton, nodeName, color }: BodyPartProps) => {
   const { nodes, scene } = useGLTF(path);
-  // console.log(path);
-  // console.log(nodes);
-  // const [nodes, setNodes] = useState();
-  // const [scene, setScene] = useState();
-  // useEffect(()=> {
-  //   const { nodes, scene } = useGLTF(path);
-  //   setNodes(nodes);
-  //   setScene(scene);
-  // }, [path])
-  // console.log(path);
-  // Maybe preload the path when our category context is on our current body?
 
-  // Retrieve Just the current Model nodes to display
+  // Targetnodes are just the nodes from the scene that we are currently wanting to display
+  // // (i.e. hair001, hair002 out of all hairs)
   const targetNodes = useMemo(() => {
     const meshes: Mesh[] = []
     const targetNode = nodes[nodeName];

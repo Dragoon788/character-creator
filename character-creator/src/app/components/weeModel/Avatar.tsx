@@ -1,5 +1,5 @@
 import React, { useRef, Suspense, useEffect, useState } from 'react';
-import { useGLTF, useAnimations, useTexture } from '@react-three/drei';
+import { useGLTF, useAnimations } from '@react-three/drei';
 import { Model } from '@/app/contexts/modelContext';
 import { useCategoryContext } from '@/app/contexts/categoryContext';
 import { Color } from '@/app/contexts/colorContext';
@@ -26,32 +26,27 @@ interface ModelParts{
   Mouth: AvatarObject[];
 }
 
+// Helper component for organizing all the model code for displaying in Three.js
+// 
 
 export default function Avatar( { model, color } : AvatarProps) {
+  const { category } = useCategoryContext();
+
+  // // 
+  // I chose to store the current body part paths in a dictionary for each body part
+  
+  // Dictionary representing default paths
   const defaultParts : ModelParts = {Head: [{node: model.headNode, path: "/models/defaultModel4.glb"}],
                                       Hair: [{node: model.hairNode, path: "/models/defaultModel4.glb"}],
                                       Nose: [{node: model.noseNode, path: "/models/defaultModel4.glb"}],
                                       Body: [{node: model.bodyNode, path: "/models/defaultModel4.glb"}],
                                       Eyes: [{node: "L"+model.eyeNode, path: "/models/defaultModel4.glb"}, {node: "R"+model.eyeNode, path: "/models/defaultModel4.glb"}],
                                       Mouth: [{node: model.mouthNode, path: "/models/defaultModel4.glb"}]}
+
+  // Model Part state that updates on category selection
   const [bodyParts, setBodyParts] = useState<ModelParts>(defaultParts);
 
-  const { category } = useCategoryContext();
-  // const { setModelPaths } = useModelContext();
-  // const [bodyParts, setBodyParts] = useState<preloadDictionary>(defaultParts);
-
-  const group = useRef<THREE.Group>(null)
-  const { nodes, materials, animations } = useGLTF('/models/updatedArmature9.glb')
-  const { actions } = useAnimations(animations, group)
-
-  // Play Animation on loop
-  useEffect(() =>{
-    actions["look around"]?.play();
-  }, [actions]);
-
-  // Retrieve the bone references to modify position
-  const modelSkeleton = (nodes.Plane as THREE.SkinnedMesh).skeleton;
-
+  // Record for quickly identifying the proper path to the model with all the assets for each category
   const catToPath : Record<string, AvatarObject[]> = {
     Head: [{node: model.headNode, path: "/models/allHead7.glb"}],
     Hair: [{node: model.hairNode, path: "/models/allHair17.glb"}],
@@ -61,6 +56,7 @@ export default function Avatar( { model, color } : AvatarProps) {
     Mouth: [{node: model.mouthNode, path: "/models/allMouth12.glb"}]
   }
 
+  // Preloading each path once a user makes an update to the model, changes path when our category context updates
   useEffect(() => {
     const preloadObjects = catToPath[category];
     if (preloadObjects){
@@ -73,15 +69,33 @@ export default function Avatar( { model, color } : AvatarProps) {
       })
     }
   },[model]);
-  useGLTF.preload("/models/defaultModel.glb");
-  // console.log(bodyParts);
+
+  // END
+  // //
+
+  // Retrieving shared Armature and animations from armature mesh
+  // 
+  const group = useRef<THREE.Group>(null)
+  const { nodes, animations } = useGLTF('/models/updatedArmature9.glb')
+  const { actions } = useAnimations(animations, group)
+  // Play Animation on loop
+  useEffect(() =>{
+    actions["look around"]?.play();
+  }, [actions]);
+
+  // Retrieve the bone references to modify position
+  const modelSkeleton = (nodes.Plane as THREE.SkinnedMesh).skeleton;
+  // 
+  // //
 
   return (
     <group ref={group} dispose={null}>
       <group name="Scene">
         <group name="Mii_Armature">
           <primitive object={nodes.root} />
+            {/* Headless component for properly positioning bones */}
             <PoseSkeleton skeleton = {modelSkeleton}/>
+            {/* Maps the bodyparts state to the proper node for each body part */}
             {Object.values(bodyParts).map((list : AvatarObject[]) => 
               list.map((childPart) => 
                 <Suspense key={`${childPart.node}-${childPart.path}`}>
@@ -93,9 +107,9 @@ export default function Avatar( { model, color } : AvatarProps) {
                   />
                 </Suspense>)
             )}
-            
         </group>
       </group>
     </group>
   )
 }
+useGLTF.preload("/models/defaultModel.glb");

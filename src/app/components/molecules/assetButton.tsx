@@ -56,7 +56,7 @@ export default function AssetButton({
         if (setter){
             playSelectHelper();
             setter(assetNode);
-            setCurrAssets((prev: currAssets) => ({ ...prev, [assetCategory]: assetName }));
+            setCurrAssets((prev: currAssets) => ({ ...prev, [assetCategory]: assetNode }));
         }
         else{
             console.error("Error setting current asset")

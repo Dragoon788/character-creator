@@ -114,12 +114,21 @@ export default function WeeMaker() {
         }
 
     return (
-        <div className="flex flex-col md:flex-row h-3/4 w-3/4 items-center justify-around rounded-t-xl md:rounded-none border-none md:border-15 lg:border-20 border-white/90 bg-gradient-to-t from-violet-300 to-violet-100">
-            {/* <MouseMove offset={{x: -20, y: 20}}/> */}
-            <Suspense>
-                {OptimizedModel}
-            </Suspense>
-            <FaceMods categoryList={categoryList} assetList={assetList}/>
-        </div>
+        <>
+            <div className="flex h-100 md:h-135 w-75 md:w-3/4 items-center justify-around rounded-t-xl md:rounded-none border-15 lg:border-20 border-white/90 bg-gradient-to-t from-violet-300 to-violet-100">
+                {/* <MouseMove offset={{x: -20, y: 20}}/> */}
+                <Suspense>
+                    {OptimizedModel}
+                </Suspense>
+                <div className="hidden md:contents">
+                    <FaceMods categoryList={categoryList} assetList={assetList}/>
+                </div>
+            </div>
+            <div className="w-85 h-100 md:hidden">
+                <FaceMods categoryList={categoryList} assetList={assetList}/>
+            </div>       
+        </>
+
+
     );
 }

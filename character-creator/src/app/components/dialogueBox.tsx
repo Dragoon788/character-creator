@@ -119,7 +119,7 @@ export default function DialogueBox()  {
 
       <div className="flex flex-wrap justify-center items-center w-full h-1/6">
         <button
-          className="flex w-2/3 h-2/3 sm:text-base md:text-xl lg:text-3xl px-6 py-3 border-5 border-sky-950 bg-green-600 text-white rounded-3xl
+          className="flex aspect-15/2 text-lg md:text-xl lg:text-2xl px-6 py-3 border-5 border-sky-950 bg-green-600 text-white rounded-3xl
                     hover:bg-green-700 items-center justify-center gap-4"
           onClick={() => onButtonClick()}
         >

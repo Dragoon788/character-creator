@@ -53,37 +53,6 @@ export default function AssetButton({
     const onSelectAsset = () =>{
         const setter = setters[assetCategory];
 
-        // if (assetCategory == "Head"){
-        //     // setHairPosition({x: 0, y: 0.67});
-        //     console.log(assetNode);
-
-        //     if (assetNode == 'head010'){
-        //         setHairPosition({x: 0, y: 0.73});
-        //     }
-        //     else if (assetNode == 'head004'){
-        //         setHairPosition({x: 0, y: 0.69});
-        //     }
-        //     else if (assetNode == 'head009'){
-        //         setHairPosition({x: 0, y: 0.73});
-        //     }
-        //     else if (assetNode == 'head007'){
-        //         console.log(hairPosition.y);
-        //         setHairPosition({x: 0, y: 0.68});
-        //     }
-        //     else if (assetNode == 'head003'){
-        //         setHairPosition({x: 0, y: 0.73});
-        //     }
-        //     else if (assetNode == 'head006'){
-        //         setHairPosition({x: 0, y: 0.68});
-        //     }
-        //     else if (assetNode == 'head011'){
-        //         setHairPosition({x: 0, y: 0.75});
-        //     }            
-        //     else {
-        //         setHairPosition({x: 0, y: 0.63});
-        //     }
-        // }
-
         if (setter){
             playSelectHelper();
             setter(assetNode);

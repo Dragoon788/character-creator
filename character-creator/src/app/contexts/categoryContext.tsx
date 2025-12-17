@@ -26,7 +26,7 @@ export default function CategoryContextProvider({
     children,
 }: CategoryContextProviderProps){
     const [category, setCategory] = useState("Head")
-    const [categoryBounds, setCategoryBounds] = useState<[number, number]>([1,5])
+    const [categoryBounds, setCategoryBounds] = useState<[number, number]>([1,4])
 
     return(
         <CategoryContext.Provider value ={{ category, setCategory, categoryBounds, setCategoryBounds}}>

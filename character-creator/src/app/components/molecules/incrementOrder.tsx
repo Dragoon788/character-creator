@@ -31,7 +31,6 @@ export default function OrderButton( { isPositive, buttonIcon } : orderButtonPro
                     onIncrement();
                 }}
             >
-                {/* <img className="w-full h-full items-center" src={categoryImage} alt={categoryImage}/> */}
                 {buttonIcon}
             </button>
         </div>

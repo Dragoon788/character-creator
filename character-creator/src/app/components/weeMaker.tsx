@@ -6,7 +6,7 @@ import { db } from '../../../firebase/clientApp';
 
 import { useCategoryContext } from '@/app/contexts/categoryContext';
 
-import FaceMods from './weeModel/faceMods';
+import FaceMods from './faceMods';
 // import ModelContainer from './weeModel/modelContainer';
 import dynamic from 'next/dynamic';
 
@@ -98,6 +98,7 @@ export default function WeeMaker() {
         return allCategories.filter((category) => category.Position >= categoryBounds[0] && category.Position <= categoryBounds[1])
     }, [allCategories, categoryBounds]);
 
+
     // Only re-render our Model if colors change
     const OptimizedModel = useMemo(() => (
         <ModelContainer colorList={colorList}/> 
@@ -113,7 +114,8 @@ export default function WeeMaker() {
         }
 
     return (
-        <div className="flex h-3/4 w-3/4 items-center justify-around border-20 border-white/90 bg-gradient-to-t from-violet-300 to-violet-100">
+        <div className="flex flex-col md:flex-row h-3/4 w-3/4 items-center justify-around rounded-t-xl md:rounded-none border-none md:border-15 lg:border-20 border-white/90 bg-gradient-to-t from-violet-300 to-violet-100">
+            {/* <MouseMove offset={{x: -20, y: 20}}/> */}
             <Suspense>
                 {OptimizedModel}
             </Suspense>

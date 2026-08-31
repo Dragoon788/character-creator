@@ -2,6 +2,8 @@
 
 A browser-based homage to Nintendo's **Mii Maker / Wii avatar editor**, rebuilt from scratch with **Next.js**, **React Three Fiber**, and **Firebase**. Pick a head, swap hair, nudge the eyes around, recolor a shirt, name your creation, and save it to a shared archive — all in real time against a single rigged 3D model.
 
+<img width="858" height="484" alt="image" src="https://github.com/user-attachments/assets/357ea5a6-9927-4738-aedc-25485a797028" />
+
 > Fan project for learning purposes. All original Mii assets belong to Nintendo (see [Asset Credits](#asset-credits)).
 
 ---

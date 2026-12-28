@@ -1,0 +1,9 @@
+The folders are listed in sets of 6 according to their position in the Mii creation interface. Sort by name.
+
+
+A1 A2 A3 | C1 C2 C3
+A4 A5 A6 | C4 C5 C6
+B1 B2 B3 | D1 D2 D3
+B4 B5 B6 | D4 D5 D6*
+
+*D6 - This one is the option for no eyebrows, and thus has no associated files.

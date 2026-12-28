@@ -1,0 +1,6 @@
+This alt texture will make the colored portion of these eyes in line with B1.
+
+1. Add some form of addendum to the original textures' names. Be sure it's something you can easily take off in the future.
+2. Remove the "-alt" addendum from the alt textures.
+
+Of course, do the reverse of these changes to return to the normal eyes.

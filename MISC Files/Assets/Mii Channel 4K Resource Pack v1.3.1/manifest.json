@@ -1,0 +1,9 @@
+{
+"name": "Mii Channel + Miis 4K Resource Pack",
+"id" : "mii-channel-4k-resource-pack",
+"version": "v1.3.1",
+"authors": ["Sheargrub"],
+"website": "https://forums.dolphin-emu.org/Thread-mii-channel-miis-4k-resource-pack-v1-3-1-4-19-2020",
+"description": "A texture pack for the Mii Channel, featuring higher resolution Mii textures, fonts, and redone menus!",
+"compressed": true
+}

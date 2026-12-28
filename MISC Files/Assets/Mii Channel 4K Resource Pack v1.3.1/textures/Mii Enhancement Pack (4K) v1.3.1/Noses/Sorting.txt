@@ -1,0 +1,11 @@
+The folders are listed according to their position in the Mii creation interface. Sort by name.
+
+
+01  02  03*
+04  05* 06*
+07  08  09
+10  11  12
+
+
+03, 06 -The alt texture is a nose-less option.
+05 - The in-game nose will look slightly different from the preview on the interface due to clipping issues. No alt is provided.

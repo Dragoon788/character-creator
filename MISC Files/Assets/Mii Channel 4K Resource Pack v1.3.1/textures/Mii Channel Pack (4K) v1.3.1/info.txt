@@ -1,0 +1,5 @@
+MII CHANNEL PACK v1.3.1
+By Sheargrub
+
+This folder only stores the files for Mii Channel-specific textures.
+If you're looking for the files of the Miis themselves, check the Mii Enhancement Pack folder.

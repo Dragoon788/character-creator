@@ -1,0 +1,7 @@
+﻿If you happen to want to mess with these, here’s the transparency values in GIMP for the sunglass lenses:
+
+Round/egg-shaped lenses: 66%
+
+Rectangular lenses: 85%
+
+Both use basic white coloration.

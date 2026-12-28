@@ -1,0 +1,5 @@
+MII ENHANCEMENT PACK v1.3.1
+By Sheargrub
+
+If you need to add a game, create a .txt file in the ~GameIDs folder with the game's GameID.
+Please let me know on the forums as well so that it can be added to the download.

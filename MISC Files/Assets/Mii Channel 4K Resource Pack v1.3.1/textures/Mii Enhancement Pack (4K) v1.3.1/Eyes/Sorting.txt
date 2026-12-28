@@ -1,0 +1,11 @@
+The folders are listed in sets of 6 according to their position in the Mii creation interface. Sort by name.
+
+
+A1  A2  A3  |  C1  C2  C3  |  E1  E2  E3  |  G1  G2  G3
+A4  A5  A6  |  C4* C5  C6* |  E4  E5  E6  |  G4  G5  G6
+B1* B2  B3  |  D1  D2  D3  |  F1  F2  F3  |  H1  H2  H3
+B4  B5  B6* |  D4  D5  D6  |  F4* F5  F6  |  H4  H5  H6
+
+*B1 - alt provides coloration change to bring it in line with the normal F4
+*F4 - alt provides coloration change to bring it in line with the normal B1
+*B6, C4, C6  - alt adds white coloration to the eye
